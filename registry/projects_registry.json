@@ -1,16 +1,10 @@
 {
     "generated":  {
-                      "value":  "\/Date(1793926322679)\/",
+                      "value":  "\/Date(1794408727176)\/",
                       "DisplayHint":  2,
-                      "DateTime":  "venerdì 6 novembre 2026 01:52:02"
+                      "DateTime":  "mercoledì 11 novembre 2026 15:52:07"
                   },
     "projects":  [
-                     {
-                         "path":  "E:\\AI-Server\\projects\\Data",
-                         "node":  "node56",
-                         "name":  "Data",
-                         "status":  "detected"
-                     },
                      {
                          "path":  "E:\\AI-Server\\projects\\DevelopmentAgent",
                          "node":  "node56",

@@ -1,22 +1,17 @@
 [
     {
-        "used_gb":  361.53,
+        "used_gb":  368.2,
         "drive":  "C",
-        "free_gb":  568.89
+        "free_gb":  562.22
     },
     {
-        "used_gb":  0,
-        "drive":  "D",
-        "free_gb":  28.8
-    },
-    {
-        "used_gb":  2.66,
+        "used_gb":  2.4,
         "drive":  "E",
-        "free_gb":  928.85
+        "free_gb":  929.12
     },
     {
-        "used_gb":  56.03,
+        "used_gb":  56.05,
         "drive":  "F",
-        "free_gb":  176.86
+        "free_gb":  176.84
     }
 ]

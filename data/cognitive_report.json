@@ -1,35 +1,25 @@
 {
-  "timestamp": "2026-11-06T00:54:51.008399",
+  "timestamp": "2026-11-11T14:57:30.829005",
   "observation": {
-    "timestamp": "2026-11-06T00:54:46.696925+00:00",
+    "timestamp": "2026-11-11T14:57:25.770100+00:00",
     "node41": "online",
-    "node56": "online",
+    "node56": "offline",
     "node_details": {
       "resource": "node56",
-      "status": "online",
+      "status": "offline",
       "endpoint": "http://192.168.1.56:8000",
-      "details": {
-        "status": "online",
-        "service": "AI-LAB",
-        "version": "V6.3",
-        "runtime": "online",
-        "primary_node": "node41",
-        "secondary_node": "node56",
-        "ollama": "online",
-        "model": "llama3.1",
-        "registry": "active"
-      }
+      "error": "HTTPConnectionPool(host='192.168.1.56', port=8000): Max retries exceeded with url: /status (Caused by ConnectTimeoutError(<HTTPConnection(host='192.168.1.56', port=8000) at 0x2110bc4e8b0>, 'Connection to 192.168.1.56 timed out. (connect timeout=3.0)'))"
     },
     "cpu": {
       "resource": "cpu",
-      "usage": 20.6,
+      "usage": 11.0,
       "status": "healthy"
     },
     "memory": {
       "resource": "ram",
-      "usage": 32.6,
+      "usage": 59.4,
       "total_gb": 31.92,
-      "available_gb": 21.51
+      "available_gb": 12.96
     },
     "ollama": {
       "resource": "ollama",
@@ -41,20 +31,27 @@
       ],
       "status": "online"
     },
-    "alerts": []
-  },
-  "context": {
-    "status": "healthy",
-    "problems": [],
-    "recommendations": [
-      "Sistema stabile"
+    "alerts": [
+      "Node56 offline"
     ]
   },
-  "reasoning": "{\"goals\":[{\"goal\":\"Audit Laboratorio\",\"priority\":5}]}",
+  "context": {
+    "status": "warning",
+    "problems": [
+      "Node56 offline"
+    ],
+    "recommendations": []
+  },
+  "reasoning": "{\"goals\":[{\"goal\":\"Health Check Completo\",\"priority\":10},{\"goal\":\"Monitor Node56\",\"priority\":8}]}",
   "goals": [
     {
-      "goal": "Audit Laboratorio",
-      "priority": 5,
+      "goal": "Health Check Completo",
+      "priority": 10,
+      "status": "pending"
+    },
+    {
+      "goal": "Monitor Node56",
+      "priority": 8,
       "status": "pending"
     }
   ]

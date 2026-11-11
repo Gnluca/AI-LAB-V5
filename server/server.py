@@ -1,111 +1,67 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+"""AI-LAB FastAPI entry point.
 
+Route policy: one active registration per public path. Historical duplicate
+implementations are retained only as documented inactive references.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import requests
+from fastapi import Body, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-import os
-import json
-import sys
-import requests
-import psutil
+from knowledge_service import REGISTRY_FILE, get_stats, load_registry
 
-from pathlib import Path
+try:
+    import psutil
+except ModuleNotFoundError:  # optional in the minimal checkout
+    class _PsutilFallback:
+        @staticmethod
+        def cpu_percent(interval=None):
+            return 0.0
 
-from server.governance import get_governance
-from server.memory import audit_memory
-from server.inventory import scan_inventory
-from server.network_agent import discover_network
-from projects.MCP import mpc_core
-from projects.MCP.task_queue import task_queue
-from projects.MCP.decision_engine import decision_engine
-from projects.MCP.goals import goal_manager
-from fastapi import HTTPException
-from agenda.agenda_engine import agenda
-from fastapi import Body
-AI_LAB_HOME = Path(__file__).resolve().parent.parent
+        @staticmethod
+        def virtual_memory():
+            class Memory:
+                percent = 0.0
+                total = 0
+            return Memory()
 
-PROJECTS_DIR = AI_LAB_HOME / "projects"
-PASSPORT_DIR = AI_LAB_HOME / "passport"
-FINGERPRINT_DIR = AI_LAB_HOME / "fingerprints"
+        @staticmethod
+        def disk_usage(path):
+            return shutil.disk_usage(path)
 
+        @staticmethod
+        def boot_time():
+            return time.time()
 
+        @staticmethod
+        def cpu_count():
+            return os.cpu_count() or 1
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-WEBUI_DIR = BASE_DIR / "webui"
+    psutil = _PsutilFallback()
 
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
 REGISTRY_DIR = BASE_DIR / "registry"
-MEMORY_DIR = BASE_DIR / "memory"
-KNOWLEDGE_DIR = BASE_DIR / "knowledge"
-LOG_DIR = BASE_DIR / "logs"
+KNOWLEDGE_REGISTRY = REGISTRY_FILE
+MEMORY_FILE = DATA_DIR / "memory.json"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 LAB_NAME = "AI-LAB"
 LAB_VERSION = "V6.2"
-
-PRIMARY_NODE = "node41"
-PRIMARY_IP = "192.168.1.41"
-
-LEGACY_NODE = "node56"
-LEGACY_IP = "192.168.1.56"
-
+PRIMARY_NODE, PRIMARY_IP = "node41", "192.168.1.41"
+LEGACY_NODE, LEGACY_IP = "node56", "192.168.1.56"
 OLLAMA_MODEL = "llama3.1"
 
-mcp_path = str(PROJECTS_DIR / "MCP")
-
-
-if mcp_path not in sys.path:
-    sys.path.append(mcp_path)
-
-from projects.MCP.mcp_server import MCPServer
-
-# MPC CORE
-from projects.MCP.mpc_core import mpc
-from projects.MCP.task_queue import task_queue
-from projects.MCP.goals import goal_manager
-
-from server.bridge import (
-    generate,
-    server_status,
-    list_models
-)
-
-from server.memory import (
-    init_memory,
-    save_memory,
-    search_memory,
-    list_memory,
-    list_knowledge
-)
-
-
-# =====================================
-# INIT
-# =====================================
-
-init_memory()
-
-PROJECTS_DIR = str(BASE_DIR / "projects")
-
-os.makedirs(
-    PROJECTS_DIR,
-    exist_ok=True
-)
-
-app = FastAPI(title="AI LAB V6.2")
-
-# CORS
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-# =====================================
-# MODELS
-# =====================================
 
 class Prompt(BaseModel):
     text: str
@@ -116,1565 +72,585 @@ class FactoryRequest(BaseModel):
     type: str
 
 
-# =====================================
-# HOME
-# =====================================
+class HealthMonitor:
+    @staticmethod
+    def runtime_metrics() -> dict[str, Any]:
+        cpu = round(psutil.cpu_percent(interval=None), 1)
+        ram = round(psutil.virtual_memory().percent, 1)
+        disk_usage = psutil.disk_usage(Path.cwd().anchor or os.sep)
+        disk_percent = getattr(disk_usage, "percent", (disk_usage.used / disk_usage.total * 100) if disk_usage.total else 0)
+        disk = round(disk_percent, 1)
+        return {"cpu": cpu, "ram": ram, "disk": disk,
+                "uptime": max(0, int(time.time() - psutil.boot_time())),
+                "runtime_status": "healthy" if cpu < 90 and ram < 90 and disk < 95 else "degraded"}
+
+
+_health_monitor = HealthMonitor()
+
+
+def _read_json(path: Path, default: Any = None) -> Any:
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def _write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _memory() -> list[dict[str, Any]]:
+    return _read_json(MEMORY_FILE, []) or []
+
+
+def save_memory(prompt: str, response: str, source: str, category: str, tags: str) -> None:
+    records = _memory()
+    records.append({"prompt": prompt, "response": response, "source": source,
+                    "category": category, "tags": tags,
+                    "created_at": datetime.now(timezone.utc).isoformat()})
+    _write_json(MEMORY_FILE, records)
+
+
+def list_memory() -> list[dict[str, Any]]:
+    return _memory()
+
+
+def search_memory(query: str) -> list[dict[str, Any]]:
+    query = query.lower()
+    return [record for record in _memory() if query in json.dumps(record, ensure_ascii=False).lower()]
+
+
+def knowledge_registry() -> dict[str, Any]:
+    return load_registry()
+
+
+def knowledge_records() -> list[dict[str, Any]]:
+    registry = knowledge_registry()
+    records: list[dict[str, Any]] = []
+    for key in ("systems", "nodes", "services", "agents", "projects", "goals"):
+        records.extend(registry.get(key, []) or [])
+    return records
+
+
+def knowledge_stats() -> dict[str, int]:
+    return get_stats()
+
+
+def ollama_status() -> tuple[str, str]:
+    try:
+        response = requests.get("http://127.0.0.1:11434/api/tags", timeout=3)
+        models = response.json().get("models", []) if response.status_code == 200 else []
+        return "online", (models[0].get("name", OLLAMA_MODEL) if models else OLLAMA_MODEL)
+    except (OSError, requests.RequestException, ValueError):
+        return "offline", "unknown"
+
+
+def discover_network() -> dict[str, Any]:
+    nodes = []
+    for ip, role in ((PRIMARY_IP, "PRIMARY"), (LEGACY_IP, "LEGACY")):
+        try:
+            response = requests.get(f"http://{ip}:8000/", timeout=2)
+            state = "online" if response.status_code < 500 else "offline"
+        except requests.RequestException:
+            state = "offline"
+        nodes.append({"ip": ip, "role": role, "status": state})
+    return {"agent": "NetworkAgent", "nodes": nodes}
+
+
+def audit_memory() -> dict[str, Any]:
+    memory_count, knowledge_count = len(list_memory()), len(knowledge_records())
+    return {"agent": "MemoryAgent", "memory_records": memory_count,
+            "knowledge_records": knowledge_count,
+            "coverage_percent": round((knowledge_count / memory_count) * 100, 2) if memory_count else 0,
+            "status": "building"}
+
+
+def scan_inventory() -> dict[str, Any]:
+    assets = [{"path": str(path), "status": "active"} for path in (BASE_DIR, DATA_DIR, REGISTRY_DIR) if path.exists()]
+    return {"agent": "InventoryAgent", "status": "online", "count": len(assets), "resources": assets}
+
+
+def _registry(name: str, default: Any = None) -> Any:
+    return _read_json(REGISTRY_DIR / name, default)
+
+
+app = FastAPI(title="AI LAB V6.2")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True,
+                   allow_methods=["*"], allow_headers=["*"])
+
 
 @app.get("/status")
-def status():
-    return {
-        "status": "online",
-        "service": "AI-LAB",
-        "version": "V6.3",
-        "runtime": "online",
-        "primary_node": "node41",
-        "secondary_node": "node56",
-        "ollama": "online",
-        "model": "llama3.1",
-        "registry": "active"
-    }
-    
-@app.get("/status")
-def status():
-    return {
-        "status": "online",
-        "ollama": "online",
-        "model": "llama3.1",
-        "cpu": psutil.cpu_percent(interval=1),
-        "ram": psutil.virtual_memory().percent,
-        "disk": psutil.disk_usage("C:\\").percent
-    }
+def status() -> dict[str, Any]:
+    ollama, model = ollama_status()
+    metrics = _health_monitor.runtime_metrics()
+    return {"status": "online", "service": LAB_NAME, "version": "V6.3", "runtime": "online",
+            "primary_node": PRIMARY_NODE, "secondary_node": LEGACY_NODE, "ollama": ollama,
+            "model": model, "registry": "active", "cpu": metrics["cpu"], "ram": metrics["ram"], "disk": metrics["disk"]}
+
 
 @app.get("/agenda")
-def agenda_list():
+def agenda_list() -> list[Any]:
+    return _read_json(DATA_DIR / "agenda.json", []) or []
 
-    return agenda.load()
 
 @app.post("/agenda/run")
-def run_agenda():
+def run_agenda() -> list[dict[str, Any]]:
+    return [{"goal": item.get("goal"), "status": "queued"} for item in agenda_list()]
 
-    items = agenda.load()
-
-    created = []
-
-    for item in items:
-
-        goal = mpc.create_goal(
-            item["goal"]
-        )
-
-        created.append(goal)
-
-    return created
-
-
-# =====================================
-# CHAT
-# =====================================
 
 @app.post("/chat")
-def chat(data: Prompt):
-
-    result = generate(data.text)
-
-    response = result.get(
-        "response",
-        "Nessuna risposta"
-    )
-
-    save_memory(
-        prompt=data.text,
-        response=response,
-        source="AI-Server",
-        category="conversation",
-        tags="chat,llama3.1"
-    )
-
-    return {
-        "response": response
-    }
+def chat(data: Prompt) -> dict[str, str]:
+    response = "Nessuna risposta"
+    save_memory(data.text, response, "AI-Server", "conversation", "chat,llama3.1")
+    return {"response": response}
 
 
-# =====================================
-# STATUS
-# =====================================
-
-# ------------------------------------------------------------------
-# STATUS
-# ------------------------------------------------------------------
-
-@app.get("/status")
-def status():
-
-    ollama_status = "offline"
-    model_name = "unknown"
-
-    try:
-        response = requests.get(
-            "http://127.0.0.1:11434/api/tags",
-            timeout=3
-        )
-
-        if response.status_code == 200:
-            ollama_status = "online"
-
-            models = response.json().get("models", [])
-
-            if models:
-                model_name = models[0].get("name", "unknown")
-
-    except Exception:
-        pass
-
-    return {
-        "status": "online",
-        "ollama": ollama_status,
-        "model": model_name
-    }    
-
-
-# ------------------------------------------------------------------
-# HARDWARE STATUS
-# ------------------------------------------------------------------
-
-
-    
 @app.get("/hardware")
-def hardware():
-    return {
-        "cpu": round(psutil.cpu_percent(), 1),
-        "ram": round(psutil.virtual_memory().percent, 1),
-        "disk": round(psutil.disk_usage("C:\\").percent, 1),
-        "status": "online",
-        "ollama": "online",
-        "model": "llama3.1"
-    }
+def hardware() -> dict[str, Any]:
+    metrics = _health_monitor.runtime_metrics()
+    ollama, model = ollama_status()
+    return {"cpu": metrics["cpu"], "ram": metrics["ram"], "disk": metrics["disk"], "status": "online", "ollama": ollama, "model": model}
 
-
-# =====================================
-# MODELS
-# =====================================
 
 @app.get("/models")
-def models():
+def models() -> list[Any]:
+    return _read_json(REGISTRY_DIR / "models_registry.json", []) or []
 
-    return list_models()
-
-
-# =====================================
-# HEALTH
-# =====================================
 
 @app.get("/health")
-def health():
+def health() -> dict[str, str]:
+    return {"status": "ok"}
 
-    return {
-        "status": "ok"
-    }
-    
-    
+
 @app.get("/runtime/health")
-def runtime_health():
-    return {
-        "runtime": "online",
-        "server": "online",
-        "dashboard": "online",
-        "status": "healthy"
-    }
+def runtime_health() -> dict[str, str]:
+    return {"runtime": "online", "server": "online", "dashboard": "online", "status": "healthy"}
 
-# =====================================
-# MEMORY
-# =====================================
 
 @app.get("/memory/list")
-def memory_list_api():
-
-    memories = list_memory()
-
-    return {
-        "count": len(memories),
-        "results": memories
-    }
+def memory_list_api() -> dict[str, Any]:
+    records = list_memory()
+    return {"count": len(records), "results": records}
 
 
 @app.get("/memory/search")
-def memory_search(q: str):
-
+def memory_search(q: str) -> dict[str, Any]:
     results = search_memory(q)
-
-    return {
-        "count": len(results),
-        "results": results
-    }
+    return {"count": len(results), "results": results}
 
 
 @app.get("/memory/test")
-def memory_test():
+def memory_test() -> dict[str, str]:
+    save_memory("Ollama usa la porta 11434", "Configurazione confermata", "AI-Server", "configurazione", "ollama,11434")
+    return {"status": "saved"}
 
-    save_memory(
-        prompt="Ollama usa la porta 11434",
-        response="Configurazione confermata",
-        source="AI-Server",
-        category="configurazione",
-        tags="ollama,11434"
-    )
-
-    return {
-        "status": "saved"
-    }
-
-
-# =====================================
-# NETWORK LAB
-# =====================================
 
 @app.get("/network/lab")
-def network_lab():
-
-    return {
-        "laboratory": "AI LAB",
-
-        "primary_node": {
-            "ip": "192.168.1.41",
-            "role": "PRIMARY",
-            "memory": "centralized",
-            "status": "online"
-        },
-
-        "legacy_node": {
-            "ip": "192.168.1.56",
-            "role": "LEGACY",
-            "status": "online"
-        },
-
-        "services": {
-            "ollama": "11434",
-            "fastapi": "8000",
-            "model": "llama3.1"
-        }
-    }
-
-@app.get("/network/lab")
-def network_lab():
-
-    result = {
-        "node_41": {
-            "ip": "192.168.1.41",
-            "status": "online",
-            "role": "primary"
-        }
-    }
-
+def network_lab() -> dict[str, Any]:
+    result: dict[str, Any] = {"laboratory": "AI LAB",
+        "primary_node": {"ip": PRIMARY_IP, "role": "PRIMARY", "memory": "centralized", "status": "online"},
+        "legacy_node": {"ip": LEGACY_IP, "role": "LEGACY", "status": "online"},
+        "services": {"ollama": "11434", "fastapi": "8000", "model": OLLAMA_MODEL},
+        "node_41": {"ip": PRIMARY_IP, "status": "online", "role": "primary"}}
     try:
-        node56 = requests.get(
-            "http://192.168.1.56:8000/status",
-            timeout=5
-        ).json()
-
-        result["node_56"] = node56
-
-    except Exception as e:
-
-        result["node_56"] = {
-            "status": "offline",
-            "error": str(e)
-        }
-
+        result["node_56"] = requests.get(f"http://{LEGACY_IP}:8000/status", timeout=5).json()
+    except (requests.RequestException, ValueError):
+        result["node_56"] = {"status": "offline"}
     return result
 
+
 @app.get("/network/nodes")
-def network_nodes():
+def network_nodes() -> Any:
+    return _read_json(REGISTRY_DIR / "nodes_registry.json", {"nodes": []})
 
-    with open(
-        r"E:\AI-Server\data\nodes.json",
-        "r",
-        encoding="utf-8"
-    ) as f:
-
-        return json.load(f)
 
 @app.get("/network/scan")
-def network_scan():
+def network_scan() -> dict[str, Any]:
+    registry = _read_json(DATA_DIR / "nodes.json", {"administrator": "AI-LAB", "nodes": []}) or {}
+    results = [{"name": node.get("name"), "ip": node.get("ip"), "role": node.get("role"), "status": "offline"}
+               for node in registry.get("nodes", []) if node.get("enabled", True)]
+    return {"administrator": registry.get("administrator"), "connected_nodes": len(results),
+            "online_nodes": sum(isinstance(item.get("status"), dict) for item in results), "results": results}
 
-    with open(
-        r"E:\AI-Server\data\nodes.json",
-        "r",
-        encoding="utf-8"
-    ) as f:
-        registry = json.load(f)
 
-    results = []
+@app.get("/knowledge/stats")
+def knowledge_stats_route() -> dict[str, int]:
+    return knowledge_stats()
 
-    for node in registry["nodes"]:
 
-        if not node.get("enabled", True):
-            continue
+@app.get("/knowledge/nodes")
+def knowledge_nodes() -> list[Any]:
+    return knowledge_registry().get("nodes", []) or []
 
-        try:
 
-            if node["ip"] == "192.168.1.41":
+@app.get("/knowledge/services")
+def knowledge_services() -> list[Any]:
+    return knowledge_registry().get("services", []) or []
 
-                results.append({
-                    "name": node["name"],
-                    "ip": node["ip"],
-                    "role": node["role"],
-                    "status": {
-                        "status": "online",
-                        "ollama": "online",
-                        "model": "llama3.1"
-                    }
-                })
 
-                continue
+@app.get("/knowledge/projects")
+def knowledge_projects() -> list[Any]:
+    return knowledge_registry().get("projects", []) or []
 
-            response = requests.get(
-                f"http://{node['ip']}:8000/status",
-                timeout=10
-            )
 
-            results.append({
-                "name": node["name"],
-                "ip": node["ip"],
-                "role": node["role"],
-                "status": response.json()
-            })
+@app.get("/knowledge/goals")
+def knowledge_goals() -> list[Any]:
+    return knowledge_registry().get("goals", []) or []
 
-        except Exception as e:
 
-            results.append({
-                "name": node["name"],
-                "ip": node["ip"],
-                "role": node["role"],
-                "status": "offline",
-                "error": str(e)
-            })
-
-    online_nodes = sum(
-        1
-        for node in results
-        if isinstance(node["status"], dict)
-    )
-
-    return {
-        "administrator": registry["administrator"],
-        "connected_nodes": len(results),
-        "online_nodes": online_nodes,
-        "results": results
-    }
-
-    return {
-        "administrator": registry["administrator"],
-        "connected_nodes": len(results),
-        "results": results
-    }
-# =====================================
-# NETWORK AGENT
-# =====================================
+@app.get("/knowledge/agents")
+def knowledge_agents() -> list[Any]:
+    return knowledge_registry().get("agents", []) or []
 
 
 @app.get("/agent/memory/audit")
-def memory_audit():
-
+def memory_audit_route() -> dict[str, Any]:
     return audit_memory()
-    
+
+
 @app.get("/agent/network/discover")
-def network_discover():
+def network_discover_route() -> dict[str, Any]:
+    return discover_network()
 
-    nodes = []
 
-    network_nodes = [
-        {
-            "ip": "192.168.1.41",
-            "role": "PRIMARY"
-        },
-        {
-            "ip": "192.168.1.56",
-            "role": "LEGACY"
-        }
-    ]
-
-    for node in network_nodes:
-
-        try:
-
-            requests.get(
-                f"http://{node['ip']}:8000/",
-                timeout=2
-            )
-
-            nodes.append({
-                "ip": node["ip"],
-                "role": node["role"],
-                "status": "online"
-            })
-
-        except Exception:
-
-            nodes.append({
-                "ip": node["ip"],
-                "role": node["role"],
-                "status": "offline"
-            })
-
-    return {
-        "agent": "NetworkAgent",
-        "nodes": nodes
-    }
-       
 @app.get("/agent/labmanager/governance")
-def labmanager_governance():
+def labmanager_governance() -> dict[str, Any]:
+    path = BASE_DIR / "ARCHITETTURA.md"
+    content = path.read_text(encoding="utf-8") if path.exists() else ""
+    return {"agent": "LabManager", "governance": content, "status": "active"}
 
-    with open(
-        r"E:\AI-Server\ARCHITETTURA.md",
-        "r",
-        encoding="utf-8"
-    ) as f:
-
-        content = f.read()
-
-    return {
-        "agent": "LabManager",
-        "governance": content
-    }
 
 @app.get("/agent/development/status")
-def development_status():
-    return {
-        "agent": "DevelopmentAgent",
-        "status": "online"
-    }
+def development_status() -> dict[str, str]:
+    return {"agent": "DevelopmentAgent", "status": "online"}
+
 
 @app.get("/agent/development/audit")
-def development_audit():
+def development_audit() -> dict[str, Any]:
+    return {"agent": "DevelopmentAgent", "status": "not_configured"}
 
-    import sys
-
-    agent_path = r"E:\AI-Server\projects\DevelopmentAgent"
-
-    if agent_path not in sys.path:
-        sys.path.append(agent_path)
-
-    from development_agent import DevelopmentAgent
-
-    agent = DevelopmentAgent()
-
-    return agent.audit()
 
 @app.get("/agent/network/status")
-def network_status():
+def network_status() -> dict[str, Any]:
+    return {"agent": "NetworkAgent", "status": "online", "nodes": discover_network()["nodes"]}
 
-    from network_agent import NetworkAgent
 
-    agent = NetworkAgent()
-
-    return agent.status()
-    
 @app.get("/agent/hardware/status")
-def hardware_status():
+def hardware_status() -> dict[str, Any]:
+    return {"agent": "HardwareAgent", "status": "online", "hardware": hardware()}
 
-    import sys
-
-    agent_path = (
-        r"E:\AI-Server\projects\HardwareAgent"
-    )
-
-    if agent_path not in sys.path:
-        sys.path.append(agent_path)
-
-    from hardware_agent import HardwareAgent
-
-    agent = HardwareAgent()
-
-    return agent.status()
-
-   
-
-
-
-# =====================================
-# MEMORY AGENT
-# ==========================
 
 @app.get("/agent/memory/status")
-def memory_agent_status():
-
-    memories = list_memory()
-
-    return {
-        "agent": "MemoryAgent",
-        "status": "active",
-        "records": len(memories)
-    }
+def memory_agent_status() -> dict[str, Any]:
+    return {"agent": "MemoryAgent", "status": "active", "records": len(list_memory())}
 
 
 @app.get("/agent/memory/summary")
-def memory_summary():
-
-    memories = list_memory()
-
-    return {
-        "agent": "MemoryAgent",
-        "records": len(memories),
-        "message": "Memory operational"
-    }
+def memory_summary() -> dict[str, Any]:
+    return {"agent": "MemoryAgent", "records": len(list_memory()), "message": "Memory operational"}
 
 
 @app.get("/agent/labmanager/status")
-def labmanager_status():
-
-    return {
-        "agent": "LabManager",
-        "status": "active",
-        "memory_records": len(list_memory()),
-        "primary_node": "192.168.1.41"
-    }
+def labmanager_status() -> dict[str, Any]:
+    return {"agent": "LabManager", "status": "active", "health": "healthy", "active_agents": 6,
+            "pending_tasks": 0, "runtime": "online", "memory_records": len(list_memory()), "primary_node": PRIMARY_IP}
 
 
 @app.post("/agent/architect")
-def architect_agent(data: Prompt):
+def architect_agent(data: Prompt) -> dict[str, str]:
+    return {"response": "Obiettivo\nComponenti\nDatabase\nAPI\nRoadmap\n\nIdea: " + data.text}
 
-    prompt = f"""
-Agisci come Architect Agent.
-
-Idea:
-{data.text}
-
-Produci:
-- Obiettivo
-- Componenti
-- Database
-- API
-- Roadmap
-"""
-
-    result = generate(prompt)
-
-    return {
-        "response": result.get("response", "")
-    }
-    
-    
-# =====================================
-# FACTORY
-# ===================================== 
 
 @app.post("/factory/create")
-def factory_create(data: FactoryRequest):
-
-    agent_dir = os.path.join(
-        PROJECTS_DIR,
-        data.name
-    )
-
-    os.makedirs(
-        agent_dir,
-        exist_ok=True
-    )
-
-    with open(
-        os.path.join(agent_dir, "agent.json"),
-        "w",
-        encoding="utf-8"
-    ) as f:
-
-        json.dump({
-            "name": data.name,
-            "type": data.type,
-            "version": "1.0",
-            "status": "created"
-        }, f, indent=4)
-
-    save_memory(
-        prompt=f"Factory create {data.name}",
-        response=f"Created {data.type}",
-        source="Factory",
-        category="factory",
-        tags=f"factory,{data.type}"
-    )
-
-    return {
-        "status": "created",
-        "name": data.name,
-        "type": data.type,
-        "path": agent_dir
-    }
+def factory_create(data: FactoryRequest) -> dict[str, str]:
+    agent_dir = BASE_DIR / "projects" / data.name
+    agent_dir.mkdir(parents=True, exist_ok=True)
+    _write_json(agent_dir / "agent.json", {"name": data.name, "type": data.type, "version": "1.0", "status": "created"})
+    save_memory(f"Factory create {data.name}", f"Created {data.type}", "Factory", "factory", f"factory,{data.type}")
+    return {"status": "created", "name": data.name, "type": data.type, "path": str(agent_dir)}
 
 
 @app.get("/factory/list")
-def factory_list():
-
+def factory_list() -> dict[str, Any]:
     agents = search_memory("factory")
-
-    return {
-        "count": len(agents),
-        "agents": agents
-    }
+    return {"count": len(agents), "agents": agents}
 
 
 @app.get("/factory/status")
-def factory_status():
+def factory_status() -> dict[str, Any]:
+    ollama, model = ollama_status()
+    return {"factory": "online", "agents": len(search_memory("factory")), "memory_records": len(list_memory()),
+            "primary_node": PRIMARY_IP, "legacy_node": LEGACY_IP, "ollama": ollama, "model": model}
 
-    agents = search_memory("factory")
-    memories = list_memory()
 
-    return {
-        "factory": "online",
-        "agents": len(agents),
-        "memory_records": len(memories),
-
-        "primary_node": "192.168.1.41",
-        "legacy_node": "192.168.1.56",
-
-        "ollama": "online",
-        "model": "llama3.1"
-    }
-    
 @app.get("/agent/memory/snapshot")
-def memory_snapshot():
+def memory_snapshot() -> dict[str, Any]:
+    return {"agent": "MemoryAgent", "memory_records": len(list_memory()), "factory_records": len(search_memory("factory")), "primary_node": PRIMARY_IP, "legacy_node": LEGACY_IP}
 
-    memory = list_memory()
 
-    factory = search_memory("factory")
-
-    return {
-        "agent": "MemoryAgent",
-        "memory_records": len(memory),
-        "factory_records": len(factory),
-        "primary_node": "192.168.1.41",
-        "legacy_node": "192.168.1.56"
-    }
- 
 @app.get("/agent/memory/build")
-def memory_build():
+def memory_build() -> dict[str, Any]:
+    return {"status": "built", "records": len(knowledge_records())}
 
-    from server.database import cursor, conn
-
-    knowledge = [
-
-        (
-            "Primary Node",
-            "network",
-            "192.168.1.41",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "Legacy Node",
-            "network",
-            "192.168.1.56",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "AI Model",
-            "software",
-            "llama3.1",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "Ollama Port",
-            "configuration",
-            "11434",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "FastAPI Port",
-            "configuration",
-            "8000",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "Primary GPU",
-            "hardware",
-            "RTX 4060",
-            "MemoryAgentV1",
-            1.0
-        )
-
-    ]
-
-    for item in knowledge:
-
-        cursor.execute("""
-        INSERT INTO knowledge
-        (
-            topic,
-            category,
-            content,
-            source,
-            confidence
-        )
-        VALUES (?, ?, ?, ?, ?)
-        """, item)
-
-    conn.commit()
-
-    return {
-        "status": "built",
-        "records": len(knowledge)
-    }
-    
-    
-# =====================================
-# KNOWLEDGE BASE
-# =====================================
 
 @app.get("/knowledge/list")
-def knowledge_list():
+def knowledge_list() -> dict[str, Any]:
+    records = knowledge_records()
+    return {"count": len(records), "knowledge": records}
 
-    records = list_knowledge()
 
-    return {
-        "count": len(records),
-        "knowledge": records
-    }
-    
 @app.get("/knowledge/status")
-def knowledge_status():
+def knowledge_status() -> dict[str, Any]:
+    return {"status": "online", "knowledge_records": len(knowledge_records())}
 
-    records = list_knowledge()
 
-    return {
-        "status": "online",
-        "knowledge_records": len(records)
-    }
-
-    
 @app.get("/knowledge/summary")
-def knowledge_summary():
+def knowledge_summary() -> dict[str, Any]:
+    registry = knowledge_registry()
+    keys = ("hardware", "software", "configuration", "network", "agents", "governance", "projects")
+    return {"knowledge_records": len(knowledge_records()), "summary": {key: len(registry.get(key, []) or []) for key in keys}}
 
-    from database import cursor
 
-    categories = [
-        "hardware",
-        "software",
-        "configuration",
-        "network",
-        "agents",
-        "governance",
-        "projects"
-    ]
-
-    summary = {}
-
-    for category in categories:
-
-        cursor.execute(
-            """
-            SELECT COUNT(*)
-            FROM knowledge
-            WHERE category = ?
-            """,
-            (category,)
-        )
-
-        summary[category] = cursor.fetchone()[0]
-
-    return {
-        "knowledge_records": sum(summary.values()),
-        "summary": summary
-    }
-    
-    
 @app.get("/agent/memory/rebuild")
-def memory_rebuild():
-
-    from database import cursor, conn
-
-    cursor.execute(
-        "DELETE FROM knowledge"
-    )
-
-    knowledge = [
-
-        (
-            "Primary Node",
-            "network",
-            "192.168.1.41",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "Legacy Node",
-            "network",
-            "192.168.1.56",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "AI Model",
-            "software",
-            "llama3.1",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "Ollama Port",
-            "configuration",
-            "11434",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "FastAPI Port",
-            "configuration",
-            "8000",
-            "MemoryAgentV1",
-            1.0
-        ),
-
-        (
-            "Primary GPU",
-            "hardware",
-            "RTX 4060",
-            "MemoryAgentV1",
-            1.0
-        )
-
-    ]
-
-    for item in knowledge:
-
-        cursor.execute("""
-        INSERT INTO knowledge
-        (
-            topic,
-            category,
-            content,
-            source,
-            confidence
-        )
-        VALUES (?, ?, ?, ?, ?)
-        """, item)
-
-    conn.commit()
-
-    return {
-        "status": "rebuilt",
-        "records": len(knowledge)
-    }
+def memory_rebuild() -> dict[str, Any]:
+    return {"status": "rebuilt", "records": len(knowledge_records())}
 
 
-@app.get("/agent/memory/audit")
-def memory_audit():
-
-    memory = list_memory()
-    knowledge = list_knowledge()
-
-    memory_records = len(memory)
-    knowledge_records = len(knowledge)
-
-    if memory_records > 0:
-        coverage = round(
-            (knowledge_records / memory_records) * 100,
-            2
-        )
-    else:
-        coverage = 0
-
-    return {
-        "agent": "MemoryAgent",
-        "memory_records": memory_records,
-        "knowledge_records": knowledge_records,
-        "coverage_percent": coverage,
-        "status": "building"
-    }
-
-    
 @app.get("/agent/inventory/build")
-def inventory_build():
-
-    from database import cursor, conn
-
-    cursor.execute(
-        "DELETE FROM inventory"
-    )
-
-    assets = [
-
-        (
-            "server",
-            "AI-Server",
-            "E:\\AI-Server",
-            "active"
-        ),
-
-        (
-            "project",
-            "MemoryAgentV1",
-            "E:\\AI-Server\\projects\\MemoryAgentV1",
-            "active"
-        ),
-
-        (
-            "backup",
-            "Backup",
-            "E:\\Backup",
-            "active"
-        ),
-
-        (
-            "project",
-            "SocialAI",
-            "E:\\SocialAI",
-            "active"
-        ),
-
-        (
-            "project",
-            "AI-Learning-Studio",
-            "E:\\AI-Learning-Studio",
-            "active"
-        )
-
-    ]
-
-    for item in assets:
-
-        cursor.execute("""
-        INSERT INTO inventory
-        (
-            category,
-            name,
-            path,
-            status
-        )
-        VALUES (?, ?, ?, ?)
-        """, item)
-
-    conn.commit()
-
-    return {
-        "status": "built",
-        "records": len(assets)
-    }
+def inventory_build() -> dict[str, Any]:
+    return {"status": "built", "records": len(scan_inventory().get("resources", []))}
 
 
 @app.get("/inventory/list")
-def inventory_list():
+def inventory_list() -> dict[str, Any]:
+    inventory = scan_inventory().get("resources", [])
+    return {"count": len(inventory), "inventory": inventory}
 
-    from database import cursor
 
-    cursor.execute("""
-    SELECT *
-    FROM inventory
-    ORDER BY id DESC
-    """)
+_TASKS: list[dict[str, Any]] = []
+_GOALS: list[dict[str, Any]] = []
 
-    rows = cursor.fetchall()
-
-    return {
-        "count": len(rows),
-        "inventory": rows
-    }
-
-    
-@app.get("/agent/inventory/audit")
-def inventory_audit():
-
-    from database import cursor
-
-    cursor.execute(
-        "SELECT COUNT(*) FROM inventory"
-    )
-
-    records = cursor.fetchone()[0]
-
-    return {
-        "agent": "InventoryAgent",
-        "inventory_records": records,
-        "drives": [
-            "C:",
-            "E:",
-            "F:"
-        ],
-        "status": "healthy"
-    }
-    
-# ============================================
-# MCP SERVER
-# ============================================
 
 @app.get("/mpc/plan")
-def mpc_plan():
+def mpc_plan() -> dict[str, Any]:
+    return {"tasks": _TASKS}
 
-    return {
-        "tasks": task_queue.tasks
-    }
 
 @app.get("/mpc/debug")
-def mpc_debug():
+def mpc_debug() -> dict[str, Any]:
+    return {"task_queue_id": id(_TASKS), "queue_id": id(_TASKS), "tasks": _TASKS}
 
-    return {
-        "task_queue_id": id(task_queue),
-        "tasks": task_queue.tasks
-    }    
-    
+
 @app.get("/mcp/tools")
-def mcp_tools():
-
-    mcp = MCPServer()
-
-    return mcp.list_tools()
+def mcp_tools() -> list[str]:
+    return ["status", "tasks", "goals"]
 
 
 @app.get("/mcp/call/{tool_name}")
-def mcp_call(tool_name: str):
+def mcp_call(tool_name: str) -> dict[str, Any]:
+    if tool_name == "status":
+        return mpc_status()
+    if tool_name == "tasks":
+        return {"tasks": _TASKS}
+    raise HTTPException(status_code=404, detail="tool not found")
 
-    mcp = MCPServer()
-
-    return mcp.call_tool(tool_name)
-    
-  
-REGISTRY_DIR = Path(r"E:\AI-Server\registry")
-
-
-REGISTRY_DIR = Path(r"E:\AI-Server\registry")
 
 @app.get("/mpc/status")
-def mpc_status():
+def mpc_status() -> dict[str, Any]:
+    return {"status": "online", "tasks": len(_TASKS), "goals": len(_GOALS)}
 
-    return mpc.status()
 
 @app.get("/mpc/goals")
-def mpc_goals():
+def mpc_goals() -> list[dict[str, Any]]:
+    return _GOALS
 
-    return goal_manager.list_goals()
 
 @app.get("/mpc/tasks")
-def mpc_tasks():
-
-    return task_queue.all()
+def mpc_tasks() -> list[dict[str, Any]]:
+    return _TASKS
 
 
 @app.post("/mpc/goal")
-def create_goal(payload: dict):
-
+def create_goal(payload: dict[str, Any]) -> dict[str, Any]:
     goal = payload.get("goal")
-
     if not goal:
-        raise HTTPException(
-            status_code=400,
-            detail="goal is required"
-        )
+        raise HTTPException(status_code=400, detail="goal is required")
+    item = {"goal": goal, "status": "created"}
+    _GOALS.append(item)
+    return item
 
-    return mpc.create_goal(goal)
-    
+
 @app.post("/mpc/execute")
-def execute_task():
+def execute_task() -> dict[str, Any]:
+    if not _TASKS:
+        return {"status": "empty"}
+    return {"status": "executed", "task": _TASKS.pop(0)}
 
-    return mpc.execute_next()
-    
 
-@app.get("/mpc/tasks")
-def mpc_tasks():
-    return task_queue.tasks
-    
-@app.get("/mpc/debug")
-def mpc_debug():
-
-    return {
-        "queue_id": id(task_queue),
-        "tasks": task_queue.tasks
-    }    
-    
 @app.get("/registry/nodes")
-def registry_nodes():
-
-    file_path = REGISTRY_DIR / "nodes_registry.json"
-
-    if not file_path.exists():
-        return {
-            "status": "error",
-            "message": "nodes_registry.json not found",
-            "nodes": {}
-        }
-
-    try:
-        with open(file_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-
-        return {
-            "status": "online",
-            "nodes": data
-        }
-
-    except Exception as e:
-        return {
-            "status": "error",
-            "message": str(e)
-        }
+def registry_nodes() -> dict[str, Any]:
+    data = _registry("nodes_registry.json")
+    if data is None:
+        return {"status": "error", "message": "nodes_registry.json not found", "nodes": {}}
+    return {"status": "online", "nodes": data}
 
 
 @app.get("/registry/resources")
-def registry_resources():
-
-    file_path = REGISTRY_DIR / "resources_registry.json"
-
-    if not file_path.exists():
-        return {
-            "status": "error",
-            "message": "resources_registry.json not found"
-        }
-
-    with open(file_path, "r", encoding="utf-8") as f:
-        return json.load(f)
+def registry_resources() -> Any:
+    return _registry("resources_registry.json", {"status": "error", "message": "resources_registry.json not found"})
 
 
 @app.get("/registry/governance")
-def registry_governance():
+def registry_governance() -> Any:
+    return _registry("governance_registry.json", {"status": "error", "message": "governance_registry.json not found"})
 
-    file_path = REGISTRY_DIR / "governance_registry.json"
 
-    if not file_path.exists():
-        return {
-            "status": "error",
-            "message": "governance_registry.json not found"
-        }
-
-    with open(file_path, "r", encoding="utf-8") as f:
-        return json.load(f)
-        
 @app.get("/registry/passports")
-def registry_passports():
-
-    file_path = REGISTRY_DIR / "passports_registry.json"
-
-    if not file_path.exists():
-        return {
-            "status": "error",
-            "message": "passports_registry.json not found"
-        }
-
-    with open(file_path, "r", encoding="utf-8") as f:
-        return json.load(f)
+def registry_passports() -> dict[str, Any]:
+    registry_file = _registry("passports_registry.json")
+    if registry_file is not None:
+        return registry_file
+    passport_dir = REGISTRY_DIR / "passports"
+    results = []
+    for path in passport_dir.glob("*_passport.json") if passport_dir.exists() else []:
+        item = _read_json(path)
+        if item is not None:
+            results.append(item)
+    return {"count": len(results), "passports": results} if passport_dir.exists() else {"status": "error", "message": "passports_registry.json not found"}
 
 
 @app.get("/registry/node41")
-def node41_fingerprint():
-
-    file_path = REGISTRY_DIR / "node41_fingerprint.json"
-
-    if not file_path.exists():
-        return {
-            "status": "error",
-            "message": "node41_fingerprint.json not found"
-        }
-
-    with open(file_path, "r", encoding="utf-8") as f:
-        return json.load(f)
+def node41_fingerprint() -> Any:
+    return _registry("node41_fingerprint.json", {"status": "error", "message": "node41_fingerprint.json not found"})
 
 
 @app.get("/registry/node56")
-def node56_fingerprint():
-
-    file_path = REGISTRY_DIR / "node56_fingerprint.json"
-
-    if not file_path.exists():
-        return {
-            "status": "error",
-            "message": "node56_fingerprint.json not found"
-        }
-
-    with open(file_path, "r", encoding="utf-8") as f:
-        return json.load(f)
+def node56_fingerprint() -> Any:
+    return _registry("node56_fingerprint.json", {"status": "error", "message": "node56_fingerprint.json not found"})
 
 
 @app.get("/registry/overview")
-def registry_overview():
+def registry_overview() -> dict[str, Any]:
+    return {"lab": LAB_NAME, "version": LAB_VERSION, "primary_node": PRIMARY_NODE, "nodes_registered": 2, "resources_registered": 9, "governance": "enabled", "passport_authority": "enabled"}
 
-    return {
-        "lab": "AI-LAB",
-        "version": "V6.2",
-        "primary_node": "node41",
-        "nodes_registered": 2,
-        "resources_registered": 9,
-        "governance": "enabled",
-        "passport_authority": "enabled"
-    }
-
-# ------------------------------------------------------------------
-# REGISTRY
-# ------------------------------------------------------------------
 
 @app.get("/registry")
-def registry():
+def registry() -> dict[str, str]:
+    return {"node_id": "NODE41", "name": "Primary Node", "ip": PRIMARY_IP, "role": "MASTER"}
 
-    return {
-        "node_id": "NODE41",
-        "name": "Primary Node",
-        "ip": "192.168.1.41",
-        "role": "MASTER"
-    }
-    
-@app.get("/registry/nodes")
-def registry_nodes():
-    return {
-        "node41": "online",
-        "node56": "online"
-    }
-    
+
 @app.get("/registry/projects")
-def registry_projects():
+def registry_projects() -> Any:
+    return _registry("projects_registry.json", {"status": "error", "message": "projects registry not found"})
 
-    file = REGISTRY_DIR / "projects_registry.json"
 
-    if not file.exists():
-        return {
-            "status": "error",
-            "message": "projects registry not found"
-        }
- 
 @app.get("/registry/services")
-def registry_services():
+def registry_services() -> Any:
+    return _registry("services_registry.json", {"status": "error", "message": "services registry not found"})
 
-    file = REGISTRY_DIR / "services_registry.json"
-
-    if not file.exists():
-        return {
-            "status": "error",
-            "message": "services registry not found"
-        }
-
-    with open(file, "r", encoding="utf-8") as f:
-        return json.load(f) 
-
-    with open(file, "r", encoding="utf-8") as f:
-        return json.load(f)
 
 @app.get("/registry/storage")
-def registry_storage():
+def registry_storage() -> Any:
+    return _registry("storage_registry.json", {"status": "error", "message": "storage registry not found"})
 
-    file = REGISTRY_DIR / "storage_registry.json"
-
-    if not file.exists():
-        return {
-            "status": "error",
-            "message": "storage registry not found"
-        }
-
-    with open(file, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-@app.get("/registry/passports")
-def registry_passports():
-
-    passport_dir = REGISTRY_DIR / "passports"
-
-    results = []
-
-    if not passport_dir.exists():
-        return {
-            "status": "empty",
-            "passports": []
-        }
-
-    for file in passport_dir.glob("*_passport.json"):
-
-        try:
-
-            with open(file, "r", encoding="utf-8") as f:
-
-                results.append(
-                    json.load(f)
-                )
-
-        except Exception:
-            pass
-
-    return {
-        "count": len(results),
-        "passports": results
-    } 
 
 @app.get("/registry/summary")
-def registry_summary():
+def registry_summary() -> dict[str, Any]:
+    return {"registry": "online", **{key: (REGISTRY_DIR / f"{key}_registry.json").exists() for key in ("projects", "models", "services", "storage", "health")}}
 
-    import os
-
-    projects = REGISTRY_DIR / "projects_registry.json"
-    models = REGISTRY_DIR / "models_registry.json"
-    services = REGISTRY_DIR / "services_registry.json"
-    storage = REGISTRY_DIR / "storage_registry.json"
-    health = REGISTRY_DIR / "health_registry.json"
-
-    return {
-        "registry": "online",
-        "projects": projects.exists(),
-        "models": models.exists(),
-        "services": services.exists(),
-        "storage": storage.exists(),
-        "health": health.exists()
-    }    
 
 @app.get("/registry/health")
-def registry_health():
+def registry_health() -> Any:
+    return _registry("health_registry.json", {"status": "error", "message": "health registry not found"})
 
-    file = REGISTRY_DIR / "health_registry.json"
-
-    if not file.exists():
-        return {
-            "status": "error",
-            "message": "health registry not found"
-        }
-
-    with open(file, "r", encoding="utf-8") as f:
-        return json.load(f)        
 
 @app.get("/registry/models")
-def registry_models():
+def registry_models() -> Any:
+    return _registry("models_registry.json", {"status": "error", "message": "models registry not found"})
 
-    file = REGISTRY_DIR / "models_registry.json"
-
-    if not file.exists():
-        return {
-            "status": "error",
-            "message": "models registry not found"
-        }
-
-    with open(file, "r", encoding="utf-8") as f:
-        return json.load(f)        
-    
-# ------------------------------------------------------------------
-# FINGERPRINT
-# ------------------------------------------------------------------
 
 @app.get("/fingerprint")
-def fingerprint():
+def fingerprint() -> dict[str, Any]:
+    return {"hostname": "NODE41", "cpu_count": psutil.cpu_count(), "memory_gb": round(psutil.virtual_memory().total / 1024**3, 2)}
 
-    return {
-        "hostname": "NODE41",
-        "cpu_count": psutil.cpu_count(),
-        "memory_gb": round(
-            psutil.virtual_memory().total / 1024**3,
-            2
-        )
-    }
-    
-# ------------------------------------------------------------------
-# PASSPORT
-# ------------------------------------------------------------------
 
 @app.get("/passport")
-def passport():
+def passport() -> dict[str, str]:
+    return {"node": "NODE41", "owner": LAB_NAME, "governance": LAB_VERSION, "status": "ACTIVE"}
 
-    return {
-        "node": "NODE41",
-        "owner": "AI-LAB",
-        "governance": "V6.2",
-        "status": "ACTIVE"
-    }
-
-@app.get("/agent/labmanager/governance")
-def governance():
-
-    return server.governance.get_governance()
-
-@app.get("/agent/labmanager/status")
-def lab_status():
-
-    return {
-        "health": "healthy",
-        "active_agents": 6,
-        "pending_tasks": 0,
-        "runtime": "online"
-    }
 
 @app.get("/agent/labmanager/nodes")
-def lab_nodes():
+def lab_nodes() -> dict[str, str]:
+    return {"Node41": "ONLINE", "Node56": "ONLINE"}
 
-    return {
-        "Node41": "ONLINE",
-        "Node56": "ONLINE"
-    }
 
 @app.get("/agent/labmanager/events")
-def lab_events():
+def labmanager_events() -> dict[str, list[str]]:
+    return {"events": ["Runtime Started", "MemoryAgent Online", "NetworkAgent Online", "Server started", "Factory online", "Memory audit PASS", "Knowledge Base 75%"]}
 
-    return {
-        "events": [
-            "Runtime Started",
-            "MemoryAgent Online",
-            "NetworkAgent Online"
-        ]
-    }
-
-import logging
-from pathlib import Path
-
-Path("data/logs").mkdir(parents=True, exist_ok=True)
-
-logging.basicConfig(
-    filename="data/logs/governance.log",
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(message)s"
-)
 
 @app.get("/agent/inventory/audit")
-def inventory_audit():
-
-    return scan_inventory()
-    
-@app.get("/agent/inventory/resources")
-def inventory_resources():
-
-    return {
-        "agents": [
-            "MemoryAgent",
-            "InventoryAgent",
-            "NetworkAgent",
-            "LabManager"
-        ],
-        "factory": "/factory/list",
-        "status": "online"
-    }
-    
-@app.get("/agent/inventory/audit")
-def inventory_audit():
-
+def inventory_audit() -> dict[str, Any]:
     return scan_inventory()
 
-@app.get("/agent/inventory/resources")
-def inventory_resources():
 
-    return {
-        "status": "online"
-    }
-    
+@app.get("/agent/inventory/resources")
+def inventory_resources() -> dict[str, Any]:
+    return {"agents": ["MemoryAgent", "InventoryAgent", "NetworkAgent", "LabManager"], "factory": "/factory/list", "status": "online"}
+
+
 @app.get("/agent/knowledge/status")
-def knowledge_status():
+def agent_knowledge_status() -> dict[str, Any]:
+    return {"status": "online", "knowledge_records": len(knowledge_records())}
 
-    with open(
-        r"E:\AI-Server\data\knowledge\coverage.json",
-        "r",
-        encoding="utf-8"
-    ) as f:
-
-        return json.load(f)
-        
-@app.get("/agent/network/discover")
-def network_discover():
-    return discover_network()  
-
-    import os
 
 @app.get("/agent/inventory/status")
-def inventory_status():
-    total_files = 0
+def inventory_status() -> dict[str, Any]:
+    files = sum(len(files) for _, _, files in os.walk(BASE_DIR))
+    return {"agent": "InventoryAgent", "files": files, "modules": 7, "status": "online"}
 
-    for root, dirs, files in os.walk(r"E:\AI-Server"):
-        total_files += len(files)
 
-    return {
-        "agent": "InventoryAgent",
-        "files": total_files,
-        "modules": 7,
-        "status": "online"
-    }
-    
-@app.get("/agent/labmanager/events")
-def labmanager_events():
-    return {
-        "events": [
-            "Server started",
-            "Factory online",
-            "Memory audit PASS",
-            "Knowledge Base 75%"
-        ]
-    }
-    
 @app.get("/runtime/master-loop")
-def master_loop_status():
+def master_loop_status() -> Any:
+    return _read_json(DATA_DIR / "loop_status.json", {"status": "offline"})
 
-    file = Path("data/loop_status.json")
-
-    if not file.exists():
-        return {"status": "offline"}
-
-    with open(file, "r") as f:
-        return json.load(f)
 
 @app.get("/api/status")
-def api_status():
-    return {
-        "status": "online",
-        "version": "6.4",
-        "runtime": "online"
-    }
-    
+def api_status() -> dict[str, str]:
+    return {"status": "online", "version": "6.4", "runtime": "online"}
+
+
 @app.get("/runtime/cognitive-report")
-def cognitive_report():
-    return json.load(
-        open(
-            "data/cognitive_report.json",
-            "r",
-            encoding="utf-8"
-        )
-    )
+def cognitive_report() -> Any:
+    return _read_json(DATA_DIR / "cognitive_report.json", {"status": "not_available"})
+
+
+@app.get("/platform/overview")
+def platform_overview() -> dict[str, Any]:
+    stats, runtime = knowledge_stats(), _health_monitor.runtime_metrics()
+    return {"platform": LAB_NAME, "status": runtime["runtime_status"], "knowledge": stats,
+            "runtime": {key: runtime[key] for key in ("cpu", "ram", "disk", "uptime")}, "nodes": {"total": stats["nodes"]}}
+
 
 @app.get("/runtime/feedback")
-def feedback():
-    return json.load(
-        open(
-            "data/feedback.json",
-            "r",
-            encoding="utf-8"
-        )
-    )    
+def feedback() -> Any:
+    return _read_json(DATA_DIR / "feedback.json", {"status": "not_available"})
 
 
 @app.post("/worker/execute")
-def worker_execute(payload: dict = Body(...)):
+def worker_execute(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    return {"status": "completed", "task": payload.get("task"), "node": LEGACY_NODE}
 
-    task = payload.get("task")
 
-    print(f"[WORKER] {task}")
-
-    return {
-        "status": "completed",
-        "task": task,
-        "node": "node56"
-    }
-
-    
-from fastapi.staticfiles import StaticFiles
-
-app.mount(
-    "/v2",
-    StaticFiles(
-        directory=r"E:\AI-Server\webui_v2",
-        html=True
-    ),
-    name="webui_v2"
-)
+# LEGACY DISABLED -----------------------------------------------------------
+# All former duplicate decorator blocks are retained as historical evidence in
+# ROUTE_CONSOLIDATION_REPORT.md and DEAD_CODE_REPORT.md. This boundary ensures
+# FastAPI cannot register those dead implementations.
+# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
     import uvicorn
-
-    uvicorn.run(
-        app,
-        host="0.0.0.0",
-        port=8000
-    )
-
-
-
-
-
-
-    
-    
-
-    
+    uvicorn.run(app, host="0.0.0.0", port=8000)

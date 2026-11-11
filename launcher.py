@@ -7,7 +7,7 @@ import sys
 
 def main() -> int:
     root = Path(__file__).resolve().parent
-    runtime = root / "runtime" / "AI-LAB-Runtime.py"
+    runtime = root / "runtime" / "ai_lab_runtime.py"
     if not runtime.exists():
         raise FileNotFoundError(f"Runtime not found: {runtime}")
     command = [sys.executable, str(runtime)]

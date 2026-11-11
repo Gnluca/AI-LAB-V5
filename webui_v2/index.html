@@ -1,108 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI LAB v2 - Command Center Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B1020">
+  <title>AI-LAB · Command Center V7</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigazione principale">
+      <a class="brand" href="#overview" aria-label="AI-LAB Command Center home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-copy"><strong>AI-LAB</strong><small>COMMAND CENTER</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav">
+        <a class="nav-link is-active" href="#overview"><span class="nav-icon">◈</span>Panoramica</a>
+        <a class="nav-link" href="#system-status"><span class="nav-icon">⌁</span>System Status</a>
+        <a class="nav-link" href="#governance"><span class="nav-icon">▤</span>Governance</a>
+        <a class="nav-link" href="#factory"><span class="nav-icon">⌘</span>Factory</a>
+        <a class="nav-link" href="#memory"><span class="nav-icon">◉</span>Memory Agent</a>
+        <a class="nav-link" href="#inventory"><span class="nav-icon">▦</span>Inventory Agent</a>
+        <a class="nav-link" href="#knowledge"><span class="nav-icon">▧</span>Knowledge Base</a>
+        <a class="nav-link" href="#network"><span class="nav-icon">⌘</span>Network Agent</a>
+        <a class="nav-link" href="#event-stream"><span class="nav-icon">≋</span>Event Stream</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot" data-connection-dot></span>
+        <span><strong data-connection-state>Connessione in attesa</strong><small>API AI-LAB · same origin</small></span>
+      </div>
+    </aside>
 
-    <header class="dashboard-header">
-        <h1>[ AI LAB V5.2 ] COMMAND CENTER DASHBOARD</h1>
-        <div class="system-info">
-            <span>VERSION: v2.0</span> | 
-            <span id="knowledge-coverage-status">Knowledge Coverage: --%</span> |
-            <span id="global-health-score" class="metric-value status-ok">HEALTH SCORE: N/A</span>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Apri navigazione" aria-expanded="false">☰</button>
+        <div class="topbar-title"><span class="eyebrow">AI-LAB / CONTROL PLANE</span><strong>Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="live-indicator"><span class="pulse-dot"></span>LIVE</span>
+          <span class="topbar-version">V7 · RELEASE CANDIDATE</span>
+          <button class="button button-secondary" id="refresh-button" type="button"><span aria-hidden="true">↻</span><span>Aggiorna</span></button>
         </div>
-    </header>
+      </header>
 
-    <div class="dashboard-grid">
-        
-        <!-- SEZIONE 1: System Health (MetricGauge) -->
-        <section id="system-metrics" class="widget-container card health-monitor">
-            <h2>1. SYSTEM HEALTH MONITOR</h2>
-            <div class="metric-group">
-                <div class="gauge-card"><span data-resource="cpu">%</span> CPU Load</div>
-                <div class="gauge-card"><span data-resource="ram">%</span> RAM Usage</div>
-                <div class="gauge-card"><span data-resource="vram">%</span> VRAM Load</div>
+      <main id="overview" class="main-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">PANORAMICA SISTEMA</p>
+            <h1>AI-LAB Command Center</h1>
+            <p class="page-description">Stato operativo, governance e servizi AI in un’unica vista.</p>
+          </div>
+          <div class="update-meta"><span class="meta-label">Ultimo aggiornamento</span><strong id="last-updated">In attesa dei dati</strong></div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Indicatori principali">
+          <article class="kpi-card"><div class="kpi-heading"><span>AGENTI ATTIVI</span><span class="kpi-icon">◉</span></div><strong class="kpi-value" data-kpi="active-agents">N/D</strong><span class="kpi-footnote">Valore dai dati API disponibili</span></article>
+          <article class="kpi-card"><div class="kpi-heading"><span>KNOWLEDGE COVERAGE</span><span class="kpi-icon">▧</span></div><strong class="kpi-value" data-kpi="knowledge-coverage">N/D</strong><span class="kpi-footnote">Copertura riportata dall’endpoint</span></article>
+          <article class="kpi-card"><div class="kpi-heading"><span>NODI CONNESSI</span><span class="kpi-icon">⌘</span></div><strong class="kpi-value" data-kpi="connected-nodes">N/D</strong><span class="kpi-footnote">Conteggio esplicito, se disponibile</span></article>
+          <article class="kpi-card"><div class="kpi-heading"><span>RUNTIME HEALTH</span><span class="kpi-icon">⌁</span></div><strong class="kpi-value" data-kpi="runtime-health">N/D</strong><span class="kpi-footnote">Stato riportato dall’endpoint</span></article>
+        </section>
+
+        <div class="section-heading"><div><p class="eyebrow">SERVIZI E GOVERNANCE</p><h2>Operational overview</h2></div><span class="section-note">I dati sono letti dagli endpoint documentati</span></div>
+
+        <section class="dashboard-grid" aria-label="Moduli AI-LAB">
+          <article class="panel panel-span-2" id="system-status">
+            <div class="panel-heading"><div><p class="eyebrow">01 / INFRASTRUTTURA</p><h2>System Status</h2></div><span class="state-chip" data-panel-state="status">IN ATTESA</span></div>
+            <p class="panel-description">Utilizzo risorse e stato runtime riportati dal servizio di stato.</p>
+            <div class="semantic-grid" id="system-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/status</code></div>
+            <div class="payload-grid" data-endpoint-panel="status"></div>
+          </article>
+
+          <article class="panel" id="governance">
+            <div class="panel-heading"><div><p class="eyebrow">02 / CONTROL PLANE</p><h2>Governance Center</h2></div><span class="state-chip" data-panel-state="labmanagerStatus">IN ATTESA</span></div>
+            <p class="panel-description">LabManager, registry, fingerprint e Passport Authority se esposti dal payload.</p>
+            <div class="semantic-grid" id="governance-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/labmanager/status</code></div>
+            <div class="payload-grid" data-endpoint-panel="labmanagerStatus"></div>
+          </article>
+
+          <article class="panel" id="factory">
+            <div class="panel-heading"><div><p class="eyebrow">03 / AGENT FACTORY</p><h2>Factory</h2></div><span class="state-chip" data-panel-state="factoryStatus">IN ATTESA</span></div>
+            <p class="panel-description">Stato della factory, agenti registrati, memoria e modello.</p>
+            <div class="semantic-grid" id="factory-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/factory/status</code></div>
+            <div class="payload-grid" data-endpoint-panel="factoryStatus"></div>
+          </article>
+
+          <article class="panel" id="memory">
+            <div class="panel-heading"><div><p class="eyebrow">04 / MEMORY</p><h2>Memory Agent</h2></div><span class="state-chip" data-panel-state="memoryAudit">IN ATTESA</span></div>
+            <p class="panel-description">Audit di stato, test di lettura/scrittura, coerenza e garbage collection.</p>
+            <div class="semantic-grid" id="memory-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/memory/audit</code></div>
+            <div class="payload-grid" data-endpoint-panel="memoryAudit"></div>
+          </article>
+
+          <article class="panel" id="inventory">
+            <div class="panel-heading"><div><p class="eyebrow">05 / INVENTORY</p><h2>Inventory Agent</h2></div><span class="state-chip" data-panel-state="inventoryAudit">IN ATTESA</span></div>
+            <p class="panel-description">Record inventario, unità e stato segnalati dal servizio.</p>
+            <div class="semantic-grid" id="inventory-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/inventory/audit</code></div>
+            <div class="payload-grid" data-endpoint-panel="inventoryAudit"></div>
+          </article>
+
+          <article class="panel" id="knowledge">
+            <div class="panel-heading"><div><p class="eyebrow">06 / KNOWLEDGE</p><h2>Knowledge Base</h2></div><span class="state-chip" data-panel-state="knowledgeStatus">IN ATTESA</span></div>
+            <p class="panel-description">Coverage, documenti, agenti ed endpoint riportati dal servizio knowledge.</p>
+            <div class="semantic-grid" id="knowledge-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/knowledge/status</code></div>
+            <div class="payload-grid" data-endpoint-panel="knowledgeStatus"></div>
+          </article>
+
+          <article class="panel panel-span-2" id="network">
+            <div class="panel-heading"><div><p class="eyebrow">07 / NETWORK</p><h2>Network Agent</h2></div><span class="state-chip" data-panel-state="network">IN ATTESA</span></div>
+            <p class="panel-description">Node41, Node56, service discovery e agenti attivi, quando presenti nelle risposte API.</p>
+            <div class="semantic-grid" id="network-fields"></div>
+            <div class="endpoint-columns">
+              <div><div class="endpoint-meta"><span>Nodi LabManager</span><code>/agent/labmanager/nodes</code></div><div class="payload-grid" data-endpoint-panel="labmanagerNodes"></div></div>
+              <div><div class="endpoint-meta"><span>Service discovery</span><code>/agent/network/discover</code></div><div class="payload-grid" data-endpoint-panel="networkDiscover"></div></div>
             </div>
+          </article>
+
+          <article class="panel panel-span-2 event-panel" id="event-stream">
+            <div class="panel-heading"><div><p class="eyebrow">08 / LIVE TELEMETRY</p><h2>Event Stream</h2></div><span class="state-chip" data-panel-state="labmanagerEvents">IN ATTESA</span></div>
+            <p class="panel-description">Eventi restituiti dal feed LabManager; il pannello si aggiorna insieme agli altri endpoint.</p>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/labmanager/events</code></div>
+            <ol class="event-list" id="event-list" aria-live="polite"><li class="empty-state">In attesa dei dati API…</li></ol>
+          </article>
         </section>
-
-        <!-- SEZIONE 2: Runtime (StatusPanel & MasterLoop) -->
-        <section id="runtime-status" class="widget-container card runtime-monitor">
-            <h2>2. RUNTIME CORE</h2>
-            <div class="panel-details">
-                <p><strong>Master Loop State:</strong> <span class="runtime-value">Initializing...</span></p>
-                <p><strong>Current Cycle:</strong> <span id="current-cycle" class="runtime-value">N/A</span></p>
-                <p><strong>Uptime:</strong> <span id="uptime-display" class="runtime-value">0s</span></p>
-            </div>
-        </section>
-
-        <!-- SEZIONE 3: Cognitive Core (StatusPanel & Citazione Integrata) -->
-        <section id="cognitive-core" class="widget-container card core-monitor">
-            <h2>3. COGNITIVE CORE</h2>
-            <div class="panel-details">
-                <p><strong>Last Observation:</strong> <span id="observation-status" class="runtime-value">Aguardando dati...</span></p>
-                <p><strong>Active Goals:</strong> <span id="active-goals" class="agent-list">Governance, MemoryAgentV1</span></p>
-                <p><strong>Decision Engine State:</strong> <span class="status-indicator status-ok">Optimal</span></p>
-            </div>
-        </section>
-
-        <!-- SEZIONE 4: Infrastructure (StatusPanel) -->
-        <section id="infrastructure" class="widget-container card infra-monitor">
-            <h2>4. INFRASTRUCTURE STATUS</h2>
-            <div class="status-grid agent-grid">
-                <div class="agent-card"
-     data-role="primary_node"
-     id="node41">
-</div>
-
-<div class="agent-card"
-     data-role="secondary_node"
-     id="node56">
-</div>
-
-<div class="agent-card"
-     data-role="ollama"
-     id="ollama">
-</div>
-
-<div class="agent-card"
-     data-role="runtime"
-     id="runtime">
-</div>
-
-        </section>
-
-        <!-- SEZIONE 5: Task Center (TaskCenter) -->
-        <section id="task-center" class="widget-container card task-monitor">
-            <h2>5. TASK CENTER</h2>
-            <div class="task-details">
-                <h4>📋 Task Queue</h4>
-                <ul id="task-queue-list"><li>Data Ingestion (Pendente)</li><li>Model Fine-Tuning (Pending)</li></ul>
-                
-                <h4 style="margin-top: 15px;">✅ Ultimi Tasks Eseguiti</h4>
-                <div class="log-history">Last Run: MemoryAgentV1 | Status: Success</div>
-            </div>
-        </section>
-
-    </div> <!-- Fine dashboard-grid -->
-
-
-    <!-- SEZIONE 6: Event Feed (EventLogger) -->
-    <section id="event-feed" class="widget-container card event-monitor">
-        <h2>6. REAL-TIME EVENT FEED</h2>
-        <div id="event-stream" class="log-scroll-area">
-            <!-- Gli eventi verranno inseriti qui da JavaScript -->
-            <div class="log-item">[INIT] Sistema avviato, caricamento componenti V5.2 completato.</div>
-            <div class="log-item status-warning">[WARN] Connessione al Knowledge Base parzialmente degradata (13.95%).</div>
-        </div>
-    </section>
-
-
-    <!-- Importazione dei moduli JS per la modularità -->
-    <script type="module" src="./app.js"></script>
-
+        <footer class="page-footer"><span>AI-LAB Command Center V7</span><span>Solo endpoint presenti nell’inventario API fornito</span></footer>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

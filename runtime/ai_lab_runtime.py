@@ -31,7 +31,7 @@ if sock.connect_ex(("127.0.0.1", 8000)) == 0:
 # Import applicazione FastAPI
 # ROOT è già inserito nel sys.path sopra
 
-from server.server import app
+from server import app
 import threading
 
 import importlib.util
@@ -42,16 +42,13 @@ MASTER_LOOP_PATH = os.path.join(
     "master_loop.py"
 )
 
-spec = importlib.util.spec_from_file_location(
-    "master_loop",
-    MASTER_LOOP_PATH
-)
-
-master_loop_module = importlib.util.module_from_spec(spec)
-
-spec.loader.exec_module(master_loop_module)
-
-MasterLoop = master_loop_module.MasterLoop
+MasterLoop = None
+if os.path.exists(MASTER_LOOP_PATH):
+    spec = importlib.util.spec_from_file_location("master_loop", MASTER_LOOP_PATH)
+    if spec and spec.loader:
+        master_loop_module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(master_loop_module)
+        MasterLoop = master_loop_module.MasterLoop
 
 LAB_STATUS = {
     "runtime": False,
@@ -114,8 +111,10 @@ def start_master_loop():
 
     try:
 
+        if MasterLoop is None:
+            print("[MASTER LOOP] modulo non presente nel checkout; loop disabilitato")
+            return
         loop = MasterLoop()
-
         loop.run()
 
     except Exception as e:

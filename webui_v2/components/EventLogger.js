@@ -1,118 +1,70 @@
-// components/EventLogger.js
+import { findField, formatValue } from './utils.js';
 
-import { renderComponent } from './utils.js';
-
-const loggerContainer = document.getElementById("event-stream");
-
-/**
- * Ottiene un report cognitivo (log degli eventi) dall'AI Lab.
- */
- 
-async function fetchCognitiveReport() {
-
-    console.log(
-    "Fetching runtime data from /runtime/master-loop..."
-);
-
-    try {
-        const response = await fetch('/runtime/master-loop');
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status code: ${response.status}`);
-        }
-
-        return await response.json();
-
-    } catch (error) {
-
-        console.warn("Could not fetch cognitive report:", error);
-        return [];
-    }
+function getEventItems(data) {
+  if (Array.isArray(data)) return data;
+  const found = findField(data, ['events', 'items', 'results', 'event_list']);
+  if (found && Array.isArray(found.value)) return found.value;
+  return data === null || data === undefined ? [] : [data];
 }
 
-/**
- * Invia l'eventuale feedback utente al sistema AI Lab.
- */
- 
-async function sendUserFeedback(feedbackText) {
-    if (!feedbackText || typeof feedbackText !== 'string') {
-        alert("Per favore, inserisci un feedback valido.");
-        return;
-    }
-
-    console.log(`Sending user feedback: ${feedbackText}...`);
-    try {
-        const response = await fetch('/runtime/feedback', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ message: feedbackText, source: "WebUI" })
-        });
-
-        if (response.ok) {
-             alert("Feedback inviato con successo!");
-        } else {
-            const errorBody = await response.text();
-            console.error("Failed to send feedback:", errorBody);
-            alert(`Errore nell'invio del feedback: ${errorBody}`);
-        }
-    } catch (error) {
-        console.error("Network error while sending feedback:", error);
-        alert("Errore di rete durante l'invio del feedback.");
-    }
+function eventMessage(event) {
+  if (event === null || typeof event !== 'object') return formatValue(event);
+  const found = findField(event, ['message', 'event', 'action', 'description', 'type', 'name']);
+  if (found) return formatValue(found.value);
+  try { return JSON.stringify(event); } catch { return '[evento non serializzabile]'; }
 }
 
-/**
- * Renderizza gli eventi nel logger.
- * @param {Array<Object>} events Array di oggetti evento/log.
- */
- 
-function renderLogs(report) {
-
-    if (!loggerContainer) return;
-
-    let html = "";
-
-    if (report.context?.problems) {
-        html += report.context.problems.map(problem => `
-            <div class="log-entry log-warning">
-                [WARNING] ${problem}
-            </div>
-        `).join("");
-    }
-
-    if (report.goals) {
-        html += report.goals.map(goal => `
-            <div class="log-entry log-info">
-                [GOAL] ${goal.goal}
-                (Priority ${goal.priority})
-            </div>
-        `).join("");
-    }
-
-    if (!html) {
-        html = `
-            <div class="log-info">
-                Nessun evento disponibile
-            </div>
-        `;
-    }
-
-    loggerContainer.innerHTML = html;
+function eventTimestamp(event) {
+  const found = findField(event, ['timestamp', 'time', 'created_at', 'createdAt', 'date']);
+  return found ? formatValue(found.value) : 'timestamp n/d';
 }
 
+function severityClass(event) {
+  const found = findField(event, ['severity', 'level', 'status', 'type']);
+  const text = found ? String(found.value).toLowerCase() : '';
+  if (/error|critical|failed|down/.test(text)) return 'is-error';
+  if (/warn|degraded/.test(text)) return 'is-warning';
+  return '';
+}
 
-/**
- * Funzione principale di inizializzazione del componente Event Logger.
- */
-export async function initializeEventLogger() {
-    if (!loggerContainer) {
-        console.error("Elemento HTML #event-logger non trovato.");
-        return;
-    }
-
-    // Esegue il fetch iniziale del report cognitivo
-    const initialLogs = await fetchCognitiveReport();
-    renderLogs(initialLogs);
+export function renderEventLogger(result) {
+  const list = document.getElementById('event-list');
+  if (!list) return;
+  const chip = document.querySelector('[data-panel-state="labmanagerEvents"]');
+  if (chip) {
+    chip.classList.remove('is-ok', 'is-error');
+    chip.textContent = result?.ok ? 'ONLINE' : 'ERRORE';
+    chip.classList.add(result?.ok ? 'is-ok' : 'is-error');
+  }
+  list.replaceChildren();
+  if (!result?.ok) {
+    const item = document.createElement('li');
+    item.className = 'error-state';
+    item.textContent = `Eventi non disponibili: ${result?.error || 'endpoint in attesa'}`;
+    list.append(item);
+    return;
+  }
+  const events = getEventItems(result.data);
+  if (!events.length) {
+    const item = document.createElement('li');
+    item.className = 'empty-state';
+    item.textContent = 'Nessun evento restituito dall’endpoint.';
+    list.append(item);
+    return;
+  }
+  for (const event of events.slice(0, 100)) {
+    const item = document.createElement('li');
+    item.className = `event-item ${severityClass(event)}`.trim();
+    const time = document.createElement('time');
+    time.className = 'event-time';
+    time.textContent = eventTimestamp(event);
+    const marker = document.createElement('span');
+    marker.className = 'event-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    const message = document.createElement('span');
+    message.className = 'event-message';
+    message.textContent = eventMessage(event);
+    item.append(time, marker, message);
+    list.append(item);
+  }
 }

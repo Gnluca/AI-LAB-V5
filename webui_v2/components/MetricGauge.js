@@ -1,79 +1,31 @@
-// MetricGauge.js
+import { findField, formatValue } from './utils.js';
 
-export function updateGauge(resource, value) {
-    const element =
-        document.querySelector(
-            `[data-resource="${resource}"]`
-        );
+const kpis = [
+  {id: 'active-agents',sources: ['factoryStatus', 'networkDiscover', 'knowledgeStatus'],aliases: ['agents','active_agents','agents_active','active_agent_count']},
+  { id: 'knowledge-coverage', sources: ['knowledgeStatus'], aliases: ['coverage', 'coverage_percent', 'knowledge_coverage', 'coverage_pct'], percent: true },
+  {id: 'connected-nodes',sources: ['networkDiscover', 'labmanagerNodes'],aliases: ['nodes','connected_nodes','connected_node_count','nodes_connected']},
+  {id: 'runtime-health',sources: ['status'],aliases: ['runtime','runtime_health','health_score','runtime_status']}];
 
-    if (!element) return;
-
-    element.textContent =
-        `${Math.round(value)}%`;
+function displayMetric(value, percent = false) {
+  if (Array.isArray(value)) return String(value.length);
+  if (percent && typeof value === 'number') {
+    const normalized = value >= 0 && value <= 1 ? value * 100 : value;
+    return `${Number(normalized.toFixed(1))}%`;
+  }
+  return formatValue(value);
 }
 
-export function updateGlobalHealthScore(score) {
-    const element =
-        document.getElementById(
-            'global-health-score'
-        );
-
-    if (!element) return;
-
-    element.textContent =
-        `HEALTH SCORE: ${Math.round(score)}%`;
-}
-
-export async function initializeMetricGauge() {
-
-    async function refresh() {
-
-        try {
-
-            const response =
-                await fetch('/hardware');
-
-            const data =
-                await response.json();
-
-            updateGauge(
-                'cpu',
-                data.cpu ?? 0
-            );
-
-            updateGauge(
-                'ram',
-                data.ram ?? 0
-            );
-
-            updateGauge(
-                'vram',
-                data.disk ?? 0
-            );
-
-            const score =
-                100 -
-                Math.max(
-                    data.cpu ?? 0,
-                    data.ram ?? 0,
-                    data.disk ?? 0
-                );
-
-            updateGlobalHealthScore(score);
-
-        } catch (err) {
-
-            console.error(
-                'MetricGauge error:',
-                err
-            );
-        }
+export function renderKpis(results) {
+  for (const item of kpis) {
+    const target = document.querySelector(`[data-kpi="${item.id}"]`);
+    if (!target) continue;
+    let match = null;
+    for (const sourceKey of item.sources) {
+      const source = results[sourceKey];
+      if (!source?.ok) continue;
+      match = findField(source.data, item.aliases);
+      if (match) break;
     }
-
-    await refresh();
-
-    setInterval(
-        refresh,
-        5000
-    );
+    target.textContent = match ? displayMetric(match.value, item.percent) : 'N/D';
+  }
 }

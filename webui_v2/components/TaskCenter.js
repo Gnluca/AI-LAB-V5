@@ -1,62 +1,9 @@
-// components/TaskCenter.js
-
-import { getMasterLoop } from './apiHelper.js';
-
-function renderMasterLoop(data) {
-
-    const cycleElement =
-        document.getElementById('current-cycle');
-
-    const uptimeElement =
-        document.getElementById('uptime-display');
-
-    const runtimeState =
-        document.querySelector(
-            '#runtime-status .runtime-value'
-        );
-
-    if (!data || typeof data !== 'object') {
-        console.warn(
-            '[TaskCenter] Dati master loop non validi'
-        );
-        return;
-    }
-
-    if (runtimeState) {
-        runtimeState.textContent =
-            data.status || 'UNKNOWN';
-    }
-
-    if (cycleElement) {
-        cycleElement.textContent =
-            data.cycle ?? '-';
-    }
-
-    if (uptimeElement) {
-        uptimeElement.textContent =
-            data.uptime_seconds ?? '-';
-    }
-}
-
-export async function refreshTaskCenter() {
-
-    const data = await getMasterLoop();
-
-    if (!data.error) {
-        renderMasterLoop(data);
-    }
-}
-
+// Il Task Center precedente mostrava una coda statica e chiamava endpoint fuori
+// dall’inventario V7. La relativa UI è stata rimossa: non esiste un endpoint task
+// nell’AI-LAB-API.md allegato. File mantenuto per compatibilità con import legacy.
 export async function initializeTaskCenter() {
-    startTaskCenter();
+  return false;
 }
-
 export function startTaskCenter() {
-
-    refreshTaskCenter();
-
-    setInterval(
-        refreshTaskCenter,
-        5000
-    );
+  return false;
 }
