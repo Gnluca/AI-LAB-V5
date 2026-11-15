@@ -1,0 +1,13 @@
+@"
+__pycache__/
+*.pyc
+
+.cleanup-backup/
+
+logs/
+
+data/*.db
+data/*.sqlite3
+
+*.zip
+"@ | Out-File .gitignore -Encoding utf8
