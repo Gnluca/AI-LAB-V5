@@ -1,0 +1,55 @@
+{
+  "runtime": {
+    "default_mode": "background",
+    "headless_bootstrap": true,
+    "low_cpu_priority": true,
+    "status_api": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 8765,
+      "ai_server_url": "http://127.0.0.1:8000"
+    }
+  },
+  "gaming_detection": {
+    "enabled": true,
+    "poll_interval_s": 2.0,
+    "restore_delay_s": 3.0,
+    "restore_mode": "background",
+    "case_sensitive": false,
+    "process_names": [],
+    "process_prefixes": [],
+    "executable_path_keywords": [
+      "steamapps\\common",
+      "epic games",
+      "gog galaxy",
+      "riot games",
+      "ubisoft game launcher",
+      "ea games",
+      "xboxgames"
+    ]
+  },
+  "resource_discovery": {
+    "enabled": true,
+    "scan_interval_s": 30.0,
+    "suspend_in_gaming": true,
+    "suspend_in_sleep": true,
+    "state_file": "data/discovered_resources.json",
+    "watch_paths": [
+      ".",
+      "data",
+      "models",
+      "src"
+    ],
+    "watch_extensions": [
+      ".py",
+      ".json",
+      ".toml",
+      ".sqlite3",
+      ".db",
+      ".gguf"
+    ],
+    "ollama_url": "http://127.0.0.1:11434",
+    "ai_server_url": "http://127.0.0.1:8000",
+    "check_network_endpoints": true
+  }
+}

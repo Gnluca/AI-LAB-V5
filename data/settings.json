@@ -1,0 +1,13 @@
+{
+  "theme": "dark",
+  "ollama_url": "http://localhost:11434",
+  "ollama_timeout": 180,
+  "default_model": "llama3.1",
+  "rag_top_k": 4,
+  "rag_chunk_size": 900,
+  "rag_chunk_overlap": 150,
+  "rag_min_coverage": 0.5,
+  "rag_max_context_chars": 6000,
+  "llm_temperature": 0.0,
+  "llm_num_ctx": 4096
+}

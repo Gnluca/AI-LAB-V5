@@ -1,0 +1,10 @@
+^E:\AI-LAB-STUDIO\BUILD\CMAKEFILES\1008A4543055052F326197CB36D5B361\GENERATE.STAMP.RULE
+setlocal
+C:\Users\lucaa\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -SE:/AI-LAB-Studio -BE:/AI-LAB-Studio/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file E:/AI-LAB-Studio/build/AI_LAB_Studio.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

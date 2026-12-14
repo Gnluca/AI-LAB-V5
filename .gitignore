@@ -1,6 +1,6 @@
-@"
 __pycache__/
 *.pyc
+.pytest_cache/
 
 .cleanup-backup/
 
@@ -10,4 +10,3 @@ data/*.db
 data/*.sqlite3
 
 *.zip
-"@ | Out-File .gitignore -Encoding utf8

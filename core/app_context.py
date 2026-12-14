@@ -1,12 +1,24 @@
 from __future__ import annotations
 
 import inspect
+import os
 from pathlib import Path
 from typing import Optional
 
+from core.control_cycle_manager import (
+    ConfigIntegrityHealthCheck,
+    ControlCycleManager,
+    DatabaseHealthCheck,
+    EventBusHealthCheck,
+    OllamaHealthCheck,
+    RAGRetrieverHealthCheck,
+    WorkspaceFoldersHealthCheck,
+)
+from core.event_bus import EventBus
 from core.logging_service import LoggingService
-from core.ollama_service import OllamaService
-from core.paths import DB_PATH, INITIAL_SCHEMA_PATH
+from providers.base_provider import LLMProvider
+from providers.ollama_service import OllamaProvider
+from core.paths import DATA_DIR, DB_PATH, INITIAL_SCHEMA_PATH, ROOT_DIR
 from core.rag_service import KnowledgeRetriever
 from core.settings import Settings
 from models.conversation import Conversation
@@ -16,6 +28,8 @@ from storage.conversation_repository import ConversationRepository
 from storage.database import DatabaseManager
 from storage.message_repository import MessageRepository
 from storage.project_repository import ProjectRepository
+from src.control_center import ControlCenter
+from src.memory.memory_manager import MemoryManager
 
 
 class AppContext:
@@ -25,6 +39,8 @@ class AppContext:
         self,
         db_path: Optional[Path | str] = None,
         ollama_base_url: Optional[str] = None,
+        health_check_interval_ms: int = 15_000,
+        auto_start_health_checks: bool = True,
     ) -> None:
         resolved_path = Path(db_path) if db_path is not None else DB_PATH
 
@@ -38,9 +54,10 @@ class AppContext:
         resolved_path.parent.mkdir(parents=True, exist_ok=True)
         self.db_path: Path = resolved_path
 
-        # 0. LoggingService e Settings
+        # 0. LoggingService, Settings ed EventBus
         self.logger: LoggingService = LoggingService()
         self.settings: Settings = Settings()
+        self.events: EventBus = EventBus()
 
         # 1. DatabaseManager da storage/database.py
         self.database: DatabaseManager = DatabaseManager(self.db_path)
@@ -49,8 +66,32 @@ class AppContext:
         # 2. Repository di dominio e record predefiniti
         self._initialize_repositories()
 
-        # 3. Servizi core (OllamaService e KnowledgeRetriever con entrambi gli alias)
+        # 3. Servizi core (LLMProvider/OllamaProvider e KnowledgeRetriever con alias)
         self._initialize_services(ollama_base_url=ollama_base_url)
+
+        # Aliases required by control center consumers
+
+        # Il Control Center usa un bus headless (senza Qt); gli eventi di salute sono
+        # inoltrati al bus Qt dell'applicazione perché la GUI possa reagire.
+        self.memory_manager = MemoryManager()
+        self.rag_service = self.retriever
+        self.control_center = ControlCenter(
+            memory_manager=self.memory_manager,
+            rag_service=self.rag_service,
+            ollama_url=self.settings.ollama_url,
+            default_project_id=self.default_project.id,
+        )
+        self.event_bus = self.control_center.event_bus
+        self.control_center.event_bus.subscribe(
+            "health.updated", lambda event: self.events.health_status_changed.emit(event.payload)
+        )
+        
+        # 4. Control Cycle Manager per verifica periodica dello stato applicativo
+        if os.getenv("AI_LAB_HEADLESS", "0") != "1":
+            self._initialize_control_cycle(
+                interval_ms=health_check_interval_ms,
+                auto_start=auto_start_health_checks,
+            )
 
     def _initialize_database(self) -> None:
         if hasattr(self.database, "initialize"):
@@ -73,14 +114,14 @@ class AppContext:
         self.artifacts: ArtifactRepository = ArtifactRepository(self.database)
 
     def _initialize_services(self, ollama_base_url: Optional[str] = None) -> None:
-        # Inizializzazione OllamaService
-        ollama_sig = inspect.signature(OllamaService.__init__)
-        if ollama_base_url is not None and len(ollama_sig.parameters) > 1:
-            self.ollama: OllamaService = OllamaService(ollama_base_url)
-        else:
-            self.ollama: OllamaService = OllamaService()
+        resolved_url = ollama_base_url if ollama_base_url is not None else self.settings.ollama_url
+        resolved_timeout = self.settings.ollama_timeout
+        self.llm_provider: LLMProvider = OllamaProvider(
+            base_url=resolved_url,
+            timeout=resolved_timeout,
+        )
+        self.ollama: LLMProvider = self.llm_provider
 
-        # Inizializzazione KnowledgeRetriever con robustezza sui parametri
         retriever_sig = inspect.signature(KnowledgeRetriever.__init__)
         retriever_params = retriever_sig.parameters
         retriever_kwargs = {}
@@ -111,9 +152,36 @@ class AppContext:
                     except TypeError:
                         instance = KnowledgeRetriever()
 
-        # Esposizione di entrambi gli alias per compatibilità
         self.retriever: KnowledgeRetriever = instance
         self.knowledge_retriever: KnowledgeRetriever = self.retriever
+
+    def _initialize_control_cycle(self, interval_ms: int = 15_000, auto_start: bool = True) -> None:
+        self.control_cycle: ControlCycleManager = ControlCycleManager(
+            interval_ms=interval_ms,
+            event_bus=self.events,
+            logger=self.logger,
+        )
+
+        workspace_folders = [
+            DATA_DIR,
+            ROOT_DIR / "logs",
+            ROOT_DIR / "temp",
+            ROOT_DIR / "exports",
+            ROOT_DIR / "Artifacts",
+            ROOT_DIR / "Projects",
+        ]
+
+        self.control_center.start()
+        self.control_cycle.register_check(OllamaHealthCheck(self.llm_provider))
+        self.control_cycle.register_check(
+            RAGRetrieverHealthCheck(self.retriever, project_id=self.default_project.id)
+        )
+        self.control_cycle.register_check(EventBusHealthCheck(self.events))
+        self.control_cycle.register_check(WorkspaceFoldersHealthCheck(workspace_folders))
+        self.control_cycle.register_check(ConfigIntegrityHealthCheck(self.settings))
+
+        if auto_start:
+            self.control_cycle.start(run_immediately=True)
 
     def get_default_project(self) -> Project:
         return self.default_project
@@ -124,11 +192,17 @@ class AppContext:
     def get_logger(self) -> LoggingService:
         return self.logger
 
-    def get_ollama_service(self) -> OllamaService:
+    def get_llm_provider(self) -> LLMProvider:
+        return self.llm_provider
+
+    def get_ollama_service(self) -> LLMProvider:
         return self.ollama
 
     def get_knowledge_retriever(self) -> KnowledgeRetriever:
         return self.knowledge_retriever
+
+    def get_control_cycle_manager(self) -> ControlCycleManager:
+        return self.control_cycle
 
     @classmethod
     def create(
@@ -139,6 +213,10 @@ class AppContext:
         return cls(db_path=db_path, ollama_base_url=ollama_base_url)
 
     def close(self) -> None:
+        if getattr(self, "control_center", None) is not None:
+            self.control_center.stop()
+        if hasattr(self, "control_cycle") and self.control_cycle is not None:
+            self.control_cycle.stop()
         if hasattr(self.database, "close"):
             self.database.close()
 

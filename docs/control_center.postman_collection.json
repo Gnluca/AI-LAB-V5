@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "AI-LAB Control Center",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Importabile in Postman e Insomnia. Avvio: python -m src.control_center"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8765"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "task_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Status (refresh)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/status?refresh=true",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "refresh",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ollama models",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/ollama/models",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "ollama",
+            "models"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cycle run (async)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cycle/run",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cycle",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Quale database usa AI-LAB Studio?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Cycle run (wait)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cycle/run",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cycle",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Quale database usa AI-LAB Studio?\",\n  \"wait\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Cycle run (generate)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cycle/run",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cycle",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Quale database usa AI-LAB Studio?\",\n  \"generate\": true,\n  \"wait\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Task",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/task/{{task_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "task",
+            "{{task_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Memory store",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/memory/store",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "memory",
+            "store"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"nota\",\n  \"value\": {\n    \"testo\": \"ciao\"\n  },\n  \"tags\": [\n    \"demo\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "RAG search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/rag/search",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "rag",
+            "search"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"database SQLite\",\n  \"top_k\": 3\n}"
+        }
+      }
+    }
+  ]
+}
