@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-12-03 08:52:00 UTC",
+  "repository_root": "E:\\AI-LAB-Studio",
+  "dry_run": true,
+  "files_moved": 0,
+  "candidates_count": 21,
+  "candidates": [
+    {
+      "path": "001_initial (1).sql",
+      "reason": "File `001_initial (1).sql` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "001_initial.sql",
+      "reason": "File `001_initial.sql` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "data/ai_lab_studio.db",
+      "reason": "File `data/ai_lab_studio.db` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "data/ai_lab_studio.sqlite3",
+      "reason": "File `data/ai_lab_studio.sqlite3` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "database_manager.py",
+      "reason": "File `database_manager.py` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "storage/artifact_repository.py",
+      "reason": "File `storage/artifact_repository.py` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "storage/conversation_repository.py",
+      "reason": "File `storage/conversation_repository.py` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "storage/database.py",
+      "reason": "File `storage/database.py` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "storage/message_repository.py",
+      "reason": "File `storage/message_repository.py` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "storage/project_repository.py",
+      "reason": "File `storage/project_repository.py` fuori dal percorso Source of Truth `database/database_manager.py`.",
+      "domain": "Database",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "core/ollama_service.py",
+      "reason": "File `core/ollama_service.py` fuori dal percorso Source of Truth `providers/`.",
+      "domain": "Providers",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "chat_service.py",
+      "reason": "File `chat_service.py` fuori dal percorso Source of Truth `services/`.",
+      "domain": "Services",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "conversation_service.py",
+      "reason": "File `conversation_service.py` fuori dal percorso Source of Truth `services/`.",
+      "domain": "Services",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "artifact.py.py",
+      "reason": "File `artifact.py.py` fuori dal percorso Source of Truth `models/`.",
+      "domain": "Models",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "conversation.py",
+      "reason": "File `conversation.py` fuori dal percorso Source of Truth `models/`.",
+      "domain": "Models",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "message.py",
+      "reason": "File `message.py` fuori dal percorso Source of Truth `models/`.",
+      "domain": "Models",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "project.py",
+      "reason": "File `project.py` fuori dal percorso Source of Truth `models/`.",
+      "domain": "Models",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "core/grounding.py",
+      "reason": "File `core/grounding.py` fuori dal percorso Source of Truth `rag/`.",
+      "domain": "RAG",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "core/rag_service.py",
+      "reason": "File `core/rag_service.py` fuori dal percorso Source of Truth `rag/`.",
+      "domain": "RAG",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "app.py",
+      "reason": "Duplicato nella root di `app.py` (api/app.py, app.py)",
+      "domain": "RootDuplicate",
+      "action": "review_and_archive_only"
+    },
+    {
+      "path": "main.cpp",
+      "reason": "Duplicato nella root di `main.cpp` (main.cpp, src/cli/main.cpp)",
+      "domain": "RootDuplicate",
+      "action": "review_and_archive_only"
+    }
+  ]
+}

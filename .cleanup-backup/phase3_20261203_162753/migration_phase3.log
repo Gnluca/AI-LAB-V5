@@ -1,0 +1,7 @@
+[2026-12-03 16:27:53] === PHASE 3 START ===
+[2026-12-03 16:27:53] Creazione wrapper compatibilità
+[2026-12-03 16:27:53] Aggiornato core/ollama_service.py
+[2026-12-03 16:27:53] Report generato
+[2026-12-03 16:27:53] ATTENZIONE: Database multipli rilevati
+[2026-12-03 16:27:53] Database trovato: ai_lab_studio.db
+[2026-12-03 16:27:53] Database trovato: ai_lab_studio.sqlite3

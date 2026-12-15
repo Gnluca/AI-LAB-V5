@@ -1,12 +1,10 @@
-__pycache__/
-*.pyc
-.pytest_cache/
-
-.cleanup-backup/
-
-logs/
-
-data/*.db
-data/*.sqlite3
-
-*.zip
+# Build
+build/
+Release/
+Debug/
+x64/
+*.obj
+*.exe
+*.tlog
+*.recipe
+*.lastbuildstate

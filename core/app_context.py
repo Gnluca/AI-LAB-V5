@@ -87,11 +87,24 @@ class AppContext:
         )
         
         # 4. Control Cycle Manager per verifica periodica dello stato applicativo
-        if os.getenv("AI_LAB_HEADLESS", "0") != "1":
+        headless = os.getenv("AI_LAB_HEADLESS", "0") == "1"
+        if not headless:
             self._initialize_control_cycle(
                 interval_ms=health_check_interval_ms,
-                auto_start=auto_start_health_checks,
+                auto_start=False,
             )
+            if auto_start_health_checks:
+                self.auto_start()
+
+    def auto_start(self) -> None:
+        """Avvia il controllo periodico e il Control Center, se disponibili."""
+        control_center = getattr(self, "control_center", None)
+        if control_center is not None:
+            control_center.start()
+
+        control_cycle = getattr(self, "control_cycle", None)
+        if control_cycle is not None:
+            control_cycle.start(run_immediately=True)
 
     def _initialize_database(self) -> None:
         if hasattr(self.database, "initialize"):

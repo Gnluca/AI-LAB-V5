@@ -31,15 +31,50 @@ class CognitiveCycle:
     ``skipped`` ma MEMORY viene comunque eseguita, così anche i cicli falliti lasciano traccia.
     """
 
-    def __init__(self, dispatcher: TaskDispatcher, event_bus: Any | None = None) -> None:
+    def __init__(
+        self,
+        dispatcher: TaskDispatcher,
+        event_bus: Any | None = None,
+        initial_mode: str = "active",
+    ) -> None:
         self.dispatcher = dispatcher
         self.event_bus = event_bus if event_bus is not None else dispatcher.event_bus
+        self.runtime_mode: str = str(initial_mode).strip().lower()
+
+    def set_runtime_mode(
+        self,
+        mode: str,
+        source: str | None = None,
+        force_publish: bool = False,
+    ) -> str:
+        normalized = str(mode.value if hasattr(mode, "value") else mode).strip().lower()
+        changed = normalized != self.runtime_mode
+        self.runtime_mode = normalized
+        if (changed or force_publish) and self.event_bus is not None:
+            self.event_bus.publish(
+                "system.mode.changed",
+                {
+                    "mode": normalized,
+                    "source": source or "cognitive_cycle",
+                },
+            )
+        return self.runtime_mode
 
     def _publish(self, topic: str, payload: dict[str, Any]) -> None:
         if self.event_bus is not None:
             self.event_bus.publish(topic, payload)
 
     def run(self, query: str = "", generate: bool = False, model: str | None = None) -> dict[str, Any]:
+        if self.runtime_mode in (
+            "gaming",
+            "sleep",
+        ):
+            return {
+                "cycle_id": "skipped",
+                "status": "skipped",
+                "reason": self.runtime_mode,
+            }
+
         query = (query or "").strip()
         cycle_id = uuid.uuid4().hex[:12]
         started = datetime.now(timezone.utc)
@@ -71,15 +106,23 @@ class CognitiveCycle:
             try:
                 output = fn()
                 ctx[name] = output
-                phases[name] = {"status": "ok", "duration_ms": round((time.perf_counter() - p0) * 1000, 2),
-                                "output": output}
+                phases[name] = {
+                    "status": "ok",
+                    "duration_ms": round((time.perf_counter() - p0) * 1000, 2),
+                    "output": output,
+                }
             except Exception as exc:  # noqa: BLE001
                 logger.exception("Fase %s fallita (cycle %s)", name, cycle_id)
                 failure = f"{name}: {exc}"
-                phases[name] = {"status": "failed", "duration_ms": round((time.perf_counter() - p0) * 1000, 2),
-                                "error": str(exc)}
-            self._publish("cycle.phase.finished", {"cycle_id": cycle_id, "phase": name,
-                                                   "status": phases[name]["status"]})
+                phases[name] = {
+                    "status": "failed",
+                    "duration_ms": round((time.perf_counter() - p0) * 1000, 2),
+                    "error": str(exc),
+                }
+            self._publish(
+                "cycle.phase.finished",
+                {"cycle_id": cycle_id, "phase": name, "status": phases[name]["status"]},
+            )
 
         verify = ctx.get("verify")
         if not failure and verify is not None and not verify["ok"]:
@@ -107,8 +150,11 @@ class CognitiveCycle:
             }
         except Exception as exc:  # noqa: BLE001
             logger.exception("Fase memory fallita (cycle %s)", cycle_id)
-            phases[CognitivePhase.MEMORY.value] = {"status": "failed", "error": str(exc),
-                                                   "duration_ms": round((time.perf_counter() - p0) * 1000, 2)}
+            phases[CognitivePhase.MEMORY.value] = {
+                "status": "failed",
+                "error": str(exc),
+                "duration_ms": round((time.perf_counter() - p0) * 1000, 2),
+            }
         if not failure and phases["memory"]["status"] == "failed":
             failure, status = f"memory: {phases['memory']['error']}", "failed"
 

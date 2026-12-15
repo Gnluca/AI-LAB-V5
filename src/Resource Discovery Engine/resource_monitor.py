@@ -1,0 +1,6 @@
+CPU = "CPU"
+RAM = "RAM"
+GPU = "GPU"
+VRAM = "VRAM"
+Ollama = "Ollama"
+AI_Server = "AI-Server"

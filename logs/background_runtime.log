@@ -1,0 +1,155 @@
+2026-12-14 19:04:17,783 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:04:17,783 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:04:41,913 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:04:41,914 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:07:06,187 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:07:06,187 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:07:06,188 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:07:06,202 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:07:06,205 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:07:06,207 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:07:14,385 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:07:14,385 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=12392, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:22:31,037 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:22:31,038 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:22:31,038 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:22:31,054 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:22:31,057 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:22:31,057 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:22:38,947 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:22:38,947 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=13568, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:23:31,824 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:23:31,825 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:23:31,825 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:23:31,839 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:23:31,842 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:23:31,843 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:23:39,707 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:23:39,707 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=14180, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:24:21,026 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:24:21,027 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:24:21,027 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:24:21,041 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:24:21,044 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:24:21,045 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:24:28,917 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:24:28,917 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=25272, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:25:29,424 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:25:29,424 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:25:29,424 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:25:29,438 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:25:29,442 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:25:29,443 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:25:37,328 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:25:37,328 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=27916, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:39:44,554 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:39:44,554 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:39:44,554 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:39:44,570 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:39:44,574 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:39:44,574 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:39:52,468 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:39:52,468 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=28284, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:45:55,979 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:45:55,980 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:45:55,980 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:45:55,995 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:45:55,998 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:45:55,998 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:46:03,974 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:46:03,974 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=21580, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:46:09,340 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:46:09,341 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:46:09,341 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:46:09,356 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:46:09,359 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:46:09,360 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:46:17,235 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:46:17,235 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=15732, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:50:10,957 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:50:10,958 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:50:10,958 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:50:10,973 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:50:10,976 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:50:10,976 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:50:18,876 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:50:18,876 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=21628, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:50:26,805 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:50:26,805 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:50:26,806 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:50:26,821 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:50:26,825 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:50:26,825 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:50:34,744 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:50:34,744 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=13092, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:51:51,220 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:51:51,221 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:51:51,221 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:51:51,237 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:51:51,241 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:51:51,241 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:51:59,158 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:51:59,158 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=7880, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:54:50,104 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:54:50,104 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:54:50,104 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:54:50,119 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:54:50,122 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:54:50,122 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 19:54:58,001 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 19:54:58,001 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=9328, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 19:56:30,957 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 19:56:30,957 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 19:56:30,957 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 19:56:30,973 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 19:56:30,976 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 19:56:30,977 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 20:01:03,770 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 20:01:03,770 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 20:01:03,770 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 20:01:03,785 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 20:01:03,789 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 20:01:03,789 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 20:01:11,696 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 20:01:11,696 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=8656, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 20:01:52,827 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 20:01:52,828 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 20:01:52,828 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 20:01:52,843 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 20:01:52,846 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 20:01:52,846 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 20:02:00,762 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 20:02:00,762 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=22988, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 20:04:25,860 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 20:04:25,860 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 20:04:25,860 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 20:04:25,876 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 20:04:25,880 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 20:04:25,881 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 20:04:33,827 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 20:04:33,827 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=17512, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-14 20:05:40,081 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-14 20:05:40,081 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-14 20:05:40,081 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-14 20:05:40,096 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-14 20:05:40,100 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-14 20:05:40,100 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-14 20:05:47,983 [INFO] ai_lab.background: Status API attiva su http://127.0.0.1:8765/status
+2026-12-14 20:05:47,983 [INFO] ai_lab.background: Bootstrap invisibile in background completato (PID=3572, priority=BELOW_NORMAL_PRIORITY_CLASS, AI-Server=http://127.0.0.1:8000)
+2026-12-15 02:11:47,098 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-15 02:11:47,099 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-15 02:11:47,099 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-15 02:11:47,114 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-15 02:11:47,117 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-15 02:11:47,119 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-15 02:14:11,955 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-15 02:14:11,955 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-15 02:14:11,955 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-15 02:14:11,971 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-15 02:14:11,975 [INFO] ai_lab_studio: [CCM] ControlCycleManager avviato (intervallo=15000 ms)
+2026-12-15 02:14:11,978 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-15 02:23:38,033 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-15 02:23:38,034 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-15 02:23:38,034 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-15 02:23:38,049 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-15 02:23:38,049 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)

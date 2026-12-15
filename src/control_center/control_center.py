@@ -30,6 +30,12 @@ try:
 except ImportError:  # fallback se importato come sottopacchetto
     from .gaming_detector import GamingDetector  # type: ignore[no-redef]
 
+from resource_discovery import (
+    ResourceCycle,
+    ResourceDiscoveryEngine,
+    engine_state,
+)
+
 logger = logging.getLogger(__name__)
 
 _STOP = object()
@@ -113,6 +119,17 @@ class ControlCenter:
             config_path=config_path,
             event_bus=self.event_bus,
             auto_create_config=False,
+        )
+
+        self.engine_state = engine_state
+
+        self.resource_cycle = ResourceCycle(
+            control_center=self,
+            event_bus=self.event_bus,
+        )
+
+        self.discovery_engine = ResourceDiscoveryEngine(
+            event_bus=self.event_bus,
         )
 
         self._subscribe_mode_events()
@@ -208,6 +225,8 @@ class ControlCenter:
             self._worker_thread = threading.Thread(
                 target=self._cycle_worker, name="cc-cycles", daemon=True
             )
+            self.resource_cycle.start()
+            self.discovery_engine.start()
             self._monitor_thread.start()
             self._worker_thread.start()
             if self.gaming_mode_enabled:
@@ -312,7 +331,7 @@ class ControlCenter:
                 self.tasks.fail(task, str(exc))
                 return
 
-            if result.get("status") == "suspended":
+            if result.get("status") in ("suspended", "skipped"):
                 self.state.update(cognitive_cycle="PAUSED_GAMING")
                 self.tasks.fail(task, result.get("reason", "Ciclo sospeso"), result)
                 return

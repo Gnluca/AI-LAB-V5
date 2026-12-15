@@ -3,6 +3,7 @@
     "default_mode": "background",
     "headless_bootstrap": true,
     "low_cpu_priority": true,
+    "background_heartbeat_s": 15.0,
     "status_api": {
       "enabled": true,
       "host": "127.0.0.1",
@@ -27,5 +28,37 @@
       "ea games",
       "xboxgames"
     ]
+  },
+  "resource_discovery": {
+    "enabled": true,
+    "scan_interval_s": 30.0,
+    "auto_apply_mode": true,
+    "default_idle_mode": "background",
+    "suspend_in_gaming": true,
+    "suspend_in_sleep": true,
+    "state_file": "data/discovered_resources.json",
+    "watch_paths": [
+      ".",
+      "data",
+      "models",
+      "src"
+    ],
+    "watch_extensions": [
+      ".py",
+      ".json",
+      ".toml",
+      ".sqlite3",
+      ".db",
+      ".gguf"
+    ],
+    "ollama_url": "http://127.0.0.1:11434",
+    "ai_server_url": "http://127.0.0.1:8000",
+    "check_network_endpoints": true,
+    "thresholds": {
+      "cpu_emergency_pct": 90.0,
+      "ram_emergency_pct": 92.0,
+      "cpu_background_pct": 60.0,
+      "gpu_background_pct": 70.0
+    }
   }
 }

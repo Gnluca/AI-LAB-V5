@@ -1,13 +1,10 @@
-"""Bootstrap invisibile in background per AI-LAB Studio con Adaptive Resource Mode
-e Resource Discovery Engine residente.
+"""Bootstrap invisibile in background per AI-LAB Studio con package unificato `resource_discovery`.
 
-Funzionalità integrate:
-1. Avvio headless/invisibile in background (nessuna finestra mostrata all'avvio; GUI opzionale solo con ``--gui``).
-2. Impostazione automatica della priorità CPU bassa (``BELOW_NORMAL_PRIORITY_CLASS`` su Windows, ``nice(10)`` su POSIX).
-3. Gaming Mode automatica via ``GamingDetector`` + ``event_bus.publish("system.mode.changed", ...)``.
-4. Sospensione automatica del ``CognitiveCycle`` e del ``ResourceDiscoveryEngine`` durante il gioco e riattivazione alla chiusura.
-5. Motore ``ResourceDiscoveryEngine`` residente in background con persistenza stato e scansione on-demand.
-6. API HTTP di stato locale (``/status``, ``/mode``, ``/gaming``, ``/health``, ``/discovery/status``, ``/discovery/resources``, ``/discovery/scan``) compatibile con ``E:\AI-Server\server\server.py``.
+Architettura post-migrazione:
+    app.py
+      ├── from resource_discovery import ResourceCycle, ResourceDiscoveryEngine, engine_state
+      ├── self.control_center (ControlCenter + CognitiveCycle)
+      └── legacy/resource_discovery/ (archivio storico + shim di retrocompatibilità)
 """
 
 from __future__ import annotations
@@ -29,8 +26,15 @@ import psutil
 import requests
 
 from core.app_context import AppContext
-from gaming_detector import GamingDetector, load_runtime_config
-from resource_discovery_engine import ResourceDiscoveryEngine
+from src.control_center.gaming_detector import (
+    GamingDetector,
+    load_runtime_config,
+)
+
+try:
+    from resource_discovery import ResourceCycle, ResourceDiscoveryEngine, engine_state
+except ImportError:  # fallback retrocompatibile durante transizione
+    from legacy.resource_discovery import ResourceCycle, ResourceDiscoveryEngine, engine_state  # type: ignore[no-redef]
 
 logger = logging.getLogger("ai_lab.background")
 
@@ -51,7 +55,7 @@ def set_low_cpu_priority() -> str:
 
 
 class BackgroundRuntimeManager:
-    """Orchestra AppContext/ControlCenter, Gaming Mode e ResourceDiscoveryEngine in background."""
+    """Orchestra AppContext, self.control_center, ResourceCycle, engine_state e ResourceDiscoveryEngine."""
 
     def __init__(
         self,
@@ -61,7 +65,9 @@ class BackgroundRuntimeManager:
         api_port: int | None = None,
     ) -> None:
         self.started_at = datetime.now(timezone.utc).isoformat()
-        self.config, self.resolved_config_path = load_runtime_config(config_path)
+        default_mig_cfg = Path(__file__).resolve().parent / "resource_discovery_migration.json"
+        effective_cfg_path = config_path or (default_mig_cfg if default_mig_cfg.exists() else None)
+        self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
 
         rt_cfg = self.config.get("runtime", {})
         api_cfg = rt_cfg.get("status_api", {})
@@ -74,11 +80,13 @@ class BackgroundRuntimeManager:
         self.api_host = api_host or str(api_cfg.get("host", "127.0.0.1"))
         self.api_port = int(api_port or api_cfg.get("port", 8765))
         self.api_enabled = bool(api_cfg.get("enabled", True))
+        self.heartbeat_interval_s = float(rt_cfg.get("background_heartbeat_s", 15.0))
 
         self.cpu_priority_label = (
             set_low_cpu_priority() if rt_cfg.get("low_cpu_priority", True) else "normal"
         )
 
+        os.environ["AI_LAB_HEADLESS"] = "1"
         self.context = AppContext()
         self.control_center = getattr(self.context, "control_center", None)
         self.event_bus = getattr(self.context, "event_bus", None) or getattr(
@@ -106,6 +114,15 @@ class BackgroundRuntimeManager:
             auto_create_config=False,
         )
 
+        self.engine_state = engine_state
+        self.resource_cycle = ResourceCycle(
+            control_center=self.control_center,
+            event_bus=self.event_bus,
+            state_store=self.engine_state.state_store,
+            gaming_detector=self.gaming_detector,
+            config=self.config,
+        )
+
         self.discovery_engine = ResourceDiscoveryEngine(
             config=self.config,
             event_bus=self.event_bus,
@@ -113,6 +130,7 @@ class BackgroundRuntimeManager:
         )
 
         self._stop_event = threading.Event()
+        self._bg_thread: threading.Thread | None = None
         self._httpd: ThreadingHTTPServer | None = None
         self._api_thread: threading.Thread | None = None
         self._last_synced_mode: str | None = None
@@ -133,11 +151,14 @@ class BackgroundRuntimeManager:
         if not mode:
             return
         self.discovery_engine.set_mode(mode)
+        self.engine_state.state_store.update(
+            runtime_mode=mode,
+            gaming_active=(mode == "gaming"),
+        )
         logger.info("Evento system.mode.changed ricevuto -> mode=%s", mode)
         self._notify_ai_server_mode(mode, payload)
 
     def _probe_ai_server(self) -> dict[str, Any]:
-        """Verifica la raggiungibilità di r"E:\AI-Server\server\server.py" (/health e /api/status)."""
         try:
             health_resp = requests.get(f"{self.ai_server_url}/health", timeout=1.5)
             if health_resp.status_code == 200:
@@ -158,7 +179,6 @@ class BackgroundRuntimeManager:
         return {"connected": False, "url": self.ai_server_url}
 
     def _notify_ai_server_mode(self, mode: str, payload: dict[str, Any]) -> None:
-        """Sincronizza lo stato modalità verso r"E:\AI-Server\server\server.py" senza bloccare."""
         if mode == self._last_synced_mode:
             return
         self._last_synced_mode = mode
@@ -180,20 +200,30 @@ class BackgroundRuntimeManager:
 
         threading.Thread(target=_push, name="ai-server-mode-sync", daemon=True).start()
 
-    def set_mode(self, mode: str, source: str = "status_api") -> dict[str, Any]:
+    def set_runtime_mode(self, mode: str, source: str = "status_api") -> dict[str, Any]:
         normalized = mode.strip().lower()
-        if normalized not in {"active", "background", "gaming", "sleep"}:
+        if normalized not in {"active", "background", "gaming", "sleep", "emergency"}:
             raise ValueError(f"Modalità non valida: {mode}")
 
-        self.discovery_engine.set_mode(normalized)
+        cc_mode = "sleep" if normalized == "emergency" else normalized
+        self.resource_cycle.set_runtime_mode(normalized, source=source)
+        self.discovery_engine.set_mode(cc_mode)
+        self.engine_state.state_store.update(
+            runtime_mode=normalized,
+            gaming_active=(normalized == "gaming"),
+        )
+
         if hasattr(self.control_center, "set_runtime_mode"):
-            self.control_center.set_runtime_mode(normalized, source=source)
+            self.control_center.set_runtime_mode(cc_mode, source=source)
         elif self.event_bus is not None:
             self.event_bus.publish(
                 "system.mode.changed",
-                {"mode": normalized, "source": source},
+                {"mode": cc_mode, "resource_mode": normalized, "source": source},
             )
         return self.get_status()
+
+    def set_mode(self, mode: str, source: str = "status_api") -> dict[str, Any]:
+        return self.set_runtime_mode(mode, source=source)
 
     def get_status(self) -> dict[str, Any]:
         proc = psutil.Process(os.getpid())
@@ -205,6 +235,7 @@ class BackgroundRuntimeManager:
         current_mode = cc_status.get("runtime_mode", "background")
         gaming_info = self.gaming_detector.status_snapshot()
         discovery_info = self.discovery_engine.status()
+        cycle_info = self.resource_cycle.status()
         return {
             "service": "AI-LAB-Studio-Background",
             "status": "running" if not self._stop_event.is_set() else "stopping",
@@ -218,6 +249,8 @@ class BackgroundRuntimeManager:
                 cc_status.get("cycle_suspended", current_mode in ("gaming", "sleep"))
             ),
             "resource_discovery_suspended": bool(discovery_info.get("suspended", False)),
+            "engine_state": self.engine_state.state_store.snapshot(),
+            "resource_cycle": cycle_info,
             "gaming_detection": gaming_info,
             "resource_discovery": discovery_info,
             "control_center": cc_status,
@@ -250,7 +283,14 @@ class BackgroundRuntimeManager:
                 elif path == "/gaming":
                     self._send_json(200, manager.gaming_detector.status_snapshot())
                 elif path == "/discovery/status":
-                    self._send_json(200, manager.discovery_engine.status())
+                    self._send_json(
+                        200,
+                        {
+                            "discovery": manager.discovery_engine.status(),
+                            "resource_cycle": manager.resource_cycle.status(),
+                            "engine_state": manager.engine_state.state_store.snapshot(),
+                        },
+                    )
                 elif path == "/discovery/resources":
                     kind = (query.get("kind") or [None])[0]
                     limit_raw = (query.get("limit") or ["200"])[0]
@@ -273,7 +313,7 @@ class BackgroundRuntimeManager:
                     try:
                         payload = json.loads(raw.decode("utf-8")) if raw else {}
                         new_mode = str(payload.get("mode", "")).strip()
-                        updated = manager.set_mode(new_mode, source="http_api")
+                        updated = manager.set_runtime_mode(new_mode, source="http_api")
                         self._send_json(200, updated)
                     except ValueError as exc:
                         self._send_json(400, {"error": str(exc)})
@@ -283,8 +323,9 @@ class BackgroundRuntimeManager:
                     try:
                         payload = json.loads(raw.decode("utf-8")) if raw else {}
                         force = bool(payload.get("force", False))
+                        cycle_res = manager.resource_cycle.step()
                         scan_res = manager.discovery_engine.scan_now(force=force)
-                        self._send_json(200, scan_res)
+                        self._send_json(200, {"scan": scan_res, "resource_cycle": cycle_res})
                     except Exception as exc:
                         self._send_json(500, {"error": str(exc)})
                 else:
@@ -302,40 +343,72 @@ class BackgroundRuntimeManager:
         self._api_thread.start()
         logger.info("Status API attiva su http://%s:%d/status", self.api_host, self.api_port)
 
-    def start(self) -> None:
+    def _background_loop(self) -> None:
+        logger.info("BackgroundRuntimeManager._background_loop avviato")
+        while not self._stop_event.is_set():
+            try:
+                if not self.resource_cycle.running:
+                    self.resource_cycle.start()
+            except Exception as exc:
+                logger.warning("Errore nel _background_loop: %s", exc)
+            self._stop_event.wait(self.heartbeat_interval_s)
+        logger.info("BackgroundRuntimeManager._background_loop terminato")
+
+    def start_background(self) -> None:
+        self._stop_event.clear()
         if hasattr(self.control_center, "start"):
             self.control_center.start()
 
         default_mode = str(self.config.get("runtime", {}).get("default_mode", "background"))
-        self.set_mode(default_mode, source="bootstrap")
+        self.set_runtime_mode(default_mode, source="bootstrap")
         self.gaming_detector.start_watcher()
+
+        self.resource_cycle.start()
         self.discovery_engine.start()
         self._start_status_api()
 
+        if self._bg_thread is None or not self._bg_thread.is_alive():
+            self._bg_thread = threading.Thread(
+                target=self._background_loop,
+                name="ai-lab-background-supervisor",
+                daemon=True,
+            )
+            self._bg_thread.start()
+
         logger.info(
-            "Bootstrap in background con Resource Discovery Engine avviato (PID=%d, priority=%s)",
+            "Bootstrap in background avviato (PID=%d, priority=%s)",
             os.getpid(),
             self.cpu_priority_label,
         )
+
+    def start(self) -> None:
+        self.start_background()
 
     def wait_forever(self) -> None:
         while not self._stop_event.is_set():
             self._stop_event.wait(1.0)
 
-    def stop(self) -> None:
+    def stop_background(self) -> None:
         if self._stop_event.is_set():
             return
         self._stop_event.set()
         logger.info("Arresto servizio background AI-LAB Studio...")
+        self.resource_cycle.stop_background()
         self.discovery_engine.stop()
         self.gaming_detector.stop_watcher()
         if self._httpd is not None:
             self._httpd.shutdown()
             self._httpd.server_close()
+        if self._bg_thread is not None and self._bg_thread.is_alive():
+            if self._bg_thread is not threading.current_thread():
+                self._bg_thread.join(timeout=3.0)
         if hasattr(self.control_center, "stop"):
             self.control_center.stop()
         if hasattr(self.context, "close"):
             self.context.close()
+
+    def stop(self) -> None:
+        self.stop_background()
 
 
 def _configure_logging() -> None:
@@ -352,21 +425,15 @@ def _configure_logging() -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="AI-LAB Studio Background Runtime & Resource Discovery")
-    parser.add_argument("--config", type=str, default=None, help="Percorso runtime_modes.json")
-    parser.add_argument(
-        "--ai-server",
-        type=str,
-        default=None,
-        metavar="URL",
-        help="URL base del server AI (default: http://127.0.0.1:8000)",
-    )
+    parser.add_argument("--config", type=str, default=None, help="Percorso file configurazione JSON")
+    parser.add_argument("--ai-server", type=str, default=None, metavar="URL", help="URL base del server AI")
     parser.add_argument("--host", type=str, default=None, help="Host API di stato locale")
     parser.add_argument("--port", type=int, default=None, help="Porta API di stato locale (default 8765)")
     parser.add_argument(
         "--mode",
-        choices=("active", "background", "gaming", "sleep"),
+        choices=("active", "background", "gaming", "sleep", "emergency"),
         default=None,
-        help="Modalità iniziale; sovrascrive il default del file di configurazione",
+        help="Modalità iniziale",
     )
     parser.add_argument("--gui", action="store_true", help="Avvia opzionalmente anche la finestra Qt")
     args = parser.parse_args(argv)
@@ -380,16 +447,16 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     def _handle_sig(_signum: int, _frame: Any) -> None:
-        manager.stop()
+        manager.stop_background()
 
     signal.signal(signal.SIGINT, _handle_sig)
     signal.signal(signal.SIGTERM, _handle_sig)
 
-    manager.start()
+    manager.start_background()
 
     if args.mode is not None:
         try:
-            manager.set_mode(args.mode, source="cli")
+            manager.set_runtime_mode(args.mode, source="cli")
         except ValueError as exc:
             parser.error(str(exc))
 
@@ -401,13 +468,13 @@ def main(argv: list[str] | None = None) -> int:
         window = MainWindow(context=manager.context)
         window.show()
         exit_code = qt_app.exec()
-        manager.stop()
+        manager.stop_background()
         return exit_code
 
     try:
         manager.wait_forever()
     finally:
-        manager.stop()
+        manager.stop_background()
     return 0
 
 

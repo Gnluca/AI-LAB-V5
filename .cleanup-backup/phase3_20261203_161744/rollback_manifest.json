@@ -1,0 +1,57 @@
+﻿{
+    "timestamp":  "20261203_161744",
+    "repo_root":  "E:\\AI-LAB-Studio",
+    "dry_run":  false,
+    "items_count":  7,
+    "items":  [
+                  {
+                      "relative_path":  "database_manager.py",
+                      "sha256":  "F9A0911D500D6780BBAD9F6A8BB4D3DDF2129E99E4849FA9F273D22E817DE7A0",
+                      "backup_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\backup_database_manager.py",
+                      "archived_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\archived\\database_manager.py",
+                      "original_path":  "E:\\AI-LAB-Studio\\database_manager.py"
+                  },
+                  {
+                      "relative_path":  "chat_service.py",
+                      "sha256":  "F53F82A56F741BB06C15BB0E74B60B6EC19BBE56047E9B5882588BAB1A21F68A",
+                      "backup_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\backup_chat_service.py",
+                      "archived_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\archived\\chat_service.py",
+                      "original_path":  "E:\\AI-LAB-Studio\\chat_service.py"
+                  },
+                  {
+                      "relative_path":  "conversation_service.py",
+                      "sha256":  "1F438CD70F5A7F98B7A9CB1110A3C35AD534E0C5A72E7A2DFF39D17B1C0D1344",
+                      "backup_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\backup_conversation_service.py",
+                      "archived_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\archived\\conversation_service.py",
+                      "original_path":  "E:\\AI-LAB-Studio\\conversation_service.py"
+                  },
+                  {
+                      "relative_path":  "conversation.py",
+                      "sha256":  "406F031DFF2C5E4F2555D4BDEF3677A406AA2843466BF49FCE2F360704F3BD32",
+                      "backup_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\backup_conversation.py",
+                      "archived_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\archived\\conversation.py",
+                      "original_path":  "E:\\AI-LAB-Studio\\conversation.py"
+                  },
+                  {
+                      "relative_path":  "message.py",
+                      "sha256":  "6890146B7F07DB94920BF7F6723B0D927C3DEFD444D44C0CCDCF07E3D2967BED",
+                      "backup_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\backup_message.py",
+                      "archived_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\archived\\message.py",
+                      "original_path":  "E:\\AI-LAB-Studio\\message.py"
+                  },
+                  {
+                      "relative_path":  "project.py",
+                      "sha256":  "79827F8255B15DEEB9C20223F7367FB5D4FECD6C56101B66E73C58BBB872FC8A",
+                      "backup_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\backup_project.py",
+                      "archived_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\archived\\project.py",
+                      "original_path":  "E:\\AI-LAB-Studio\\project.py"
+                  },
+                  {
+                      "relative_path":  "artifact.py.py",
+                      "sha256":  "397970C61A311CD046D41B542E168D0FD0CE9E068C76C6E9583BAE6FA8ADBE0D",
+                      "backup_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\backup_artifact.py.py",
+                      "archived_path":  "E:\\AI-LAB-Studio\\.cleanup-backup\\phase3_20261203_161744\\archived\\artifact.py.py",
+                      "original_path":  "E:\\AI-LAB-Studio\\artifact.py.py"
+                  }
+              ]
+}

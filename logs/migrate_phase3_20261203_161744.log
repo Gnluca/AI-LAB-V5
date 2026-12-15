@@ -1,0 +1,17 @@
+﻿2026-12-03 16:17:44 | INFO  | Avvio migrate_phase3.ps1 su 'E:\AI-LAB-Studio' (DryRun=False)
+2026-12-03 16:17:44 | INFO  | Trovato legacy 'database_manager.py' (SHA256=F9A0911D500D6780BBAD9F6A8BB4D3DDF2129E99E4849FA9F273D22E817DE7A0)
+2026-12-03 16:17:44 | INFO  | Archiviato 'database_manager.py' -> 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\archived\database_manager.py' (backup in 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\backup_database_manager.py')
+2026-12-03 16:17:44 | INFO  | Trovato legacy 'chat_service.py' (SHA256=F53F82A56F741BB06C15BB0E74B60B6EC19BBE56047E9B5882588BAB1A21F68A)
+2026-12-03 16:17:44 | INFO  | Archiviato 'chat_service.py' -> 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\archived\chat_service.py' (backup in 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\backup_chat_service.py')
+2026-12-03 16:17:44 | INFO  | Trovato legacy 'conversation_service.py' (SHA256=1F438CD70F5A7F98B7A9CB1110A3C35AD534E0C5A72E7A2DFF39D17B1C0D1344)
+2026-12-03 16:17:44 | INFO  | Archiviato 'conversation_service.py' -> 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\archived\conversation_service.py' (backup in 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\backup_conversation_service.py')
+2026-12-03 16:17:44 | INFO  | Trovato legacy 'conversation.py' (SHA256=406F031DFF2C5E4F2555D4BDEF3677A406AA2843466BF49FCE2F360704F3BD32)
+2026-12-03 16:17:44 | INFO  | Archiviato 'conversation.py' -> 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\archived\conversation.py' (backup in 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\backup_conversation.py')
+2026-12-03 16:17:44 | INFO  | Trovato legacy 'message.py' (SHA256=6890146B7F07DB94920BF7F6723B0D927C3DEFD444D44C0CCDCF07E3D2967BED)
+2026-12-03 16:17:44 | INFO  | Archiviato 'message.py' -> 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\archived\message.py' (backup in 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\backup_message.py')
+2026-12-03 16:17:44 | INFO  | Trovato legacy 'project.py' (SHA256=79827F8255B15DEEB9C20223F7367FB5D4FECD6C56101B66E73C58BBB872FC8A)
+2026-12-03 16:17:44 | INFO  | Archiviato 'project.py' -> 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\archived\project.py' (backup in 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\backup_project.py')
+2026-12-03 16:17:44 | INFO  | Trovato legacy 'artifact.py.py' (SHA256=397970C61A311CD046D41B542E168D0FD0CE9E068C76C6E9583BAE6FA8ADBE0D)
+2026-12-03 16:17:44 | INFO  | Archiviato 'artifact.py.py' -> 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\archived\artifact.py.py' (backup in 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\backup_artifact.py.py')
+2026-12-03 16:17:44 | INFO  | Manifest di rollback salvato in 'E:\AI-LAB-Studio\.cleanup-backup\phase3_20261203_161744\rollback_manifest.json'
+2026-12-03 16:17:44 | INFO  | Fase 3 completata. File elaborati: 7
