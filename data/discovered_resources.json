@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T03:02:45.997984+00:00",
-  "count": 355,
+  "updated_at": "2026-12-16T04:00:42.148327+00:00",
+  "count": 357,
   "resources": [
     {
       "resource_id": "file:3db34e2c868a994c",
@@ -8,7 +8,7 @@
       "name": "app.py",
       "location": "E:\\AI-LAB-Studio\\app.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "19173:1797297727",
       "metadata": {
         "extension": ".py",
@@ -21,7 +21,7 @@
       "name": "app_context_old.py",
       "location": "E:\\AI-LAB-Studio\\app_context_old.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2484:1795428321",
       "metadata": {
         "extension": ".py",
@@ -34,7 +34,7 @@
       "name": "chat_widget.py",
       "location": "E:\\AI-LAB-Studio\\chat_widget.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "11168:1794702796",
       "metadata": {
         "extension": ".py",
@@ -47,7 +47,7 @@
       "name": "cleanup_duplicates.py",
       "location": "E:\\AI-LAB-Studio\\cleanup_duplicates.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "7542:1794778455",
       "metadata": {
         "extension": ".py",
@@ -60,7 +60,7 @@
       "name": "conversation.py",
       "location": "E:\\AI-LAB-Studio\\conversation.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "162:1796311673",
       "metadata": {
         "extension": ".py",
@@ -73,7 +73,7 @@
       "name": "message.py",
       "location": "E:\\AI-LAB-Studio\\message.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "152:1796311673",
       "metadata": {
         "extension": ".py",
@@ -86,7 +86,7 @@
       "name": "project.py",
       "location": "E:\\AI-LAB-Studio\\project.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "152:1796311673",
       "metadata": {
         "extension": ".py",
@@ -99,7 +99,7 @@
       "name": "test_app_context.py",
       "location": "E:\\AI-LAB-Studio\\test_app_context.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "779:1794546662",
       "metadata": {
         "extension": ".py",
@@ -112,7 +112,7 @@
       "name": "test_storage.py",
       "location": "E:\\AI-LAB-Studio\\test_storage.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2731:1794546623",
       "metadata": {
         "extension": ".py",
@@ -125,7 +125,7 @@
       "name": "verify_and_archive_fase4.py",
       "location": "E:\\AI-LAB-Studio\\verify_and_archive_fase4.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "3182:1794780551",
       "metadata": {
         "extension": ".py",
@@ -138,7 +138,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "10745:1797365874",
       "metadata": {
         "extension": ".py",
@@ -151,7 +151,7 @@
       "name": "app.py",
       "location": "E:\\AI-LAB-Studio\\api\\app.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2184:1796287052",
       "metadata": {
         "extension": ".py",
@@ -164,7 +164,7 @@
       "name": "app_context.py",
       "location": "E:\\AI-LAB-Studio\\core\\app_context.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "9495:1797297736",
       "metadata": {
         "extension": ".py",
@@ -177,7 +177,7 @@
       "name": "control_cycle_manager.py",
       "location": "E:\\AI-LAB-Studio\\core\\control_cycle_manager.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "17001:1795549665",
       "metadata": {
         "extension": ".py",
@@ -190,7 +190,7 @@
       "name": "errors.py",
       "location": "E:\\AI-LAB-Studio\\core\\errors.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "424:1794539338",
       "metadata": {
         "extension": ".py",
@@ -203,7 +203,7 @@
       "name": "event_bus.py",
       "location": "E:\\AI-LAB-Studio\\core\\event_bus.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "251:1795549538",
       "metadata": {
         "extension": ".py",
@@ -216,7 +216,7 @@
       "name": "grounding.py",
       "location": "E:\\AI-LAB-Studio\\core\\grounding.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "5417:1794702220",
       "metadata": {
         "extension": ".py",
@@ -229,7 +229,7 @@
       "name": "logging_service.py",
       "location": "E:\\AI-LAB-Studio\\core\\logging_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "892:1794785592",
       "metadata": {
         "extension": ".py",
@@ -242,7 +242,7 @@
       "name": "ollama_service.py",
       "location": "E:\\AI-LAB-Studio\\core\\ollama_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "423:1796312959",
       "metadata": {
         "extension": ".py",
@@ -255,7 +255,7 @@
       "name": "paths.py",
       "location": "E:\\AI-LAB-Studio\\core\\paths.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "285:1794780551",
       "metadata": {
         "extension": ".py",
@@ -268,7 +268,7 @@
       "name": "rag_service.py",
       "location": "E:\\AI-LAB-Studio\\core\\rag_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "7664:1794701091",
       "metadata": {
         "extension": ".py",
@@ -281,7 +281,7 @@
       "name": "settings.py",
       "location": "E:\\AI-LAB-Studio\\core\\settings.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "6757:1794783211",
       "metadata": {
         "extension": ".py",
@@ -294,7 +294,7 @@
       "name": "task_runner.py",
       "location": "E:\\AI-LAB-Studio\\core\\task_runner.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "505:1794559553",
       "metadata": {
         "extension": ".py",
@@ -307,7 +307,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\core\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "184:1796287777",
       "metadata": {
         "extension": ".py",
@@ -320,7 +320,7 @@
       "name": "test_database.py",
       "location": "E:\\AI-LAB-Studio\\cpp\\tests\\test_database.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "807:1796289428",
       "metadata": {
         "extension": ".py",
@@ -333,7 +333,7 @@
       "name": "test_memory.py",
       "location": "E:\\AI-LAB-Studio\\cpp\\tests\\test_memory.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1549:1796289406",
       "metadata": {
         "extension": ".py",
@@ -346,7 +346,7 @@
       "name": "test_providers.py",
       "location": "E:\\AI-LAB-Studio\\cpp\\tests\\test_providers.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "619:1796289448",
       "metadata": {
         "extension": ".py",
@@ -359,7 +359,7 @@
       "name": "test_rag.py",
       "location": "E:\\AI-LAB-Studio\\cpp\\tests\\test_rag.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "429:1796289471",
       "metadata": {
         "extension": ".py",
@@ -372,7 +372,7 @@
       "name": "test_services.py",
       "location": "E:\\AI-LAB-Studio\\cpp\\tests\\test_services.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "511:1796289501",
       "metadata": {
         "extension": ".py",
@@ -385,7 +385,7 @@
       "name": "ai_lab_studio.db",
       "location": "E:\\AI-LAB-Studio\\data\\ai_lab_studio.db",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "40960:1794778986",
       "metadata": {
         "extension": ".db",
@@ -398,7 +398,7 @@
       "name": "ai_lab_studio.sqlite3",
       "location": "E:\\AI-LAB-Studio\\data\\ai_lab_studio.sqlite3",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "212992:1795814323",
       "metadata": {
         "extension": ".sqlite3",
@@ -411,7 +411,7 @@
       "name": "settings.json",
       "location": "E:\\AI-LAB-Studio\\data\\settings.json",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "300:1797366917",
       "metadata": {
         "extension": ".json",
@@ -424,7 +424,7 @@
       "name": "database_manager.py",
       "location": "E:\\AI-LAB-Studio\\database\\database_manager.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "3207:1796289093",
       "metadata": {
         "extension": ".py",
@@ -437,7 +437,7 @@
       "name": "control_center.postman_collection.json",
       "location": "E:\\AI-LAB-Studio\\docs\\control_center.postman_collection.json",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "6625:1797366917",
       "metadata": {
         "extension": ".json",
@@ -450,7 +450,7 @@
       "name": "artifact.py",
       "location": "E:\\AI-LAB-Studio\\models\\artifact.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "424:1794559553",
       "metadata": {
         "extension": ".py",
@@ -463,7 +463,7 @@
       "name": "conversation.py",
       "location": "E:\\AI-LAB-Studio\\models\\conversation.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "446:1794559553",
       "metadata": {
         "extension": ".py",
@@ -476,7 +476,7 @@
       "name": "message.py",
       "location": "E:\\AI-LAB-Studio\\models\\message.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "508:1794559553",
       "metadata": {
         "extension": ".py",
@@ -489,7 +489,7 @@
       "name": "model_registry.py",
       "location": "E:\\AI-LAB-Studio\\models\\model_registry.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2582:1796287110",
       "metadata": {
         "extension": ".py",
@@ -502,7 +502,7 @@
       "name": "project.py",
       "location": "E:\\AI-LAB-Studio\\models\\project.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "466:1794559553",
       "metadata": {
         "extension": ".py",
@@ -515,7 +515,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\models\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "214:1794559553",
       "metadata": {
         "extension": ".py",
@@ -528,7 +528,7 @@
       "name": "base_provider.py",
       "location": "E:\\AI-LAB-Studio\\providers\\base_provider.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1410:1796288881",
       "metadata": {
         "extension": ".py",
@@ -541,7 +541,7 @@
       "name": "gguf_provider.py",
       "location": "E:\\AI-LAB-Studio\\providers\\gguf_provider.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2041:1796287172",
       "metadata": {
         "extension": ".py",
@@ -554,7 +554,7 @@
       "name": "lmstudio_provider.py",
       "location": "E:\\AI-LAB-Studio\\providers\\lmstudio_provider.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2017:1796287193",
       "metadata": {
         "extension": ".py",
@@ -567,7 +567,7 @@
       "name": "ollama_provider.py",
       "location": "E:\\AI-LAB-Studio\\providers\\ollama_provider.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2267:1796287157",
       "metadata": {
         "extension": ".py",
@@ -580,7 +580,7 @@
       "name": "ollama_service.py",
       "location": "E:\\AI-LAB-Studio\\providers\\ollama_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "5940:1795426261",
       "metadata": {
         "extension": ".py",
@@ -593,7 +593,7 @@
       "name": "openai_provider.py",
       "location": "E:\\AI-LAB-Studio\\providers\\openai_provider.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1891:1796287208",
       "metadata": {
         "extension": ".py",
@@ -606,7 +606,7 @@
       "name": "grounding.py",
       "location": "E:\\AI-LAB-Studio\\rag\\grounding.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "5417:1794702220",
       "metadata": {
         "extension": ".py",
@@ -619,7 +619,7 @@
       "name": "rag_service.py",
       "location": "E:\\AI-LAB-Studio\\rag\\rag_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "7664:1794701091",
       "metadata": {
         "extension": ".py",
@@ -632,7 +632,7 @@
       "name": "background_runner.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\background_runner.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1733:1797363912",
       "metadata": {
         "extension": ".py",
@@ -645,7 +645,7 @@
       "name": "engine_state.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\engine_state.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2495:1797363912",
       "metadata": {
         "extension": ".py",
@@ -658,7 +658,7 @@
       "name": "gaming_adapter.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\gaming_adapter.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1911:1797363912",
       "metadata": {
         "extension": ".py",
@@ -671,7 +671,7 @@
       "name": "resource_cycle.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\resource_cycle.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "8322:1797363912",
       "metadata": {
         "extension": ".py",
@@ -684,7 +684,7 @@
       "name": "resource_discovery_engine.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\resource_discovery_engine.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "18787:1797363912",
       "metadata": {
         "extension": ".py",
@@ -697,7 +697,7 @@
       "name": "resource_monitor.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\resource_monitor.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "3194:1797363912",
       "metadata": {
         "extension": ".py",
@@ -710,7 +710,7 @@
       "name": "resource_policy.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\resource_policy.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "729:1797363912",
       "metadata": {
         "extension": ".py",
@@ -723,7 +723,7 @@
       "name": "resource_scheduler.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\resource_scheduler.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1572:1797363912",
       "metadata": {
         "extension": ".py",
@@ -736,7 +736,7 @@
       "name": "resource_service.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\resource_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1339:1797363912",
       "metadata": {
         "extension": ".py",
@@ -749,7 +749,7 @@
       "name": "resource_snapshot.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\resource_snapshot.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "650:1797363912",
       "metadata": {
         "extension": ".py",
@@ -762,7 +762,7 @@
       "name": "runtime_modes.json",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\runtime_modes.json",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2359:1797366917",
       "metadata": {
         "extension": ".json",
@@ -775,7 +775,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "10745:1797365874",
       "metadata": {
         "extension": ".py",
@@ -788,7 +788,7 @@
       "name": "chat_service.py",
       "location": "E:\\AI-LAB-Studio\\services\\chat_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "6531:1794701411",
       "metadata": {
         "extension": ".py",
@@ -801,7 +801,7 @@
       "name": "conversation_service.py",
       "location": "E:\\AI-LAB-Studio\\services\\conversation_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "7329:1794701445",
       "metadata": {
         "extension": ".py",
@@ -814,7 +814,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\services\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "208:1796287230",
       "metadata": {
         "extension": ".py",
@@ -827,7 +827,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\src\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "62:1796781451",
       "metadata": {
         "extension": ".py",
@@ -840,7 +840,7 @@
       "name": "agent_manager.py",
       "location": "E:\\AI-LAB-Studio\\src\\agents\\agent_manager.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "5660:1796312937",
       "metadata": {
         "extension": ".py",
@@ -853,7 +853,7 @@
       "name": "agent_registry.py",
       "location": "E:\\AI-LAB-Studio\\src\\agents\\agent_registry.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "5378:1796312902",
       "metadata": {
         "extension": ".py",
@@ -866,7 +866,7 @@
       "name": "base_agent.py",
       "location": "E:\\AI-LAB-Studio\\src\\agents\\base_agent.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "9242:1796312872",
       "metadata": {
         "extension": ".py",
@@ -879,7 +879,7 @@
       "name": "task_router.py",
       "location": "E:\\AI-LAB-Studio\\src\\agents\\task_router.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "4694:1796312917",
       "metadata": {
         "extension": ".py",
@@ -892,7 +892,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\src\\agents\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1019:1796312858",
       "metadata": {
         "extension": ".py",
@@ -905,7 +905,7 @@
       "name": "bootstrap.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\bootstrap.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1602:1796781380",
       "metadata": {
         "extension": ".py",
@@ -918,7 +918,7 @@
       "name": "cognitive_cycle.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\cognitive_cycle.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "6488:1797294217",
       "metadata": {
         "extension": ".py",
@@ -931,7 +931,7 @@
       "name": "cognitive_cycle_root.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\cognitive_cycle_root.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "16702:1797294226",
       "metadata": {
         "extension": ".py",
@@ -944,7 +944,7 @@
       "name": "config_validator.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\config_validator.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "946:1796781380",
       "metadata": {
         "extension": ".py",
@@ -957,7 +957,7 @@
       "name": "control_center.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\control_center.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "14301:1797298306",
       "metadata": {
         "extension": ".py",
@@ -970,7 +970,7 @@
       "name": "dashboard_api.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\dashboard_api.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "12804:1796781380",
       "metadata": {
         "extension": ".py",
@@ -983,7 +983,7 @@
       "name": "event_bus.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\event_bus.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "3944:1796781380",
       "metadata": {
         "extension": ".py",
@@ -996,7 +996,7 @@
       "name": "gaming_detector.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\gaming_detector.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "11728:1797366973",
       "metadata": {
         "extension": ".py",
@@ -1009,7 +1009,7 @@
       "name": "health_monitor.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\health_monitor.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "7535:1796781380",
       "metadata": {
         "extension": ".py",
@@ -1022,7 +1022,7 @@
       "name": "ollama_client.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\ollama_client.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "3667:1796781380",
       "metadata": {
         "extension": ".py",
@@ -1035,7 +1035,7 @@
       "name": "runtime_modes.json",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\runtime_modes.json",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1464:1797366917",
       "metadata": {
         "extension": ".json",
@@ -1048,7 +1048,7 @@
       "name": "server_state.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\server_state.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "4662:1797271959",
       "metadata": {
         "extension": ".py",
@@ -1061,7 +1061,7 @@
       "name": "services.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\services.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "4895:1796781380",
       "metadata": {
         "extension": ".py",
@@ -1074,7 +1074,7 @@
       "name": "tasks.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\tasks.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "3100:1796781380",
       "metadata": {
         "extension": ".py",
@@ -1087,7 +1087,7 @@
       "name": "task_dispatcher.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\task_dispatcher.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "8833:1796781380",
       "metadata": {
         "extension": ".py",
@@ -1100,7 +1100,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "877:1796781380",
       "metadata": {
         "extension": ".py",
@@ -1113,7 +1113,7 @@
       "name": "__main__.py",
       "location": "E:\\AI-LAB-Studio\\src\\control_center\\__main__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2666:1796781380",
       "metadata": {
         "extension": ".py",
@@ -1126,7 +1126,7 @@
       "name": "long_term_memory.py",
       "location": "E:\\AI-LAB-Studio\\src\\memory\\long_term_memory.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "3143:1796781381",
       "metadata": {
         "extension": ".py",
@@ -1139,7 +1139,7 @@
       "name": "memory_manager.py",
       "location": "E:\\AI-LAB-Studio\\src\\memory\\memory_manager.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "4851:1796781381",
       "metadata": {
         "extension": ".py",
@@ -1152,7 +1152,7 @@
       "name": "vector_memory.py",
       "location": "E:\\AI-LAB-Studio\\src\\memory\\vector_memory.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2451:1796287286",
       "metadata": {
         "extension": ".py",
@@ -1165,7 +1165,7 @@
       "name": "working_memory.py",
       "location": "E:\\AI-LAB-Studio\\src\\memory\\working_memory.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1727:1796287256",
       "metadata": {
         "extension": ".py",
@@ -1178,7 +1178,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\src\\memory\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "587:1796781381",
       "metadata": {
         "extension": ".py",
@@ -1191,7 +1191,7 @@
       "name": "background_runner.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\background_runner.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "0:1797291652",
       "metadata": {
         "extension": ".py",
@@ -1204,7 +1204,7 @@
       "name": "engine_state.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\engine_state.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2495:1797292822",
       "metadata": {
         "extension": ".py",
@@ -1217,7 +1217,7 @@
       "name": "gaming_adapter.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\gaming_adapter.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1303:1797296301",
       "metadata": {
         "extension": ".py",
@@ -1230,7 +1230,7 @@
       "name": "resource_cycle.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\resource_cycle.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "8288:1797292815",
       "metadata": {
         "extension": ".py",
@@ -1243,7 +1243,7 @@
       "name": "resource_monitor.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\resource_monitor.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "96:1797292185",
       "metadata": {
         "extension": ".py",
@@ -1256,7 +1256,7 @@
       "name": "resource_policy.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\resource_policy.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "187:1797292151",
       "metadata": {
         "extension": ".py",
@@ -1269,7 +1269,7 @@
       "name": "resource_scheduler.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\resource_scheduler.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "114:1797292215",
       "metadata": {
         "extension": ".py",
@@ -1282,7 +1282,7 @@
       "name": "resource_service.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\resource_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "0:1797291633",
       "metadata": {
         "extension": ".py",
@@ -1295,7 +1295,7 @@
       "name": "resource_snapshot.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\resource_snapshot.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "261:1797292138",
       "metadata": {
         "extension": ".py",
@@ -1308,7 +1308,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\src\\Resource Discovery Engine\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "144:1797293704",
       "metadata": {
         "extension": ".py",
@@ -1321,7 +1321,7 @@
       "name": "artifact_repository.py",
       "location": "E:\\AI-LAB-Studio\\storage\\artifact_repository.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1096:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1334,7 +1334,7 @@
       "name": "conversation_repository.py",
       "location": "E:\\AI-LAB-Studio\\storage\\conversation_repository.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1358:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1347,7 +1347,7 @@
       "name": "database.py",
       "location": "E:\\AI-LAB-Studio\\storage\\database.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1616:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1360,7 +1360,7 @@
       "name": "message_repository.py",
       "location": "E:\\AI-LAB-Studio\\storage\\message_repository.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "937:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1373,7 +1373,7 @@
       "name": "project_repository.py",
       "location": "E:\\AI-LAB-Studio\\storage\\project_repository.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1142:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1386,7 +1386,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\storage\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "417:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1399,7 +1399,7 @@
       "name": "conftest.py",
       "location": "E:\\AI-LAB-Studio\\tests\\conftest.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "4391:1796781381",
       "metadata": {
         "extension": ".py",
@@ -1412,7 +1412,7 @@
       "name": "test_api.py",
       "location": "E:\\AI-LAB-Studio\\tests\\test_api.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "9463:1796781381",
       "metadata": {
         "extension": ".py",
@@ -1425,7 +1425,7 @@
       "name": "test_cognitive_cycle.py",
       "location": "E:\\AI-LAB-Studio\\tests\\test_cognitive_cycle.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "6845:1796781381",
       "metadata": {
         "extension": ".py",
@@ -1438,7 +1438,7 @@
       "name": "test_control_center.py",
       "location": "E:\\AI-LAB-Studio\\tests\\test_control_center.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "8791:1796781381",
       "metadata": {
         "extension": ".py",
@@ -1451,7 +1451,7 @@
       "name": "test_empty_packages_smoke.py",
       "location": "E:\\AI-LAB-Studio\\tests\\test_empty_packages_smoke.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1327:1796285323",
       "metadata": {
         "extension": ".py",
@@ -1464,7 +1464,7 @@
       "name": "test_health_monitor.py",
       "location": "E:\\AI-LAB-Studio\\tests\\test_health_monitor.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "6688:1796781381",
       "metadata": {
         "extension": ".py",
@@ -1477,7 +1477,7 @@
       "name": "test_rag_grounding.py",
       "location": "E:\\AI-LAB-Studio\\tests\\test_rag_grounding.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "6301:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1490,7 +1490,7 @@
       "name": "repository_audit.py",
       "location": "E:\\AI-LAB-Studio\\tools\\repository_audit.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "29574:1796287885",
       "metadata": {
         "extension": ".py",
@@ -1503,7 +1503,7 @@
       "name": "ai_console_view.py",
       "location": "E:\\AI-LAB-Studio\\ui\\ai_console_view.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "9119:1794559552",
       "metadata": {
         "extension": ".py",
@@ -1516,7 +1516,7 @@
       "name": "artifacts_view.py",
       "location": "E:\\AI-LAB-Studio\\ui\\artifacts_view.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "4098:1794559552",
       "metadata": {
         "extension": ".py",
@@ -1529,7 +1529,7 @@
       "name": "dashboard_view.py",
       "location": "E:\\AI-LAB-Studio\\ui\\dashboard_view.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1541:1794559552",
       "metadata": {
         "extension": ".py",
@@ -1542,7 +1542,7 @@
       "name": "fonts.py",
       "location": "E:\\AI-LAB-Studio\\ui\\fonts.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1921:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1555,7 +1555,7 @@
       "name": "main_window.py",
       "location": "E:\\AI-LAB-Studio\\ui\\main_window.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "3203:1794701582",
       "metadata": {
         "extension": ".py",
@@ -1568,7 +1568,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\ui\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "0:1794559552",
       "metadata": {
         "extension": ".py",
@@ -1581,7 +1581,7 @@
       "name": "sidebar.py",
       "location": "E:\\AI-LAB-Studio\\widgets\\sidebar.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1289:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1594,7 +1594,7 @@
       "name": "status_bar.py",
       "location": "E:\\AI-LAB-Studio\\widgets\\status_bar.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "1748:1795549590",
       "metadata": {
         "extension": ".py",
@@ -1607,7 +1607,7 @@
       "name": "__init__.py",
       "location": "E:\\AI-LAB-Studio\\widgets\\__init__.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "0:1794559553",
       "metadata": {
         "extension": ".py",
@@ -1620,7 +1620,7 @@
       "name": "aggregatorhost.exe",
       "location": "proc://aggregatorhost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1631,8 +1631,8 @@
       "kind": "process",
       "name": "appactions.exe",
       "location": "proc://appactions.exe",
-      "status": "stale",
-      "last_seen_at": "2026-12-16T03:00:06.501145+00:00",
+      "status": "running",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1643,8 +1643,8 @@
       "kind": "process",
       "name": "applicationframehost.exe",
       "location": "proc://applicationframehost.exe",
-      "status": "stale",
-      "last_seen_at": "2026-12-16T03:00:06.501145+00:00",
+      "status": "running",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1656,7 +1656,7 @@
       "name": "backgroundtaskhost.exe",
       "location": "proc://backgroundtaskhost.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-16T03:02:45.997467+00:00",
+      "last_seen_at": "2026-12-16T03:50:10.102273+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1668,7 +1668,7 @@
       "name": "cc_engine_x64.exe",
       "location": "proc://cc_engine_x64.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1680,7 +1680,7 @@
       "name": "cmd.exe",
       "location": "proc://cmd.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1692,7 +1692,7 @@
       "name": "conhost.exe",
       "location": "proc://conhost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=7",
       "metadata": {
         "instance_count": 7
@@ -1704,7 +1704,7 @@
       "name": "copilotapp.exe",
       "location": "proc://copilotapp.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=11",
       "metadata": {
         "instance_count": 11
@@ -1716,7 +1716,7 @@
       "name": "copilotapphost.exe",
       "location": "proc://copilotapphost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1728,7 +1728,7 @@
       "name": "corsaircpuidservice.exe",
       "location": "proc://corsaircpuidservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1740,7 +1740,7 @@
       "name": "corsairdevicecontrolservice.exe",
       "location": "proc://corsairdevicecontrolservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1752,7 +1752,7 @@
       "name": "cowork-svc.exe",
       "location": "proc://cowork-svc.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1764,7 +1764,7 @@
       "name": "crashpad_handler.exe",
       "location": "proc://crashpad_handler.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=5",
       "metadata": {
         "instance_count": 5
@@ -1776,7 +1776,7 @@
       "name": "crossdeviceresume.exe",
       "location": "proc://crossdeviceresume.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1788,7 +1788,7 @@
       "name": "crossdeviceservice.exe",
       "location": "proc://crossdeviceservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1800,7 +1800,7 @@
       "name": "csrss.exe",
       "location": "proc://csrss.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -1812,7 +1812,7 @@
       "name": "ctfmon.exe",
       "location": "proc://ctfmon.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1824,7 +1824,7 @@
       "name": "dashost.exe",
       "location": "proc://dashost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1836,7 +1836,7 @@
       "name": "dcv2.exe",
       "location": "proc://dcv2.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1860,7 +1860,7 @@
       "name": "dwm.exe",
       "location": "proc://dwm.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1872,7 +1872,7 @@
       "name": "explorer.exe",
       "location": "proc://explorer.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1896,7 +1896,7 @@
       "name": "filesynchelper.exe",
       "location": "proc://filesynchelper.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1908,7 +1908,7 @@
       "name": "fontdrvhost.exe",
       "location": "proc://fontdrvhost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -1920,7 +1920,7 @@
       "name": "gamebar.exe",
       "location": "proc://gamebar.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1932,7 +1932,7 @@
       "name": "gamebarftserver.exe",
       "location": "proc://gamebarftserver.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1944,7 +1944,7 @@
       "name": "gameinputsvc.exe",
       "location": "proc://gameinputsvc.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -1956,7 +1956,7 @@
       "name": "geminiapplauncher.exe",
       "location": "proc://geminiapplauncher.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1968,7 +1968,7 @@
       "name": "geminicrashpadhandler.exe",
       "location": "proc://geminicrashpadhandler.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1980,7 +1980,7 @@
       "name": "googleplaygamesservices.exe",
       "location": "proc://googleplaygamesservices.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -1992,7 +1992,7 @@
       "name": "icue.exe",
       "location": "proc://icue.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2004,7 +2004,7 @@
       "name": "icueupdateservice.exe",
       "location": "proc://icueupdateservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2016,7 +2016,7 @@
       "name": "ipoverusbsvc.exe",
       "location": "proc://ipoverusbsvc.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2028,7 +2028,7 @@
       "name": "ledkeeper2.exe",
       "location": "proc://ledkeeper2.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2040,7 +2040,7 @@
       "name": "lightkeeperservice.exe",
       "location": "proc://lightkeeperservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2052,7 +2052,7 @@
       "name": "lm studio.exe",
       "location": "proc://lm studio.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=5",
       "metadata": {
         "instance_count": 5
@@ -2064,7 +2064,7 @@
       "name": "lockapp.exe",
       "location": "proc://lockapp.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2076,7 +2076,7 @@
       "name": "lsaiso.exe",
       "location": "proc://lsaiso.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2088,7 +2088,7 @@
       "name": "lsass.exe",
       "location": "proc://lsass.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2100,7 +2100,7 @@
       "name": "malwarebytes.exe",
       "location": "proc://malwarebytes.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2112,7 +2112,7 @@
       "name": "mbambgnativemsg.exe",
       "location": "proc://mbambgnativemsg.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2124,7 +2124,7 @@
       "name": "mbamservice.exe",
       "location": "proc://mbamservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2136,7 +2136,7 @@
       "name": "memcompression",
       "location": "proc://memcompression",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2148,7 +2148,7 @@
       "name": "meshagent.exe",
       "location": "proc://meshagent.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2160,7 +2160,7 @@
       "name": "microsoftstartfeedprovider.exe",
       "location": "proc://microsoftstartfeedprovider.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2171,8 +2171,8 @@
       "kind": "process",
       "name": "mousocoreworker.exe",
       "location": "proc://mousocoreworker.exe",
-      "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "status": "stale",
+      "last_seen_at": "2026-12-16T04:00:42.147858+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2184,10 +2184,10 @@
       "name": "msedge.exe",
       "location": "proc://msedge.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
-      "fingerprint": "count=10",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
+      "fingerprint": "count=20",
       "metadata": {
-        "instance_count": 10
+        "instance_count": 20
       }
     },
     {
@@ -2196,7 +2196,7 @@
       "name": "msedgewebview2.exe",
       "location": "proc://msedgewebview2.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=6",
       "metadata": {
         "instance_count": 6
@@ -2208,7 +2208,7 @@
       "name": "msi.centralserver.exe",
       "location": "proc://msi.centralserver.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2220,7 +2220,7 @@
       "name": "msi.terminalserver.exe",
       "location": "proc://msi.terminalserver.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2232,7 +2232,7 @@
       "name": "msi.true color.exe",
       "location": "proc://msi.true color.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2244,7 +2244,7 @@
       "name": "msi_case_service.exe",
       "location": "proc://msi_case_service.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2256,7 +2256,7 @@
       "name": "msi_central_service.exe",
       "location": "proc://msi_central_service.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2268,7 +2268,7 @@
       "name": "mystic_light_service.exe",
       "location": "proc://mystic_light_service.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2280,7 +2280,7 @@
       "name": "ngciso.exe",
       "location": "proc://ngciso.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2291,8 +2291,8 @@
       "kind": "process",
       "name": "notepad++.exe",
       "location": "proc://notepad++.exe",
-      "status": "stale",
-      "last_seen_at": "2026-12-15T20:24:33.314137+00:00",
+      "status": "running",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2304,7 +2304,7 @@
       "name": "nvcontainer.exe",
       "location": "proc://nvcontainer.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=5",
       "metadata": {
         "instance_count": 5
@@ -2316,7 +2316,7 @@
       "name": "nvdisplay.container.exe",
       "location": "proc://nvdisplay.container.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -2328,7 +2328,7 @@
       "name": "nvidia overlay.exe",
       "location": "proc://nvidia overlay.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=5",
       "metadata": {
         "instance_count": 5
@@ -2340,7 +2340,7 @@
       "name": "nvsphelper64.exe",
       "location": "proc://nvsphelper64.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2352,7 +2352,7 @@
       "name": "officeclicktorun.exe",
       "location": "proc://officeclicktorun.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2364,7 +2364,7 @@
       "name": "ollama app.exe",
       "location": "proc://ollama app.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2376,7 +2376,7 @@
       "name": "ollama.exe",
       "location": "proc://ollama.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2388,7 +2388,7 @@
       "name": "onedrive.exe",
       "location": "proc://onedrive.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2399,8 +2399,8 @@
       "kind": "process",
       "name": "onedrive.sync.service.exe",
       "location": "proc://onedrive.sync.service.exe",
-      "status": "stale",
-      "last_seen_at": "2026-12-15T01:37:41.820089+00:00",
+      "status": "running",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2412,7 +2412,7 @@
       "name": "openconsole.exe",
       "location": "proc://openconsole.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2424,7 +2424,7 @@
       "name": "phoneexperiencehost.exe",
       "location": "proc://phoneexperiencehost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2436,7 +2436,7 @@
       "name": "powershell.exe",
       "location": "proc://powershell.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2460,7 +2460,7 @@
       "name": "qmlrenderer.exe",
       "location": "proc://qmlrenderer.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -2472,7 +2472,7 @@
       "name": "registry",
       "location": "proc://registry",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2484,7 +2484,7 @@
       "name": "rtkauduservice64.exe",
       "location": "proc://rtkauduservice64.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -2496,7 +2496,7 @@
       "name": "runsw.exe",
       "location": "proc://runsw.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2508,7 +2508,7 @@
       "name": "runtimebroker.exe",
       "location": "proc://runtimebroker.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=7",
       "metadata": {
         "instance_count": 7
@@ -2520,7 +2520,7 @@
       "name": "searchhost.exe",
       "location": "proc://searchhost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2532,7 +2532,7 @@
       "name": "searchindexer.exe",
       "location": "proc://searchindexer.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2544,7 +2544,7 @@
       "name": "securityhealthservice.exe",
       "location": "proc://securityhealthservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2556,7 +2556,7 @@
       "name": "securityhealthsystray.exe",
       "location": "proc://securityhealthsystray.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2568,7 +2568,7 @@
       "name": "services.exe",
       "location": "proc://services.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2580,7 +2580,7 @@
       "name": "shellhost.exe",
       "location": "proc://shellhost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2592,7 +2592,7 @@
       "name": "sihost.exe",
       "location": "proc://sihost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2604,7 +2604,7 @@
       "name": "smss.exe",
       "location": "proc://smss.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2616,7 +2616,7 @@
       "name": "spacedeskservice.exe",
       "location": "proc://spacedeskservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2628,7 +2628,7 @@
       "name": "spacedeskservicetray.exe",
       "location": "proc://spacedeskservicetray.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2640,7 +2640,7 @@
       "name": "spoolsv.exe",
       "location": "proc://spoolsv.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2652,7 +2652,7 @@
       "name": "sshd.exe",
       "location": "proc://sshd.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2664,7 +2664,7 @@
       "name": "startmenuexperiencehost.exe",
       "location": "proc://startmenuexperiencehost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2676,10 +2676,10 @@
       "name": "svchost.exe",
       "location": "proc://svchost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
-      "fingerprint": "count=95",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
+      "fingerprint": "count=92",
       "metadata": {
-        "instance_count": 95
+        "instance_count": 92
       }
     },
     {
@@ -2688,7 +2688,7 @@
       "name": "syncthing.exe",
       "location": "proc://syncthing.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -2700,7 +2700,7 @@
       "name": "system",
       "location": "proc://system",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2712,7 +2712,7 @@
       "name": "system idle process",
       "location": "proc://system idle process",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2723,8 +2723,8 @@
       "kind": "process",
       "name": "systemsettings.exe",
       "location": "proc://systemsettings.exe",
-      "status": "stale",
-      "last_seen_at": "2026-12-16T03:00:06.501145+00:00",
+      "status": "running",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2736,7 +2736,7 @@
       "name": "taskhostw.exe",
       "location": "proc://taskhostw.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2748,7 +2748,7 @@
       "name": "tiworker.exe",
       "location": "proc://tiworker.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2760,7 +2760,7 @@
       "name": "trustedinstaller.exe",
       "location": "proc://trustedinstaller.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2771,8 +2771,8 @@
       "kind": "process",
       "name": "useroobebroker.exe",
       "location": "proc://useroobebroker.exe",
-      "status": "stale",
-      "last_seen_at": "2026-12-16T03:00:06.501145+00:00",
+      "status": "running",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2784,7 +2784,7 @@
       "name": "vmcompute.exe",
       "location": "proc://vmcompute.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2796,7 +2796,7 @@
       "name": "webmanagement.exe",
       "location": "proc://webmanagement.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2808,7 +2808,7 @@
       "name": "whbar.exe",
       "location": "proc://whbar.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2820,7 +2820,7 @@
       "name": "whservice.exe",
       "location": "proc://whservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -2832,7 +2832,7 @@
       "name": "widgetboard.exe",
       "location": "proc://widgetboard.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2844,7 +2844,7 @@
       "name": "widgetservice.exe",
       "location": "proc://widgetservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2856,7 +2856,7 @@
       "name": "windowsterminal.exe",
       "location": "proc://windowsterminal.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2868,7 +2868,7 @@
       "name": "winhanced.usersessionhost.exe",
       "location": "proc://winhanced.usersessionhost.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2880,7 +2880,7 @@
       "name": "winhancedkeyboard.exe",
       "location": "proc://winhancedkeyboard.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=2",
       "metadata": {
         "instance_count": 2
@@ -2892,7 +2892,7 @@
       "name": "winhancedoverlay.exe",
       "location": "proc://winhancedoverlay.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2904,7 +2904,7 @@
       "name": "winhancedwatchdog.exe",
       "location": "proc://winhancedwatchdog.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2916,7 +2916,7 @@
       "name": "wininit.exe",
       "location": "proc://wininit.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2928,7 +2928,7 @@
       "name": "winlogon.exe",
       "location": "proc://winlogon.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2940,7 +2940,7 @@
       "name": "wmiapsrv.exe",
       "location": "proc://wmiapsrv.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2952,7 +2952,7 @@
       "name": "wmiprvse.exe",
       "location": "proc://wmiprvse.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=4",
       "metadata": {
         "instance_count": 4
@@ -2964,7 +2964,7 @@
       "name": "xboxgamebarwidgets.exe",
       "location": "proc://xboxgamebarwidgets.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2976,7 +2976,7 @@
       "name": "xboxpcappft.exe",
       "location": "proc://xboxpcappft.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -2988,7 +2988,7 @@
       "name": "ollama",
       "location": "http://127.0.0.1:11434",
       "status": "online",
-      "last_seen_at": "2026-12-16T03:02:44.451963+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.588094+00:00",
       "fingerprint": "online:200",
       "metadata": {
         "health_endpoint": "http://127.0.0.1:11434/api/tags",
@@ -3001,7 +3001,7 @@
       "name": "ai_server",
       "location": "http://127.0.0.1:8000",
       "status": "offline",
-      "last_seen_at": "2026-12-16T03:02:44.490010+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.641644+00:00",
       "fingerprint": "offline:None",
       "metadata": {
         "health_endpoint": "http://127.0.0.1:8000/health",
@@ -3014,7 +3014,7 @@
       "name": "app_legacy.py",
       "location": "E:\\AI-LAB-Studio\\app_legacy.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "19129:1797296940",
       "metadata": {
         "extension": ".py",
@@ -3027,7 +3027,7 @@
       "name": "app_migrated.py",
       "location": "E:\\AI-LAB-Studio\\app_migrated.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "19129:1797297001",
       "metadata": {
         "extension": ".py",
@@ -3040,7 +3040,7 @@
       "name": "migrate_resource_discovery.py",
       "location": "E:\\AI-LAB-Studio\\migrate_resource_discovery.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "6972:1797296572",
       "metadata": {
         "extension": ".py",
@@ -3053,11 +3053,11 @@
       "name": "discovered_resources.json",
       "location": "E:\\AI-LAB-Studio\\data\\discovered_resources.json",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
-      "fingerprint": "133348:1797390162",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
+      "fingerprint": "134068:1797393638",
       "metadata": {
         "extension": ".json",
-        "size_bytes": 133348
+        "size_bytes": 134068
       }
     },
     {
@@ -3126,7 +3126,7 @@
       "name": "smartscreen.exe",
       "location": "proc://smartscreen.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3138,7 +3138,7 @@
       "name": "sppsvc.exe",
       "location": "proc://sppsvc.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-16T03:01:11.187446+00:00",
+      "last_seen_at": "2026-12-16T03:35:56.869328+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3150,7 +3150,7 @@
       "name": "softlandingtask.exe",
       "location": "proc://softlandingtask.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-15T21:51:02.943780+00:00",
+      "last_seen_at": "2026-12-16T03:52:16.505792+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3162,7 +3162,7 @@
       "name": "audiodg.exe",
       "location": "proc://audiodg.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3281,8 +3281,8 @@
       "kind": "process",
       "name": "searchprotocolhost.exe",
       "location": "proc://searchprotocolhost.exe",
-      "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "status": "stale",
+      "last_seen_at": "2026-12-16T03:57:32.536336+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3462,10 +3462,10 @@
       "name": "updater.exe",
       "location": "proc://updater.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-15T21:27:27.215519+00:00",
-      "fingerprint": "count=6",
+      "last_seen_at": "2026-12-16T03:27:31.241309+00:00",
+      "fingerprint": "count=4",
       "metadata": {
-        "instance_count": 6
+        "instance_count": 4
       }
     },
     {
@@ -3486,7 +3486,7 @@
       "name": "sdxhelper.exe",
       "location": "proc://sdxhelper.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-15T21:27:27.215519+00:00",
+      "last_seen_at": "2026-12-16T03:59:38.934182+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3497,8 +3497,8 @@
       "kind": "process",
       "name": "searchfilterhost.exe",
       "location": "proc://searchfilterhost.exe",
-      "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "status": "stale",
+      "last_seen_at": "2026-12-16T03:03:17.599045+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3522,7 +3522,7 @@
       "name": "dataexchangehost.exe",
       "location": "proc://dataexchangehost.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-15T17:26:31.382927+00:00",
+      "last_seen_at": "2026-12-16T04:00:42.147858+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3630,7 +3630,7 @@
       "name": "windowspackagemanagerserver.exe",
       "location": "proc://windowspackagemanagerserver.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-15T17:51:36.514469+00:00",
+      "last_seen_at": "2026-12-16T03:08:33.603831+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -3774,7 +3774,7 @@
       "name": "storedesktopextension.exe",
       "location": "proc://storedesktopextension.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-15T19:40:24.041352+00:00",
+      "last_seen_at": "2026-12-16T03:31:12.466230+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -4033,7 +4033,7 @@
       "name": "app.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\app.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "19192:1797363912",
       "metadata": {
         "extension": ".py",
@@ -4046,7 +4046,7 @@
       "name": "resource_discovery_migration.json",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\resource_discovery_migration.json",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2359:1797366917",
       "metadata": {
         "extension": ".json",
@@ -4059,7 +4059,7 @@
       "name": "service_config.json",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\service_config.json",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "5018:1797366970",
       "metadata": {
         "extension": ".json",
@@ -4072,7 +4072,7 @@
       "name": "windows_service.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\windows_service.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "8013:1797364000",
       "metadata": {
         "extension": ".py",
@@ -4136,7 +4136,7 @@
       "name": "mmc.exe",
       "location": "proc://mmc.exe",
       "status": "stale",
-      "last_seen_at": "2026-12-15T20:48:02.707242+00:00",
+      "last_seen_at": "2026-12-16T03:04:20.805011+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -4148,7 +4148,7 @@
       "name": "run_discovery_background.py",
       "location": "E:\\AI-LAB-Studio\\run_discovery_background.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "5548:1797366477",
       "metadata": {
         "extension": ".py",
@@ -4161,7 +4161,7 @@
       "name": "run_discovery_background.py",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\run_discovery_background.py",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "5548:1797366477",
       "metadata": {
         "extension": ".py",
@@ -4174,7 +4174,7 @@
       "name": "service_config_nobom.json",
       "location": "E:\\AI-LAB-Studio\\resource_discovery\\service_config_nobom.json",
       "status": "present",
-      "last_seen_at": "2026-12-16T03:02:44.409494+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.542687+00:00",
       "fingerprint": "2359:1797366917",
       "metadata": {
         "extension": ".json",
@@ -4187,7 +4187,7 @@
       "name": "pythonw.exe",
       "location": "proc://pythonw.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -4199,7 +4199,7 @@
       "name": "pythonservice.exe",
       "location": "proc://pythonservice.exe",
       "status": "running",
-      "last_seen_at": "2026-12-16T03:02:44.450063+00:00",
+      "last_seen_at": "2026-12-16T04:00:40.586203+00:00",
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
@@ -4419,6 +4419,30 @@
       "fingerprint": "count=1",
       "metadata": {
         "instance_count": 1
+      }
+    },
+    {
+      "resource_id": "process:93f5155815578118",
+      "kind": "process",
+      "name": "onedrivestandaloneupdater.exe",
+      "location": "proc://onedrivestandaloneupdater.exe",
+      "status": "stale",
+      "last_seen_at": "2026-12-16T03:07:30.405468+00:00",
+      "fingerprint": "count=1",
+      "metadata": {
+        "instance_count": 1
+      }
+    },
+    {
+      "resource_id": "process:d84a0c30de999ae4",
+      "kind": "process",
+      "name": "notepad.exe",
+      "location": "proc://notepad.exe",
+      "status": "stale",
+      "last_seen_at": "2026-12-16T04:00:10.530176+00:00",
+      "fingerprint": "count=2",
+      "metadata": {
+        "instance_count": 2
       }
     }
   ]

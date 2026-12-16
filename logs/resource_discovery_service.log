@@ -124,3 +124,17 @@ json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): lin
 2026-12-15 21:36:42,209 [INFO] ai_lab.resource_discovery: ResourceDiscoveryEngine avviato in background (interval=30.0s, base_dir=E:\AI-LAB-Studio)
 2026-12-15 21:36:42,214 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
 2026-12-15 21:36:42,214 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-15 21:46:24,315 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-15 21:46:24,316 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-15 21:46:24,320 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-15 21:46:24,328 [INFO] ai_lab.resource_discovery.cycle: ResourceCycle._background_loop avviato (interval=30.0s)
+2026-12-15 21:46:24,345 [INFO] ai_lab.resource_discovery: ResourceDiscoveryEngine avviato in background (interval=30.0s, base_dir=E:\AI-LAB-Studio)
+2026-12-15 21:46:24,358 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-15 21:46:24,358 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-15 21:46:24,451 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-15 21:46:24,452 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-15 21:46:24,456 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-15 21:46:24,460 [INFO] ai_lab.resource_discovery.cycle: ResourceCycle._background_loop avviato (interval=30.0s)
+2026-12-15 21:46:24,469 [INFO] ai_lab.resource_discovery: ResourceDiscoveryEngine avviato in background (interval=30.0s, base_dir=E:\AI-LAB-Studio)
+2026-12-15 21:46:24,472 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-15 21:46:24,473 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
