@@ -8,3 +8,5 @@ x64/
 *.tlog
 *.recipe
 *.lastbuildstate
+# Runtime state
+data/discovered_resources.json
