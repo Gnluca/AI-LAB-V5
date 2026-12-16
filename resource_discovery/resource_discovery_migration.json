@@ -1,0 +1,85 @@
+{
+  "service": {
+    "name": "AILABResourceDiscovery",
+    "display_name": "AI-LAB Resource Discovery Engine",
+    "description": "Servizio globale Windows in background (headless) per AI-LAB Resource Discovery Engine, Gaming Detection e Control Center.",
+    "startup_type": "Automatic",
+    "account": "LocalSystem",
+    "hidden_window": true,
+    "process_priority": "BelowNormal",
+    "restart_on_failure": true,
+    "restart_delay_ms": 5000
+  },
+  "paths": {
+    "project_root": "E:\\AI-LAB-Studio",
+    "package_dir": "E:\\AI-LAB-Studio\\resource_discovery",
+    "legacy_dir": "E:\\AI-LAB-Studio\\legacy\\resource_discovery",
+    "data_dir": "E:\\AI-LAB-Studio\\data",
+    "logs_dir": "E:\\AI-LAB-Studio\\logs",
+    "state_file": "E:\\AI-LAB-Studio\\data\\discovered_resources.json",
+    "log_file": "E:\\AI-LAB-Studio\\logs\\resource_discovery_service.log"
+  },
+  "runtime": {
+    "default_mode": "background",
+    "headless_bootstrap": true,
+    "low_cpu_priority": true,
+    "background_heartbeat_s": 15.0,
+    "status_api": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 8765,
+      "ai_server_url": "http://127.0.0.1:8000"
+    }
+  },
+  "gaming_detection": {
+    "enabled": true,
+    "poll_interval_s": 2.0,
+    "restore_delay_s": 3.0,
+    "restore_mode": "background",
+    "case_sensitive": false,
+    "process_names": [],
+    "process_prefixes": [],
+    "executable_path_keywords": [
+      "steamapps\\common",
+      "epic games",
+      "gog galaxy",
+      "riot games",
+      "ubisoft game launcher",
+      "ea games",
+      "xboxgames"
+    ]
+  },
+  "resource_discovery": {
+    "enabled": true,
+    "scan_interval_s": 30.0,
+    "auto_apply_mode": true,
+    "default_idle_mode": "background",
+    "suspend_in_gaming": true,
+    "suspend_in_sleep": true,
+    "state_file": "data/discovered_resources.json",
+    "watch_paths": [
+      ".",
+      "data",
+      "models",
+      "src",
+      "resource_discovery"
+    ],
+    "watch_extensions": [
+      ".py",
+      ".json",
+      ".toml",
+      ".sqlite3",
+      ".db",
+      ".gguf"
+    ],
+    "ollama_url": "http://127.0.0.1:11434",
+    "ai_server_url": "http://127.0.0.1:8000",
+    "check_network_endpoints": true,
+    "thresholds": {
+      "cpu_emergency_pct": 90.0,
+      "ram_emergency_pct": 92.0,
+      "cpu_background_pct": 60.0,
+      "gpu_background_pct": 70.0
+    }
+  }
+}

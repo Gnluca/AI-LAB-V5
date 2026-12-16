@@ -87,9 +87,9 @@ def load_runtime_config(config_path: str | Path | None = None) -> tuple[dict[str
     if resolved.suffix.lower() == ".toml":
         if tomllib is None:
             raise RuntimeError("tomllib non disponibile per leggere file .toml")
-        data = tomllib.loads(raw_bytes.decode("utf-8"))
+        data = tomllib.loads(raw_bytes.decode("utf-8-sig"))
     else:
-        data = json.loads(raw_bytes.decode("utf-8"))
+        data = json.loads(raw_bytes.decode("utf-8-sig"))
 
     if isinstance(data, dict):
         if isinstance(data.get("runtime"), dict):

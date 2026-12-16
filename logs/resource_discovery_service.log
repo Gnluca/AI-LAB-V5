@@ -1,0 +1,126 @@
+2026-12-15 21:19:10,029 [ERROR] ai_lab.windows_service: Errore fatale nel servizio Windows AILABResourceDiscovery
+Traceback (most recent call last):
+  File "E:\AI-LAB-Studio\resource_discovery\windows_service.py", line 167, in SvcDoRun
+    self._manager = BackgroundRuntimeManager(config_path=cfg_path)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\app.py", line 70, in __init__
+    self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
+                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\src\control_center\gaming_detector.py", line 92, in load_runtime_config
+    data = json.loads(raw_bytes.decode("utf-8"))
+  File "C:\Users\lucaa\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+2026-12-15 21:22:56,656 [ERROR] ai_lab.windows_service: Errore fatale nel servizio Windows AILABResourceDiscovery
+Traceback (most recent call last):
+  File "E:\AI-LAB-Studio\resource_discovery\windows_service.py", line 167, in SvcDoRun
+    self._manager = BackgroundRuntimeManager(config_path=cfg_path)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\app.py", line 70, in __init__
+    self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
+                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\src\control_center\gaming_detector.py", line 92, in load_runtime_config
+    data = json.loads(raw_bytes.decode("utf-8"))
+  File "C:\Users\lucaa\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+2026-12-15 21:23:23,496 [ERROR] ai_lab.windows_service: Errore fatale nel servizio Windows AILABResourceDiscovery
+Traceback (most recent call last):
+  File "E:\AI-LAB-Studio\resource_discovery\windows_service.py", line 167, in SvcDoRun
+    self._manager = BackgroundRuntimeManager(config_path=cfg_path)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\app.py", line 70, in __init__
+    self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
+                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\src\control_center\gaming_detector.py", line 92, in load_runtime_config
+    data = json.loads(raw_bytes.decode("utf-8"))
+  File "C:\Users\lucaa\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+2026-12-15 21:23:46,557 [ERROR] ai_lab.windows_service: Errore fatale nel servizio Windows AILABResourceDiscovery
+Traceback (most recent call last):
+  File "E:\AI-LAB-Studio\resource_discovery\windows_service.py", line 167, in SvcDoRun
+    self._manager = BackgroundRuntimeManager(config_path=cfg_path)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\app.py", line 70, in __init__
+    self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
+                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\src\control_center\gaming_detector.py", line 92, in load_runtime_config
+    data = json.loads(raw_bytes.decode("utf-8"))
+  File "C:\Users\lucaa\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+2026-12-15 21:24:03,918 [ERROR] ai_lab.windows_service: Errore fatale nel servizio Windows AILABResourceDiscovery
+Traceback (most recent call last):
+  File "E:\AI-LAB-Studio\resource_discovery\windows_service.py", line 167, in SvcDoRun
+    self._manager = BackgroundRuntimeManager(config_path=cfg_path)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\app.py", line 70, in __init__
+    self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
+                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\src\control_center\gaming_detector.py", line 92, in load_runtime_config
+    data = json.loads(raw_bytes.decode("utf-8"))
+  File "C:\Users\lucaa\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+2026-12-15 21:25:59,659 [ERROR] ai_lab.windows_service: Errore fatale nel servizio Windows AILABResourceDiscovery
+Traceback (most recent call last):
+  File "E:\AI-LAB-Studio\resource_discovery\windows_service.py", line 167, in SvcDoRun
+    self._manager = BackgroundRuntimeManager(config_path=cfg_path)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\app.py", line 70, in __init__
+    self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
+                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\src\control_center\gaming_detector.py", line 92, in load_runtime_config
+    data = json.loads(raw_bytes.decode("utf-8"))
+  File "C:\Users\lucaa\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+2026-12-15 21:29:32,803 [ERROR] ai_lab.windows_service: Errore fatale nel servizio Windows AILABResourceDiscovery
+Traceback (most recent call last):
+  File "E:\AI-LAB-Studio\resource_discovery\windows_service.py", line 167, in SvcDoRun
+    self._manager = BackgroundRuntimeManager(config_path=cfg_path)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\app.py", line 70, in __init__
+    self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
+                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\src\control_center\gaming_detector.py", line 92, in load_runtime_config
+    data = json.loads(raw_bytes.decode("utf-8"))
+  File "C:\Users\lucaa\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+2026-12-15 21:33:20,961 [ERROR] ai_lab.windows_service: Errore fatale nel servizio Windows AILABResourceDiscovery
+Traceback (most recent call last):
+  File "E:\AI-LAB-Studio\resource_discovery\windows_service.py", line 167, in SvcDoRun
+    self._manager = BackgroundRuntimeManager(config_path=cfg_path)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\app.py", line 70, in __init__
+    self.config, self.resolved_config_path = load_runtime_config(effective_cfg_path)
+                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\AI-LAB-Studio\src\control_center\gaming_detector.py", line 92, in load_runtime_config
+    data = json.loads(raw_bytes.decode("utf-8"))
+  File "C:\Users\lucaa\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+2026-12-15 21:36:21,986 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-15 21:36:21,987 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-15 21:36:21,988 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-15 21:36:21,990 [INFO] ai_lab.resource_discovery.cycle: ResourceCycle._background_loop avviato (interval=30.0s)
+2026-12-15 21:36:21,999 [INFO] ai_lab.resource_discovery: ResourceDiscoveryEngine avviato in background (interval=30.0s, base_dir=E:\AI-LAB-Studio)
+2026-12-15 21:36:22,003 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-15 21:36:22,003 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
+2026-12-15 21:36:42,194 [INFO] src.memory.working_memory: Inizializzata WorkingMemory (max_items=50)
+2026-12-15 21:36:42,195 [INFO] src.control_center.gaming_detector: Nessun file di configurazione trovato per GamingDetector; uso default.
+2026-12-15 21:36:42,197 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=init)
+2026-12-15 21:36:42,199 [INFO] ai_lab.resource_discovery.cycle: ResourceCycle._background_loop avviato (interval=30.0s)
+2026-12-15 21:36:42,209 [INFO] ai_lab.resource_discovery: ResourceDiscoveryEngine avviato in background (interval=30.0s, base_dir=E:\AI-LAB-Studio)
+2026-12-15 21:36:42,214 [INFO] src.control_center.control_center: Control Center avviato in background (mode=background, gaming_auto=True)
+2026-12-15 21:36:42,214 [INFO] src.control_center.control_center: RuntimeMode aggiornata: background -> background (source=bootstrap)
