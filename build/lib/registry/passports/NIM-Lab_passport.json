@@ -1,0 +1,13 @@
+{
+    "name":  "NIM-Lab",
+    "owner":  "AI-LAB",
+    "registered":  {
+                       "value":  "\/Date(1794408727197)\/",
+                       "DisplayHint":  2,
+                       "DateTime":  "mercoledì 11 novembre 2026 15:52:07"
+                   },
+    "node":  "node56",
+    "path":  "E:\\AI-Server\\projects\\NIM-Lab",
+    "type":  "application",
+    "status":  "online"
+}

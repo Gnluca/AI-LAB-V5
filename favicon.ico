@@ -1,0 +1,99 @@
+import struct
+
+WIDTH = 16
+HEIGHT = 16
+
+# Colori in formato RGB
+BACKGROUND = (15, 23, 42)   # Blu scuro
+CYAN = (34, 211, 238)       # Azzurro
+WHITE = (255, 255, 255)
+
+# Matrice 16x16:
+# 0 = sfondo
+# 1 = simbolo AI
+# 2 = dettaglio bianco
+pattern = [
+    "0000000000000000",
+    "0000000000000000",
+    "0000111111110000",
+    "0000100000010000",
+    "0000100000010000",
+    "0000101111010000",
+    "0000101001010000",
+    "0000101111010000",
+    "0000101001010000",
+    "0000101001010000",
+    "0000101001010000",
+    "0000111111010000",
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000",
+]
+
+# Costruisce i pixel BGRA.
+# I dati BMP/ICO sono memorizzati dal basso verso l'alto.
+pixel_data = bytearray()
+
+for y in range(HEIGHT - 1, -1, -1):
+    for x in range(WIDTH):
+        value = pattern[y][x]
+
+        if value == "1":
+            r, g, b = CYAN
+        elif value == "2":
+            r, g, b = WHITE
+        else:
+            r, g, b = BACKGROUND
+
+        pixel_data.extend([b, g, r, 255])
+
+# Maschera AND: 1 bit per pixel, tutti a zero = pixel visibili
+mask_row_size = ((WIDTH + 31) // 32) * 4
+mask_data = bytes(mask_row_size * HEIGHT)
+
+# Header DIB BITMAPINFOHEADER
+dib_header = struct.pack(
+    "<IiiHHIIiiII",
+    40,             # dimensione header
+    WIDTH,          # larghezza
+    HEIGHT * 2,     # altezza: pixel + maschera
+    1,              # piani
+    32,             # bit per pixel
+    0,              # compressione
+    len(pixel_data),
+    0,              # risoluzione orizzontale
+    0,              # risoluzione verticale
+    0,              # colori usati
+    0               # colori importanti
+)
+
+image_data = dib_header + pixel_data + mask_data
+
+# Header ICO
+ico_header = struct.pack(
+    "<HHH",
+    0,  # riservato
+    1,  # tipo ICO
+    1   # numero di immagini
+)
+
+# Directory entry dell'immagine
+directory_entry = struct.pack(
+    "<BBBBHHII",
+    WIDTH,              # larghezza
+    HEIGHT,             # altezza
+    0,                  # numero colori
+    0,                  # riservato
+    1,                  # piani
+    32,                 # bit per pixel
+    len(image_data),    # dimensione immagine
+    6 + 16              # offset dati immagine
+)
+
+with open("favicon.ico", "wb") as file:
+    file.write(ico_header)
+    file.write(directory_entry)
+    file.write(image_data)
+
+print("Creato favicon.ico")

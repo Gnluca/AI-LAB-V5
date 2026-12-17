@@ -1,0 +1,313 @@
+--- a/runtime/ai_lab_runtime.py
++++ b/runtime/ai_lab_runtime.py
+@@ -1,150 +1,176 @@
++"""AI-LAB Runtime entrypoint.
++
++Modalita':
++  * PRODUZIONE  - porta 8000 (default, comportamento invariato)
++  * STAGING     - qualsiasi altra porta (es. 8001), isolata dalla produzione:
++                  dati copiati in una cartella separata, Master Loop spento
++                  (salvo AI_LAB_MASTER_LOOP=1), bind solo su 127.0.0.1.
++
++Uso:
++  python runtime/ai_lab_runtime.py                 # produzione, porta 8000
++  python runtime/ai_lab_runtime.py --port 8001     # staging
++  set AI_LAB_PORT=8001 && python runtime/ai_lab_runtime.py
++
++Variabili d'ambiente: AI_LAB_PORT, AI_LAB_HOST, AI_LAB_MASTER_LOOP,
++AI_LAB_DATA_DIR (usata dai moduli server e master_loop).
++"""
+ from datetime import datetime
+-import requests
+-import uvicorn
++import argparse
++import importlib.util
++import os
++import shutil
+ import socket
+ import sys
+-import os
++import threading
++
++import requests
++import uvicorn
++
++PROD_PORT = 8000
+ 
+-ROOT = os.path.abspath(
+-    os.path.join(
+-        os.path.dirname(__file__),
+-        ".."
+-    )
+-)
+-
+-MCP = os.path.join(
+-    ROOT,
+-    "projects",
+-    "MCP"
+-)
++ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
++MCP = os.path.join(ROOT, "projects", "MCP")
+ 
+ for p in [ROOT, MCP]:
+     if p not in sys.path:
+         sys.path.insert(0, p)
+ 
+-sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
++MASTER_LOOP_PATH = os.path.join(ROOT, "runtime", "master_loop.py")
+ 
+-if sock.connect_ex(("127.0.0.1", 8000)) == 0:
+-    print("[INFO] AI-LAB già avviato sulla porta 8000")
+-    sys.exit(0)
++LAB_STATUS = {"runtime": False, "ollama": False}
+ 
+-# Import applicazione FastAPI
+-# ROOT è già inserito nel sys.path sopra
+ 
+-from server import app
+-import threading
+-
+-import importlib.util
++def parse_args(argv=None):
++    parser = argparse.ArgumentParser(description="AI-LAB Runtime")
++    parser.add_argument("--port", type=int,
++                        default=int(os.getenv("AI_LAB_PORT", str(PROD_PORT))),
++                        help="porta di ascolto (default 8000 = produzione)")
++    parser.add_argument("--host", default=os.getenv("AI_LAB_HOST"),
++                        help="indirizzo di bind (default: 0.0.0.0 in produzione, 127.0.0.1 in staging)")
++    parser.add_argument("--master-loop", dest="master_loop", choices=["0", "1"],
++                        default=os.getenv("AI_LAB_MASTER_LOOP"),
++                        help="forza Master Loop acceso/spento (default: on in produzione, off in staging)")
++    return parser.parse_args(argv)
++
++
++def port_in_use(port, host="127.0.0.1"):
++    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
++        sock.settimeout(0.5)
++        return sock.connect_ex((host, port)) == 0
++
++
++def prepare_staging_data(port):
++    """Crea una copia isolata dei dati di produzione (sola lettura sull'origine)."""
++    staging = os.path.join(ROOT, f"data_staging_{port}")
++    os.environ["AI_LAB_DATA_DIR"] = staging
++    if not os.path.isdir(staging):
++        os.makedirs(staging)
++        for src, dst in ((os.path.join(ROOT, "data"), staging),
++                         (os.path.join(ROOT, "server", "data"), os.path.join(staging, "server"))):
++            if os.path.isdir(src):
++                shutil.copytree(src, dst, dirs_exist_ok=True)
++        print(f"[STAGING] dati copiati in {staging}")
++    else:
++        print(f"[STAGING] dati esistenti riutilizzati: {staging}")
++    return staging
+ 
+-MASTER_LOOP_PATH = os.path.join(
+-    ROOT,
+-    "runtime",
+-    "master_loop.py"
+-)
+ 
+-MasterLoop = None
+-if os.path.exists(MASTER_LOOP_PATH):
++def load_master_loop():
++    if not os.path.exists(MASTER_LOOP_PATH):
++        return None
+     spec = importlib.util.spec_from_file_location("master_loop", MASTER_LOOP_PATH)
+     if spec and spec.loader:
+-        master_loop_module = importlib.util.module_from_spec(spec)
+-        spec.loader.exec_module(master_loop_module)
+-        MasterLoop = master_loop_module.MasterLoop
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        return module.MasterLoop
++    return None
+ 
+-LAB_STATUS = {
+-    "runtime": False,
+-    "ollama": False
+-}
+ 
++def load_app():
++    try:
++        from server.app import app  # entrypoint canonico (stesso del launcher)
++    except ImportError:
++        from server import app
++    return app
+ 
+-def banner():
+ 
++def banner(mode, host, port):
+     print("=" * 60)
+     print("AI-LAB RUNTIME v6.3")
+     print("=" * 60)
++    print(f"Modo      : {mode}")
++    print(f"Bind      : {host}:{port}")
+     print(f"Boot Time : {datetime.now()}")
+     print("=" * 60)
+ 
+ 
+ def check_ollama():
+-
+     try:
+-
+-        r = requests.get(
+-            "http://localhost:11434/api/tags",
+-            timeout=3
+-        )
+-
++        r = requests.get("http://localhost:11434/api/tags", timeout=3)
+         if r.status_code == 200:
+-
+             LAB_STATUS["ollama"] = True
+-
+             print("[OK] Ollama")
+-
+         else:
+-
+             print("[WARN] Ollama")
+-
+     except Exception as e:
+-
+         print(f"[WARN] Ollama : {e}")
+ 
+ 
+ def startup_checks():
+-
+     LAB_STATUS["runtime"] = True
+-
+     print("[OK] Runtime")
+-
+     check_ollama()
+-
+     print()
+-
+     if all(LAB_STATUS.values()):
+-
+         print("[ONLINE] AI-LAB READY")
+-
+     else:
+-
+         print("[DEGRADED] AI-LAB")
+-        
+-def start_master_loop():
+ 
+-    try:
+ 
+-        if MasterLoop is None:
++def start_master_loop(master_loop_cls):
++    try:
++        if master_loop_cls is None:
+             print("[MASTER LOOP] modulo non presente nel checkout; loop disabilitato")
+             return
+-        loop = MasterLoop()
+-        loop.run()
+-
++        master_loop_cls().run()
+     except Exception as e:
++        print(f"[MASTER LOOP ERROR] {e}")
+ 
+-        print(
+-            f"[MASTER LOOP ERROR] {e}"
+-        )        
+ 
++def main(argv=None):
++    args = parse_args(argv)
++    port = args.port
++    staging = port != PROD_PORT
++    host = args.host or ("127.0.0.1" if staging else "0.0.0.0")
++    loop_enabled = (args.master_loop == "1") if args.master_loop is not None else (not staging)
+ 
+-if __name__ == "__main__":
++    if port_in_use(port):
++        print(f"[INFO] AI-LAB gia' avviato sulla porta {port}")
++        return 0
++
++    # Deve avvenire PRIMA dell'import di server e master_loop (leggono l'env all'import).
++    if staging:
++        prepare_staging_data(port)
+ 
+-    banner()
++    app = load_app()
++    master_loop_cls = load_master_loop() if loop_enabled else None
+ 
++    banner("STAGING" if staging else "PRODUZIONE", host, port)
+     startup_checks()
+ 
+     print()
+-    print("Starting Master Loop...")
+-    print()
+-
+-    threading.Thread(
+-        target=start_master_loop,
+-        daemon=True
+-    ).start()
++    if loop_enabled:
++        print("Starting Master Loop...")
++        print()
++        threading.Thread(target=start_master_loop, args=(master_loop_cls,), daemon=True).start()
++    else:
++        print("[MASTER LOOP] disabilitato in staging (AI_LAB_MASTER_LOOP=1 per attivarlo)")
+ 
+     print("Starting AI-LAB API...")
+     print()
++    uvicorn.run(app, host=host, port=port)
++    return 0
+ 
+-    uvicorn.run(
+-        app,
+-        host="0.0.0.0",
+-        port=8000
+-    )
+-         
+\ No newline at end of file
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- a/runtime/master_loop.py
++++ b/runtime/master_loop.py
+@@ -10,12 +10,15 @@
+ from cognitive_core.cognitive_loop import run_cycle
+ 
+ BASE_DIR = Path(__file__).resolve().parent.parent
++# Il file gaming resta quello di produzione (sola lettura) anche in staging.
+ GAMING_FILE = BASE_DIR / "data" / "gaming_status.json"
++# AI_LAB_DATA_DIR isola stato e report del loop (usato dallo staging su 8001).
++DATA_DIR = Path(os.getenv("AI_LAB_DATA_DIR", str(BASE_DIR / "data")))
+ 
+ STATE_FILE = Path(
+     os.getenv(
+         "AI_LAB_MASTER_STATE_FILE",
+-        str(BASE_DIR / "data" / "master_loop_state.json")
++        str(DATA_DIR / "master_loop_state.json")
+     )
+ )
+ 
+@@ -98,11 +101,7 @@
+ 
+                 result = run_cycle()
+ 
+-                status_file = (
+-                    BASE_DIR
+-                    / "data"
+-                    / "loop_status.json"
+-                )
++                status_file = DATA_DIR / "loop_status.json"
+ 
+                 status_file.parent.mkdir(
+                     parents=True,
+--- a/server/server.py
++++ b/server/server.py
+@@ -51,8 +51,10 @@
+     psutil = _PsutilFallback()
+ 
+ BASE_DIR = Path(__file__).resolve().parent
+-DATA_DIR = BASE_DIR / "data"
+-RUNTIME_DATA_DIR = BASE_DIR.parent / "data"
++# AI_LAB_DATA_DIR (staging): dati runtime in <dir>, dati server in <dir>/server.
++_DATA_OVERRIDE = os.getenv("AI_LAB_DATA_DIR")
++DATA_DIR = Path(_DATA_OVERRIDE) / "server" if _DATA_OVERRIDE else BASE_DIR / "data"
++RUNTIME_DATA_DIR = Path(_DATA_OVERRIDE) if _DATA_OVERRIDE else BASE_DIR.parent / "data"
+ REGISTRY_DIR = BASE_DIR / "registry"
+ KNOWLEDGE_REGISTRY = REGISTRY_FILE
+ MEMORY_FILE = DATA_DIR / "memory.json"

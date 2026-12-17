@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B1020">
+  <title>AI-LAB · Command Center V7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigazione principale">
+      <a class="brand" href="#overview" aria-label="AI-LAB Command Center home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-copy"><strong>AI-LAB</strong><small>COMMAND CENTER</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav">
+        <a class="nav-link is-active" href="#overview"><span class="nav-icon">◈</span>Panoramica</a>
+        <a class="nav-link" href="#system-status"><span class="nav-icon">⌁</span>System Status</a>
+        <a class="nav-link" href="#governance"><span class="nav-icon">▤</span>Governance</a>
+        <a class="nav-link" href="#factory"><span class="nav-icon">⌘</span>Factory</a>
+        <a class="nav-link" href="#memory"><span class="nav-icon">◉</span>Memory Agent</a>
+        <a class="nav-link" href="#inventory"><span class="nav-icon">▦</span>Inventory Agent</a>
+        <a class="nav-link" href="#knowledge"><span class="nav-icon">▧</span>Knowledge Base</a>
+        <a class="nav-link" href="#network"><span class="nav-icon">⌘</span>Network Agent</a>
+        <a class="nav-link" href="#event-stream"><span class="nav-icon">≋</span>Event Stream</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot" data-connection-dot></span>
+        <span><strong data-connection-state>Connessione in attesa</strong><small>API AI-LAB · same origin</small></span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Apri navigazione" aria-expanded="false">☰</button>
+        <div class="topbar-title"><span class="eyebrow">AI-LAB / CONTROL PLANE</span><strong>Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="live-indicator"><span class="pulse-dot"></span>LIVE</span>
+          <span class="topbar-version">V7 · RELEASE CANDIDATE</span>
+          <button class="button button-secondary" id="refresh-button" type="button"><span aria-hidden="true">↻</span><span>Aggiorna</span></button>
+        </div>
+      </header>
+
+      <main id="overview" class="main-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">PANORAMICA SISTEMA</p>
+            <h1>AI-LAB Command Center</h1>
+            <p class="page-description">Stato operativo, governance e servizi AI in un’unica vista.</p>
+          </div>
+          <div class="update-meta"><span class="meta-label">Ultimo aggiornamento</span><strong id="last-updated">In attesa dei dati</strong></div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Indicatori principali">
+          <article class="kpi-card"><div class="kpi-heading"><span>AGENTI ATTIVI</span><span class="kpi-icon">◉</span></div><strong class="kpi-value" data-kpi="active-agents">N/D</strong><span class="kpi-footnote">Valore dai dati API disponibili</span></article>
+          <article class="kpi-card"><div class="kpi-heading"><span>KNOWLEDGE COVERAGE</span><span class="kpi-icon">▧</span></div><strong class="kpi-value" data-kpi="knowledge-coverage">N/D</strong><span class="kpi-footnote">Copertura riportata dall’endpoint</span></article>
+          <article class="kpi-card"><div class="kpi-heading"><span>NODI CONNESSI</span><span class="kpi-icon">⌘</span></div><strong class="kpi-value" data-kpi="connected-nodes">N/D</strong><span class="kpi-footnote">Conteggio esplicito, se disponibile</span></article>
+          <article class="kpi-card"><div class="kpi-heading"><span>RUNTIME HEALTH</span><span class="kpi-icon">⌁</span></div><strong class="kpi-value" data-kpi="runtime-health">N/D</strong><span class="kpi-footnote">Stato riportato dall’endpoint</span></article>
+        </section>
+
+        <div class="section-heading"><div><p class="eyebrow">SERVIZI E GOVERNANCE</p><h2>Operational overview</h2></div><span class="section-note">I dati sono letti dagli endpoint documentati</span></div>
+
+        <section class="dashboard-grid" aria-label="Moduli AI-LAB">
+          <article class="panel panel-span-2" id="system-status">
+            <div class="panel-heading"><div><p class="eyebrow">01 / INFRASTRUTTURA</p><h2>System Status</h2></div><span class="state-chip" data-panel-state="status">IN ATTESA</span></div>
+            <p class="panel-description">Utilizzo risorse e stato runtime riportati dal servizio di stato.</p>
+            <div class="semantic-grid" id="system-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/status</code></div>
+            <div class="payload-grid" data-endpoint-panel="status"></div>
+          </article>
+
+          <article class="panel" id="governance">
+            <div class="panel-heading"><div><p class="eyebrow">02 / CONTROL PLANE</p><h2>Governance Center</h2></div><span class="state-chip" data-panel-state="labmanagerStatus">IN ATTESA</span></div>
+            <p class="panel-description">LabManager, registry, fingerprint e Passport Authority se esposti dal payload.</p>
+            <div class="semantic-grid" id="governance-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/labmanager/status</code></div>
+            <div class="payload-grid" data-endpoint-panel="labmanagerStatus"></div>
+          </article>
+
+          <article class="panel" id="factory">
+            <div class="panel-heading"><div><p class="eyebrow">03 / AGENT FACTORY</p><h2>Factory</h2></div><span class="state-chip" data-panel-state="factoryStatus">IN ATTESA</span></div>
+            <p class="panel-description">Stato della factory, agenti registrati, memoria e modello.</p>
+            <div class="semantic-grid" id="factory-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/factory/status</code></div>
+            <div class="payload-grid" data-endpoint-panel="factoryStatus"></div>
+          </article>
+
+          <article class="panel" id="memory">
+            <div class="panel-heading"><div><p class="eyebrow">04 / MEMORY</p><h2>Memory Agent</h2></div><span class="state-chip" data-panel-state="memoryAudit">IN ATTESA</span></div>
+            <p class="panel-description">Audit di stato, test di lettura/scrittura, coerenza e garbage collection.</p>
+            <div class="semantic-grid" id="memory-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/memory/audit</code></div>
+            <div class="payload-grid" data-endpoint-panel="memoryAudit"></div>
+          </article>
+
+          <article class="panel" id="inventory">
+            <div class="panel-heading"><div><p class="eyebrow">05 / INVENTORY</p><h2>Inventory Agent</h2></div><span class="state-chip" data-panel-state="inventoryAudit">IN ATTESA</span></div>
+            <p class="panel-description">Record inventario, unità e stato segnalati dal servizio.</p>
+            <div class="semantic-grid" id="inventory-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/inventory/audit</code></div>
+            <div class="payload-grid" data-endpoint-panel="inventoryAudit"></div>
+          </article>
+
+          <article class="panel" id="knowledge">
+            <div class="panel-heading"><div><p class="eyebrow">06 / KNOWLEDGE</p><h2>Knowledge Base</h2></div><span class="state-chip" data-panel-state="knowledgeStatus">IN ATTESA</span></div>
+            <p class="panel-description">Coverage, documenti, agenti ed endpoint riportati dal servizio knowledge.</p>
+            <div class="semantic-grid" id="knowledge-fields"></div>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/knowledge/status</code></div>
+            <div class="payload-grid" data-endpoint-panel="knowledgeStatus"></div>
+          </article>
+
+          <article class="panel panel-span-2" id="network">
+            <div class="panel-heading"><div><p class="eyebrow">07 / NETWORK</p><h2>Network Agent</h2></div><span class="state-chip" data-panel-state="network">IN ATTESA</span></div>
+            <p class="panel-description">Node41, Node56, service discovery e agenti attivi, quando presenti nelle risposte API.</p>
+            <div class="semantic-grid" id="network-fields"></div>
+            <div class="endpoint-columns">
+              <div><div class="endpoint-meta"><span>Nodi LabManager</span><code>/agent/labmanager/nodes</code></div><div class="payload-grid" data-endpoint-panel="labmanagerNodes"></div></div>
+              <div><div class="endpoint-meta"><span>Service discovery</span><code>/agent/network/discover</code></div><div class="payload-grid" data-endpoint-panel="networkDiscover"></div></div>
+            </div>
+          </article>
+
+          <article class="panel panel-span-2 event-panel" id="event-stream">
+            <div class="panel-heading"><div><p class="eyebrow">08 / LIVE TELEMETRY</p><h2>Event Stream</h2></div><span class="state-chip" data-panel-state="labmanagerEvents">IN ATTESA</span></div>
+            <p class="panel-description">Eventi restituiti dal feed LabManager; il pannello si aggiorna insieme agli altri endpoint.</p>
+            <div class="endpoint-meta"><span>Fonte</span><code>/agent/labmanager/events</code></div>
+            <ol class="event-list" id="event-list" aria-live="polite"><li class="empty-state">In attesa dei dati API…</li></ol>
+          </article>
+        </section>
+        <footer class="page-footer"><span>AI-LAB Command Center V7</span><span>Solo endpoint presenti nell’inventario API fornito</span></footer>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

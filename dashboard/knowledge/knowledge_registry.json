@@ -1,0 +1,201 @@
+{
+    "meta": {
+        "version": "1.0",
+        "generated_at": null,
+        "entity_count": 0
+    },
+    "systems": [
+        {
+            "id": "ai-lab",
+            "name": "AI-LAB",
+            "entity_type": "System",
+            "status": "Active",
+            "file": "AI-LAB.md"
+        }
+    ],
+    "nodes": [
+        {
+            "id": "node41",
+            "name": "Node41",
+            "entity_type": "Node",
+            "status": "Online",
+            "file": "Node41.md"
+        },
+        {
+            "id": "node56",
+            "name": "Node56",
+            "entity_type": "Node",
+            "status": "Online",
+            "file": "Node56.md"
+        }
+    ],
+    "services": [
+        {
+            "id": "agentservice",
+            "name": "AgentService",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "AgentService.md"
+        },
+        {
+            "id": "apigateway",
+            "name": "ApiGateway",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "ApiGateway.md"
+        },
+        {
+            "id": "governanceservice",
+            "name": "GovernanceService",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "GovernanceService.md"
+        },
+        {
+            "id": "inventoryservice",
+            "name": "InventoryService",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "InventoryService.md"
+        },
+        {
+            "id": "knowledgeservice",
+            "name": "KnowledgeService",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "KnowledgeService.md"
+        },
+        {
+            "id": "memoryservice",
+            "name": "MemoryService",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "MemoryService.md"
+        },
+        {
+            "id": "networkservice",
+            "name": "NetworkService",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "NetworkService.md"
+        },
+        {
+            "id": "nodeservice",
+            "name": "NodeService",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "NodeService.md"
+        },
+        {
+            "id": "runtimeservice",
+            "name": "RuntimeService",
+            "entity_type": "Service",
+            "status": "Active",
+            "file": "RuntimeService.md"
+        }
+    ],
+    "agents": [
+        {
+            "id": "inventoryagent",
+            "name": "InventoryAgent",
+            "entity_type": "Agent",
+            "status": "Active",
+            "file": "InventoryAgent.md"
+        },
+        {
+            "id": "knowledgeagent",
+            "name": "KnowledgeAgent",
+            "entity_type": "Agent",
+            "status": "Active",
+            "file": "KnowledgeAgent.md"
+        },
+        {
+            "id": "labmanager",
+            "name": "LabManager",
+            "entity_type": "Agent",
+            "status": "Active",
+            "file": "LabManager.md"
+        },
+        {
+            "id": "memoryagent",
+            "name": "MemoryAgent",
+            "entity_type": "Agent",
+            "status": "Active",
+            "file": "MemoryAgent.md"
+        },
+        {
+            "id": "networkagent",
+            "name": "NetworkAgent",
+            "entity_type": "Agent",
+            "status": "Active",
+            "file": "NetworkAgent.md"
+        }
+    ],
+    "projects": [
+        {
+            "id": "ai-learning-studio",
+            "name": "AI-Learning-Studio",
+            "entity_type": "Project",
+            "status": "Active",
+            "file": "AI-Learning-Studio.md"
+        },
+        {
+            "id": "command-center",
+            "name": "Command-Center",
+            "entity_type": "Project",
+            "status": "Active",
+            "file": "Command-Center.md"
+        },
+        {
+            "id": "ddf",
+            "name": "DDF",
+            "entity_type": "Project",
+            "status": "Planning",
+            "file": "DDF.md"
+        }
+    ],
+    "goals": [
+        {
+            "id": "agent-registry",
+            "name": "Agent-Registry",
+            "entity_type": "Goal",
+            "status": "Planning",
+            "file": "Agent-Registry.md"
+        },
+        {
+            "id": "ai-core-service",
+            "name": "AI-Core-Service",
+            "entity_type": "Goal",
+            "status": "Planning",
+            "file": "AI-Core-Service.md"
+        },
+        {
+            "id": "distributed-deployment",
+            "name": "Distributed-Deployment",
+            "entity_type": "Goal",
+            "status": "Planning",
+            "file": "Distributed-Deployment.md"
+        },
+        {
+            "id": "knowledge-graph",
+            "name": "Knowledge-Graph",
+            "entity_type": "Goal",
+            "status": "Future",
+            "file": "Knowledge-Graph.md"
+        },
+        {
+            "id": "knowledge-system-v1",
+            "name": "Knowledge-System-v1",
+            "entity_type": "Goal",
+            "status": "In-Progress",
+            "file": "Knowledge-System-v1.md"
+        },
+        {
+            "id": "node-registry",
+            "name": "Node-Registry",
+            "entity_type": "Goal",
+            "status": "Planning",
+            "file": "Node-Registry.md"
+        }
+    ]
+}

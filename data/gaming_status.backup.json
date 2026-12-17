@@ -1,0 +1,7 @@
+{
+  "active": true,
+  "mode": "auto",
+  "process": "steamwebhelper.exe",
+  "timestamp": "2026-12-16T20:17:31Z",
+  "policy": "pause_cognitive_cycle"
+}

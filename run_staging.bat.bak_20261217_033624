@@ -1,0 +1,10 @@
+@echo off
+setlocal EnableExtensions
+cd /d "%~dp0"
+rem Staging AI-LAB su porta 8001. La produzione (8000) NON viene toccata.
+set AI_LAB_PORT=8001
+if not exist ".venv\Scripts\python.exe" (
+  echo Ambiente .venv non trovato.
+  exit /b 1
+)
+".venv\Scripts\python.exe" runtime\ai_lab_runtime.py --port %AI_LAB_PORT%
