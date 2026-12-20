@@ -109,12 +109,8 @@ def save_feedback(results):
 
             feedback = []
 
-    feedback.append(
-        {
-            "timestamp": datetime.utcnow().isoformat(),
-            "results": results
-        }
-    )
+    feedback.append({"timestamp": datetime.utcnow().isoformat(), "results": results})
+    feedback = feedback[-200:]
 
     with open(
         FEEDBACK_FILE,
@@ -134,7 +130,7 @@ def save_feedback(results):
 # EXECUTION
 #
 
-def execute_tasks():
+def execute_tasks(max_tasks=50):
 
     if not mpc:
 
@@ -143,7 +139,7 @@ def execute_tasks():
     results = []
 
     safety_counter = 0
-    max_tasks = 50
+    max_tasks = max(1, int(max_tasks))
 
     while True:
 
@@ -162,9 +158,8 @@ def execute_tasks():
 
         if safety_counter >= max_tasks:
 
-            print(
-                "[WARNING] task budget reached"
-            )
+            print("[WARNING] task budget reached")
+            results.append({"status": "deferred", "remaining": status.get("queue_size", 0)})
             break
 
     return results
@@ -246,3 +241,8 @@ def run_cycle():
     #
 
     created_goals = []
+
+
+    results = execute_tasks()
+    save_feedback(results)
+    return {"status": "success", "goals": created_goals, "results": results}

@@ -18,7 +18,8 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from knowledge_service import REGISTRY_FILE, get_stats, load_registry
+from runtime.knowledge_service import REGISTRY_FILE, get_stats, load_registry
+from ai_lab_config import settings
 
 try:
     import psutil
@@ -57,7 +58,7 @@ MEMORY_FILE = DATA_DIR / "memory.json"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 LAB_NAME = "AI-LAB"
-LAB_VERSION = "V6.2"
+LAB_VERSION = settings.version
 PRIMARY_NODE, PRIMARY_IP = "node41", "192.168.1.41"
 LEGACY_NODE, LEGACY_IP = "node56", "192.168.1.56"
 OLLAMA_MODEL = "llama3.1"
@@ -186,7 +187,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True,
 def status() -> dict[str, Any]:
     ollama, model = ollama_status()
     metrics = _health_monitor.runtime_metrics()
-    return {"status": "online", "service": LAB_NAME, "version": "V6.3", "runtime": "online",
+    return {"status": "online", "service": LAB_NAME, "version": settings.version, "runtime": "online",
             "primary_node": PRIMARY_NODE, "secondary_node": LEGACY_NODE, "ollama": ollama,
             "model": model, "registry": "active", "cpu": metrics["cpu"], "ram": metrics["ram"], "disk": metrics["disk"]}
 

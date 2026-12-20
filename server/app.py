@@ -1,47 +1,24 @@
-from fastapi import FastAPI
+"""Canonical AI-LAB API entrypoint."""
+from __future__ import annotations
+
 from fastapi.middleware.cors import CORSMiddleware
-import uvicorn
 
-app = FastAPI(
-    title="AI LAB V6",
-    version="6.0"
-)
+from ai_lab_config import settings
+from server.server import app
 
+app.title = "AI-LAB"
+app.version = settings.version
+# The consolidated server owns the routes; this middleware applies the canonical policy.
+app.user_middleware.clear()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
-@app.get("/")
-def home():
-    return {
-        "name": "AI LAB V6",
-        "status": "online"
-    }
-
-@app.get("/status")
-def status():
-    return {
-        "status": "online",
-        "ollama": "online",
-        "model": "llama3.1"
-    }
-
-@app.get("/health")
-def health():
-    return {
-        "healthy": True
-    }
 
 if __name__ == "__main__":
-    uvicorn.run(
-        "app:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=False
-    )
-    
-    
+    import uvicorn
+    uvicorn.run("server.app:app", host=settings.host, port=settings.port, reload=False)

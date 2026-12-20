@@ -1,10 +1,12 @@
 import os
 import requests
 
+from ai_lab_config import settings
+
 class NodeProvider:
     def __init__(self, base_url=None, timeout=None, session=None):
-        self.base_url = (base_url or os.getenv("AI_LAB_NODE56_URL", "http://192.168.1.56:8000")).rstrip("/")
-        self.timeout = float(timeout if timeout is not None else os.getenv("AI_LAB_NODE_TIMEOUT", "3"))
+        self.base_url = (base_url or os.getenv("AI_LAB_NODE56_URL", settings.node56_url)).rstrip("/")
+        self.timeout = float(timeout if timeout is not None else os.getenv("AI_LAB_NODE_TIMEOUT", str(settings.node_timeout)))
         self.session = session or requests
 
     def collect(self):

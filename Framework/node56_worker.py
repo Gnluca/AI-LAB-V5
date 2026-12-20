@@ -1,4 +1,4 @@
-"""Optional Node56 HTTP worker service.
+﻿"""Optional Node56 HTTP worker service.
 
 Run with: uvicorn framework.node56_worker:app --host 0.0.0.0 --port 8000
 Register real task adapters with register_handler(); unconfigured tasks are
@@ -67,3 +67,10 @@ def worker_health():
 @app.post("/worker/execute")
 def worker_execute(request: ExecuteRequest):
     return execute_task(request)
+
+@app.get("/")
+async def root():
+    return {
+        "status": "online",
+        "service": "NODE56 worker"
+    }
