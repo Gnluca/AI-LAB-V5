@@ -51,3 +51,9 @@ dashboard/_rimossi/
 # Runtime temporary files
 *.tmp
 
+
+# Generated cognitive reports and feedback
+/data/cognitive_report.json
+/data/feedback.json
+/dashboard/data/cognitive_report.json
+/dashboard/data/feedback.json
