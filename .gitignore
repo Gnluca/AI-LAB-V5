@@ -57,3 +57,6 @@ dashboard/_rimossi/
 /data/feedback.json
 /dashboard/data/cognitive_report.json
 /dashboard/data/feedback.json
+
+# Private conversation memory
+/dashboard/server/data/memory.json
