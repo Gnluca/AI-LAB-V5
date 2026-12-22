@@ -1,3 +1,4 @@
+from pathlib import Path
 import psutil
 from datetime import datetime
 
@@ -18,7 +19,7 @@ class HardwareAdapter:
             "ram": psutil.virtual_memory().percent,
 
             "disk": psutil.disk_usage(
-                "E:\\"
+                Path(__file__).resolve().anchor
             ).percent
         }
 

@@ -1,10 +1,53 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>AI-LAB Control Center</title><link rel="stylesheet" href="./control-center.css"></head>
-<body><aside class="sidebar"><div class="brand"><div class="brand-mark">AI</div><div><b>AI-LAB</b><small>CONTROL CENTER · 7.2</small></div></div><nav><a class="active" href="#overview">◈ Panoramica</a><a href="#services">▦ Servizi & nodi</a><a href="#api">⌘ API Explorer</a><a href="#chat">✦ AI Assistant</a><a href="#logs">▤ Risultati</a></nav><div class="side-foot"><i id="conn-dot"></i><span id="conn-label">Connessione in verifica</span></div></aside>
-<main><header><div><span class="eyebrow">OPERATIONS / NODE41</span><h1>Control Center</h1><p>Monitoraggio, API e assistente locale in un'unica console.</p></div><div class="header-actions"><span class="pill" id="api-state">API CHECK</span><button class="btn" id="refresh">↻ Aggiorna</button></div></header>
-<section id="overview"><div class="section-title"><div><span class="eyebrow">LIVE TELEMETRY</span><h2>Stato del sistema</h2></div><small id="updated">In attesa dei dati…</small></div><div class="metrics"><article class="metric"><label>CPU</label><strong id="cpu">—</strong><small>Utilizzo processore</small><div class="bar"><i id="cpu-bar"></i></div></article><article class="metric"><label>RAM</label><strong id="ram">—</strong><small>Memoria utilizzata</small><div class="bar"><i id="ram-bar"></i></div></article><article class="metric"><label>DISCO</label><strong id="disk">—</strong><small>Spazio utilizzato</small><div class="bar"><i id="disk-bar"></i></div></article><article class="metric"><label>OLLAMA</label><strong id="ollama">—</strong><small id="model">Modello non verificato</small></article></div></section>
-<section id="services"><div class="section-title"><div><span class="eyebrow">INFRASTRUCTURE</span><h2>Servizi e nodi</h2></div></div><div class="service-grid" id="service-grid"><article class="service">Caricamento servizi…</article></div></section>
-<section id="api"><div class="section-title"><div><span class="eyebrow">OPENAPI · INTERACTIVE</span><h2>API Explorer <span class="count" id="route-count">—</span></h2></div><input id="api-filter" class="filter" placeholder="Filtra per percorso o metodo…"></div><p class="hint">Tutti gli endpoint pubblicati da FastAPI sono elencati qui. Le richieste di scrittura e le operazioni sensibili richiedono conferma. I controlli mostrati dipendono dalle API realmente registrate dal server.</p><div id="api-list" class="api-list"><div class="empty">Lettura schema OpenAPI…</div></div></section>
-<section id="chat"><div class="section-title"><div><span class="eyebrow">LOCAL INFERENCE</span><h2>AI Assistant</h2></div><span class="pill" id="chat-model">OLLAMA</span></div><div class="chatbox"><div id="messages" class="messages"><div class="bubble assistant">Ciao! Sono l'assistente AI-LAB. Scrivi un messaggio: verrà elaborato dal modello locale configurato in Ollama.</div></div><form id="chat-form"><textarea id="chat-input" rows="2" placeholder="Scrivi un messaggio…" required></textarea><button class="btn primary" id="send">Invia ↑</button></form><small class="hint">Le conversazioni vengono salvate nella memoria AI-LAB. Richiede Ollama attivo e il modello configurato scaricato.</small></div></section>
-<section id="logs"><div class="section-title"><div><span class="eyebrow">REQUEST LOG</span><h2>Risultati e attività</h2></div><button class="btn ghost" id="clear-log">Pulisci</button></div><div class="logbox" id="logbox"><div class="log-row muted">Console pronta.</div></div></section>
-<footer>AI-LAB 7.2 · Dashboard locale · API: <a href="/docs" target="_blank" rel="noreferrer">Swagger UI</a> · Schema: <a href="/openapi.json" target="_blank" rel="noreferrer">OpenAPI</a></footer></main><script src="./control-center.js" defer></script></body></html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e1b"><title>AI-LAB Control Center</title><link rel="stylesheet" href="./control-center.css?v=4"></head>
+<body>
+<aside class="sidebar"><div class="brand"><div class="brand-mark">AI</div><div><b>AI-LAB</b><small>CONTROL CENTER</small></div></div>
+<nav><a href="#overview">◈ Panoramica</a><a href="#cycle">◎ Ciclo cognitivo</a><a href="#controls">⏻ Controlli</a><a href="#chat">✦ Chat bot</a><a href="#api">⌘ Tutte le richieste</a><a href="#logs">▤ Registro</a></nav>
+<div class="side-foot"><i id="conn-dot"></i><span id="conn-label">Connessione in verifica</span></div></aside>
+<main>
+<header><div><h1>Control Center</h1><p id="node-info">Stato, controlli, chat e API del server AI-LAB.</p></div><div class="header-actions"><small id="updated"></small><button class="btn" id="refresh">↻ Aggiorna</button></div></header>
+
+<section id="overview"><h2>Stato del sistema</h2>
+<div class="metrics">
+<article class="metric"><label>CPU</label><strong id="cpu">—</strong><div class="bar"><i id="cpu-bar"></i></div></article>
+<article class="metric"><label>RAM</label><strong id="ram">—</strong><div class="bar"><i id="ram-bar"></i></div></article>
+<article class="metric"><label>DISCO</label><strong id="disk">—</strong><div class="bar"><i id="disk-bar"></i></div></article>
+<article class="metric"><label>OLLAMA</label><strong id="ollama">—</strong><small id="model"></small></article></div>
+<div class="service-grid" id="service-grid"></div></section>
+
+<section id="cycle"><h2>Ciclo cognitivo <span class="pill" id="cycle-time">—</span></h2>
+<p>Ultimo ciclo eseguito su questo nodo, anche se avviato da PowerShell.</p>
+<div class="controls" id="cycle-cards"></div>
+<details id="cycle-raw-box" hidden><summary>Dati completi (JSON)</summary><pre id="cycle-raw"></pre></details></section>
+
+<section id="controls"><h2>Controlli</h2><div class="controls">
+<article class="card"><h3>Master Loop <span class="pill" id="loop-state">—</span></h3><p id="loop-info"></p>
+<label>Intervallo (secondi)<input type="number" id="loop-interval" min="10" value="300"></label>
+<div class="row"><button class="btn primary" data-loop="start">Avvia</button><button class="btn" data-loop="stop">Ferma</button><button class="btn" data-loop="run-once">Un ciclo</button></div></article>
+
+<article class="card"><h3>MPC: obiettivi e task</h3><p id="mpc-info"></p>
+<label>Obiettivo<select id="mpc-goal"></select></label><label>Priorità (1-10)<input type="number" id="mpc-priority" min="1" max="10" value="5"></label>
+<div class="row"><button class="btn primary" id="mpc-add">Crea obiettivo</button><button class="btn" id="mpc-exec">Esegui prossimo task</button></div></article>
+
+<article class="card"><h3>Factory</h3><label>Nome agente<input id="f-name" placeholder="es. LogAgent"></label><label>Tipo<input id="f-type" placeholder="es. monitor"></label>
+<div class="row"><button class="btn primary" id="f-create">Crea agente</button></div></article>
+
+<article class="card"><h3>Agenda, memoria, rete</h3><label>Cerca nella memoria<input id="mem-q" placeholder="parola chiave"></label>
+<div class="row"><button class="btn" id="mem-search">Cerca</button><button class="btn" id="net-scan">Scansiona rete</button><button class="btn" id="agenda-run">Accoda agenda</button></div></article>
+</div>
+<label class="token">Token (solo se apri la dashboard da un altro computer)<input type="password" id="token" autocomplete="off"></label>
+<pre class="output" id="control-out" hidden></pre></section>
+
+<section id="chat"><h2>Chat bot</h2><div class="chatbox">
+<div class="chat-tools"><label>Modello<select id="chat-model"></select></label><label class="check"><input type="checkbox" id="chat-context" checked> Conosce lo stato del server</label><button class="btn" id="chat-new">Nuova chat</button></div>
+<div id="messages" class="messages" aria-live="polite"></div>
+<form id="chat-form"><textarea id="chat-input" rows="2" placeholder="Scrivi un messaggio (Invio per inviare, Maiusc+Invio per andare a capo)" required></textarea><button class="btn primary" id="send">Invia</button></form></div></section>
+
+<section id="api"><h2>Tutte le richieste del server <span class="pill" id="route-count">—</span></h2>
+<div class="row"><input id="api-filter" placeholder="Filtra per percorso o metodo…"><button class="btn primary" id="run-all">Esegui tutte le letture</button></div>
+<p id="run-summary">Le letture non modificano dati. Le richieste marcate AZIONE chiedono conferma.</p>
+<div id="api-list"></div></section>
+
+<section id="logs"><h2>Registro <button class="btn" id="clear-log">Pulisci</button></h2><div class="logbox" id="logbox"></div></section>
+<footer><a href="/docs" target="_blank" rel="noreferrer">Swagger UI</a> · <a href="/openapi.json" target="_blank" rel="noreferrer">Schema OpenAPI</a></footer>
+</main><script src="./control-center.js?v=4" defer></script></body></html>

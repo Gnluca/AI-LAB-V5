@@ -1,5 +1,4 @@
 import os
-import subprocess
 import requests
 
 from ai_lab_config import settings

@@ -1,6 +1,8 @@
 from datetime import datetime
 import requests
 
+from ai_lab_config import settings
+
 
 class ServiceAdapter:
 
@@ -14,7 +16,7 @@ class ServiceAdapter:
         try:
 
             r = requests.get(
-                "http://127.0.0.1:8000/status",
+                f"http://127.0.0.1:{settings.port}/health",
                 timeout=3
             )
 
@@ -28,7 +30,7 @@ class ServiceAdapter:
         try:
 
             r = requests.get(
-                "http://127.0.0.1:11434/api/tags",
+                f"{settings.ollama_url}/api/tags",
                 timeout=3
             )
 

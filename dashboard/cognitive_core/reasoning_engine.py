@@ -1,12 +1,8 @@
 import json
 import os
-import logging
 import requests
 from framework.resource_manager import resource_manager
 from framework.model_selector import model_selector
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 def _fallback(context):
     text = " ".join((context or {}).get("problems", [])).lower()
@@ -32,19 +28,10 @@ def reason(context, resources=None, session=None):
     http = session or requests
     try:
         response = http.post(endpoint, json={"model": model, "prompt": prompt, "stream": False},
-                             timeout=(
-                                 3.0,
-                                 float(os.getenv("AI_LAB_OLLAMA_TIMEOUT", "45"))
-                             ))
+                             timeout=float(os.getenv("AI_LAB_OLLAMA_TIMEOUT", "45")))
         response.raise_for_status()
         data = response.json()
         answer = data.get("response") if isinstance(data, dict) else None
-        logger.info("AI Response: %s", answer)
         return answer if isinstance(answer, str) and answer.strip() else _fallback(context)
-    except (requests.RequestException, ValueError, TypeError) as exc:
-        logger.warning(
-            "Reasoning Ollama fallback: %s: %s",
-            type(exc).__name__,
-            exc
-        )
+    except (requests.RequestException, ValueError, TypeError):
         return _fallback(context)

@@ -2,7 +2,7 @@ import json
 import sys
 
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 
 #
 # PATH
@@ -64,7 +64,7 @@ def save_report(
 ):
 
     report = {
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "observation": observation,
         "context": context,
         "reasoning": reasoning,
@@ -109,7 +109,7 @@ def save_feedback(results):
 
             feedback = []
 
-    feedback.append({"timestamp": datetime.utcnow().isoformat(), "results": results})
+    feedback.append({"timestamp": datetime.now(timezone.utc).isoformat(), "results": results})
     feedback = feedback[-200:]
 
     with open(
@@ -242,6 +242,20 @@ def run_cycle():
 
     created_goals = []
 
+    for item in goals:
+
+        try:
+
+            created_goals.append(
+                mpc.create_goal(
+                    item["goal"],
+                    item.get("priority", 5)
+                )
+            )
+
+        except Exception as exc:
+
+            print(f"[ERROR] goal '{item.get('goal')}' non creato: {exc}")
 
     results = execute_tasks()
     save_feedback(results)

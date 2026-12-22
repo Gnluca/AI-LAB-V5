@@ -1,9 +1,7 @@
 import json
 from pathlib import Path
 
-STATE_FILE = Path(
-    "E:/AI-Server/data/state.json"
-)
+STATE_FILE = Path(__file__).resolve().parent.parent / "data" / "state.json"
 
 
 def save_state(state):

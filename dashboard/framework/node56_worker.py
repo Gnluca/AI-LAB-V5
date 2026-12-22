@@ -9,7 +9,7 @@ from __future__ import annotations
 from threading import RLock
 from typing import Any, Callable
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="AI-LAB Node56 Worker", version="7.0")
