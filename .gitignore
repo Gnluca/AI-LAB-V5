@@ -33,3 +33,6 @@ dist/
 Thumbs.db
 desktop.ini
 
+
+# Archived duplicate dashboard files
+dashboard/_rimossi/
