@@ -1,150 +1,99 @@
-from datetime import datetime
-import requests
-import uvicorn
-import socket
-import sys
-import os
+"""AI-LAB runtime launcher: startup checks, optional master loop, FastAPI server.
 
-ROOT = os.path.abspath(
-    os.path.join(
-        os.path.dirname(__file__),
-        ".."
-    )
-)
-
-MCP = os.path.join(
-    ROOT,
-    "projects",
-    "MCP"
-)
-
-for p in [ROOT, MCP]:
-    if p not in sys.path:
-        sys.path.insert(0, p)
-
-sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
-if sock.connect_ex(("127.0.0.1", 8000)) == 0:
-    print("[INFO] AI-LAB già avviato sulla porta 8000")
-    sys.exit(0)
-
-# Import applicazione FastAPI
-# ROOT è già inserito nel sys.path sopra
-
-from server import app
-import threading
+Run from the project root:  python -m runtime.ai_lab_runtime
+Node role, host and port come from AI_LAB_NODE_ID / AI_LAB_HOST / AI_LAB_PORT (see .env.example).
+"""
+from __future__ import annotations
 
 import importlib.util
+import os
+import socket
+import sys
+from datetime import datetime
 
-MASTER_LOOP_PATH = os.path.join(
-    ROOT,
-    "runtime",
-    "master_loop.py"
-)
+import requests
 
-MasterLoop = None
-if os.path.exists(MASTER_LOOP_PATH):
-    spec = importlib.util.spec_from_file_location("master_loop", MASTER_LOOP_PATH)
-    if spec and spec.loader:
-        master_loop_module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(master_loop_module)
-        MasterLoop = master_loop_module.MasterLoop
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+MCP = os.path.join(ROOT, "projects", "MCP")
+for _path in (ROOT, MCP):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
-LAB_STATUS = {
-    "runtime": False,
-    "ollama": False
-}
+from ai_lab_config import settings  # noqa: E402
+
+LAB_STATUS = {"runtime": False, "ollama": False}
 
 
-def banner():
-
+def banner() -> None:
     print("=" * 60)
-    print("AI-LAB RUNTIME v6.3")
+    print(f"AI-LAB RUNTIME v{settings.version}  [{settings.node_id} / {settings.node_role}]")
     print("=" * 60)
     print(f"Boot Time : {datetime.now()}")
     print("=" * 60)
 
 
-def check_ollama():
+def port_in_use(port: int) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.settimeout(1)
+        return sock.connect_ex(("127.0.0.1", port)) == 0
 
+
+def check_ollama() -> None:
     try:
-
-        r = requests.get(
-            "http://localhost:11434/api/tags",
-            timeout=3
-        )
-
-        if r.status_code == 200:
-
+        response = requests.get(f"{settings.ollama_url}/api/tags", timeout=settings.ollama_timeout)
+        if response.status_code == 200:
             LAB_STATUS["ollama"] = True
-
             print("[OK] Ollama")
-
         else:
-
-            print("[WARN] Ollama")
-
-    except Exception as e:
-
-        print(f"[WARN] Ollama : {e}")
+            print(f"[WARN] Ollama HTTP {response.status_code}")
+    except requests.RequestException as exc:
+        print(f"[WARN] Ollama : {exc}")
 
 
-def startup_checks():
-
+def startup_checks() -> None:
     LAB_STATUS["runtime"] = True
-
     print("[OK] Runtime")
-
     check_ollama()
-
     print()
+    print("[ONLINE] AI-LAB READY" if all(LAB_STATUS.values()) else "[DEGRADED] AI-LAB (Ollama non raggiungibile)")
 
-    if all(LAB_STATUS.values()):
 
-        print("[ONLINE] AI-LAB READY")
+def load_master_loop():
+    path = os.path.join(ROOT, "runtime", "master_loop.py")
+    if not os.path.exists(path):
+        return None
+    spec = importlib.util.spec_from_file_location("master_loop", path)
+    if not (spec and spec.loader):
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.MasterLoop
 
-    else:
 
-        print("[DEGRADED] AI-LAB")
-        
-def start_master_loop():
-
+def start_master_loop() -> None:
     try:
+        from runtime.loop_control import controller  # shared with /control/loop
+        controller.start()
+    except Exception as exc:  # the API must stay up even if the loop cannot start
+        print(f"[MASTER LOOP ERROR] {exc}")
 
-        if MasterLoop is None:
-            print("[MASTER LOOP] modulo non presente nel checkout; loop disabilitato")
-            return
-        loop = MasterLoop()
-        loop.run()
 
-    except Exception as e:
+def main() -> int:
+    if port_in_use(settings.port):
+        print(f"[INFO] AI-LAB già avviato sulla porta {settings.port}")
+        return 0
+    banner()
+    startup_checks()
+    if os.getenv("AI_LAB_MASTER_LOOP_ENABLED", "1") == "1":
+        print("\nStarting Master Loop...\n")
+        start_master_loop()
+    print(f"Starting AI-LAB API on {settings.host}:{settings.port} ...\n")
+    import uvicorn
+    from server.app import app  # NB: "from server import app" would import the module, not the FastAPI app
 
-        print(
-            f"[MASTER LOOP ERROR] {e}"
-        )        
+    uvicorn.run(app, host=settings.host, port=settings.port)
+    return 0
 
 
 if __name__ == "__main__":
-
-    banner()
-
-    startup_checks()
-
-    print()
-    print("Starting Master Loop...")
-    print()
-
-    threading.Thread(
-        target=start_master_loop,
-        daemon=True
-    ).start()
-
-    print("Starting AI-LAB API...")
-    print()
-
-    uvicorn.run(
-        app,
-        host="0.0.0.0",
-        port=8000
-    )
-         
+    raise SystemExit(main())

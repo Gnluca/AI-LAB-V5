@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
-REGISTRY_FILE = BASE_DIR / "knowledge_registry.json"
+REGISTRY_FILE = BASE_DIR.parent / "knowledge" / "knowledge_registry.json"
 REGISTRY_KEYS = ("systems", "nodes", "services", "agents", "projects", "goals")
 
 

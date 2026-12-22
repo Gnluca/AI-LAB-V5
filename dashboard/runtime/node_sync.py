@@ -1,35 +1,9 @@
-import requests
-
-NODES = {
-    "NODE41": "localhost",
-    "NODE56": "192.168.1.56"
-}
-
-
-def check_node(name, host):
-
-    try:
-
-        r = requests.get(
-            f"http://{host}:8000/status",
-            timeout=3
-        )
-
-        data = r.json()
-
-        print()
-        print(f"{name}")
-        print(f"STATUS : {data.get('status')}")
-        print(f"MODEL  : {data.get('model')}")
-
-    except:
-
-        print(f"{name} OFFLINE")
-
+"""Print the live status of every node (uses the root identity endpoint)."""
+from runtime.network_monitor import NODES, check_node
 
 if __name__ == "__main__":
-
     print("AI-LAB NODE SYNC")
-
-    for name, host in NODES.items():
-        check_node(name, host)
+    for name, url in NODES.items():
+        result = check_node(name, url)
+        info = result.get("info") or {}
+        print(f"\n{name}\nSTATUS  : {result['status']}\nVERSION : {info.get('version')}\nUPTIME  : {info.get('uptime_seconds')}")

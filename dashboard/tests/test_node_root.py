@@ -193,7 +193,7 @@ def test_no_hardcoded_drive_paths_in_active_code():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    skip = {"legacy", "framework/runtime", ".venv"}
+    skip = {"legacy", "framework/runtime", ".venv", "_rimossi/"}
     offenders = []
     for path in root.rglob("*.py"):
         rel = path.relative_to(root).as_posix()

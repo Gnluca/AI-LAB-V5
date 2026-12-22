@@ -1,20 +1,20 @@
 from pathlib import Path
+import os
 import shutil
 from datetime import datetime
 
+# Radice del progetto (cartella che contiene runtime/), sovrascrivibile con AI_LAB_ROOT
+ROOT = Path(os.getenv("AI_LAB_ROOT", Path(__file__).resolve().parent.parent))
+
 # Sorgenti Nodo41
 
-SOURCES = [
-    Path(r"E:\AI-Server\identity"),
-    Path(r"E:\AI-Server\passport"),
-    Path(r"E:\AI-Server\registry")
-]
+SOURCES = [ROOT / "identity", ROOT / "registry"]
 
 # Destinazione Nodo56 (share di rete)
 
-DESTINATION = Path(r"\\192.168.1.56\AI-Server-Sync")
+DESTINATION = Path(os.getenv("AI_LAB_NODE56_SYNC_DEST", r"\\192.168.1.56\AI-Server-Sync"))
 
-LOGFILE = Path(r"E:\AI-Server\runtime\sync.log")
+LOGFILE = ROOT / "runtime" / "sync.log"
 
 
 def log(message):

@@ -36,3 +36,6 @@ desktop.ini
 
 # Archived duplicate dashboard files
 dashboard/_rimossi/
+
+# Previous Python environments
+.venv_old*/
