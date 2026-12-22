@@ -7,3 +7,29 @@ __pycache__/
 *.egg-info/
 .env
 *.log
+
+# Runtime locks and process IDs
+*.lock
+*.pid
+
+# Runtime-generated logs
+logs/
+dashboard/logs/
+
+# Python build artifacts
+build/
+dist/
+
+# Local environment files
+.env.*
+!.env.example
+!**/.env.example
+
+# Local editor files
+.vscode/
+.idea/
+
+# Windows temporary files
+Thumbs.db
+desktop.ini
+
