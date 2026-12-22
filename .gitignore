@@ -39,3 +39,15 @@ dashboard/_rimossi/
 
 # Previous Python environments
 .venv_old*/
+
+# AI-LAB runtime state
+/data/loop_status.json
+/data/master_loop_state.json
+/data/gaming_status.json
+
+/dashboard/data/loop_status.json
+/dashboard/data/master_loop_state.json
+
+# Runtime temporary files
+*.tmp
+
