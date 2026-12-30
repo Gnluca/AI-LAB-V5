@@ -1,9 +1,10 @@
 # audit_lab.py
 
+import os
 from pathlib import Path
 from datetime import datetime
 
-root = Path("E:/AI-Server")
+root = Path(os.getenv("AI_LAB_ROOT", str(Path(__file__).resolve().parent)))
 
 files = []
 

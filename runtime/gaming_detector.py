@@ -13,6 +13,7 @@ except ImportError:
 
 DEFAULT_GAMES = (
     "cs2.exe",
+    "valorant.exe",
     "valorant-win64-shipping.exe",
     "eldenring.exe",
     "r5apex.exe",
@@ -30,7 +31,10 @@ class GamingStatus:
 
 class GamingDetector:
     def __init__(self, games=None):
-        configured = os.getenv("AI_LAB_GAME_PROCESSES", "")
+        configured = os.getenv(
+            "AI_LAB_GAME_PROCESSES",
+            os.getenv("AI_LAB_GAME_PROCESS_NAMES", ""),
+        )
         selected = games if games is not None else (
             configured.split(",") if configured.strip() else DEFAULT_GAMES
         )

@@ -151,6 +151,7 @@ def start_child(name: str, host: str, port: int) -> None:
     env = os.environ.copy()
     env.update({"PYTHONUNBUFFERED": "1", "AI_LAB_LAUNCHED_BY": "launcher", "AI_LAB_PROFILE": PROFILE,
                 "AI_LAB_STATE_DIR": str(STATE_DIR), "AI_LAB_LOG_DIR": str(LOG_DIR),
+                  "AI_LAB_DATA_DIR": str(STATE_DIR),
                   "AI_LAB_MASTER_LOOP_ENABLED": "0"})
     kwargs = {"cwd": str(ROOT), "env": env, "stdout": subprocess.PIPE, "stderr": subprocess.STDOUT,
               "text": True, "bufsize": 1}
@@ -180,9 +181,17 @@ def acquire_launcher_lock() -> bool:
         existing = int(PID_FILE.read_text(encoding="utf-8").strip()) if PID_FILE.exists() else 0
     except (OSError, ValueError):
         existing = 0
-    if existing and existing != os.getpid() and psutil is not None and psutil.pid_exists(existing):
-        logger().warning("launcher %s già attivo pid=%s; nessun duplicato avviato", PROFILE, existing)
-        return False
+    if existing and existing != os.getpid():
+        if psutil is not None and psutil.pid_exists(existing):
+            logger().warning("launcher %s già attivo pid=%s; nessun duplicato avviato", PROFILE, existing)
+            return False
+        try:
+            PID_FILE.unlink(missing_ok=True)
+            LOCK_FILE.unlink(missing_ok=True)
+            logger().info("rimosso lock launcher obsoleto pid=%s", existing)
+        except OSError as exc:
+            logger().warning("impossibile pulire lock launcher obsoleto: %s", exc)
+            return False
     try:
         _lock_fd = os.open(LOCK_FILE, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
         os.write(_lock_fd, str(os.getpid()).encode("ascii"))

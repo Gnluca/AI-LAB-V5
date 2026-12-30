@@ -257,8 +257,8 @@ def memory_search(q: str) -> dict[str, Any]:
 
 @app.get("/memory/test")
 def memory_test() -> dict[str, str]:
-    save_memory("Ollama usa la porta 11434", "Configurazione confermata", "AI-Server", "configurazione", "ollama,11434")
-    return {"status": "saved"}
+    # Diagnostic GET: never mutates private memory or creates synthetic records.
+    return {"status": "available", "memory_backend": "json", "write": "not_performed"}
 
 
 @app.get("/network/lab")

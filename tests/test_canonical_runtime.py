@@ -61,6 +61,18 @@ def test_master_loop_run_once_supports_injected_status_file(tmp_path):
     assert json.loads(target.read_text(encoding="utf-8"))["status"] == "starting"
 
 
+def test_memory_test_get_is_non_mutating(monkeypatch):
+    import server.server as server_module
+
+    called = []
+    monkeypatch.setattr(server_module, "save_memory", lambda *args: called.append(args))
+    client = TestClient(server_module.app)
+    response = client.get("/memory/test")
+    assert response.status_code == 200
+    assert response.json()["write"] == "not_performed"
+    assert called == []
+
+
 @pytest.mark.parametrize(
     "path",
     [

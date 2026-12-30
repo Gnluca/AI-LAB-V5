@@ -11,6 +11,7 @@ from runtime.worker_lock import WorkerLock
 
 
 ROOT = Path(__file__).resolve().parents[1]
+STATE_DIR = Path(os.getenv("AI_LAB_STATE_DIR", os.getenv("AI_LAB_DATA_DIR", str(ROOT / "data")))).resolve()
 
 
 class LoopBusy(RuntimeError):
@@ -27,7 +28,7 @@ class LoopController:
         self.interval = max(1, int(os.getenv("AI_LAB_CYCLE_INTERVAL", "300")))
         self.last_error: str | None = None
         self.paused_by: str | None = None
-        self._lock = WorkerLock(ROOT / "data" / "cognitive_worker.lock")
+        self._lock = WorkerLock(STATE_DIR / "cognitive_worker.lock")
 
     def _master(self):
         if self._loop is None:

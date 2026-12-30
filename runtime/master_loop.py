@@ -101,6 +101,7 @@ class MasterLoop:
     def run(self, max_cycles=None):
 
         completed = 0
+        from runtime.resource_governance import ExecutionRefused, execution_guard
 
         while (
             not self.stop_event.is_set()
@@ -113,16 +114,17 @@ class MasterLoop:
             self.cycle += 1
 
             try:
-
-                gaming = {}
                 try:
-                    gaming = json.loads(GAMING_FILE.read_text(encoding="utf-8")) if GAMING_FILE.exists() else {}
-                except (OSError, ValueError):
-                    gaming = {}
-                if gaming.get("active"):
-                    self.status = "gaming_pause"
-                    self.save_state(f"cognitive cycle sospeso: gioco rilevato ({gaming.get('process') or 'manuale'})")
-                    self.stop_event.wait(max(self.interval, int(os.getenv("AI_LAB_GAMING_CYCLE_INTERVAL", "1800"))))
+                    execution_guard("Cognitive cycle refused")
+                except ExecutionRefused as exc:
+                    self.status = "gaming_pause" if "game" in str(exc).lower() else "refused"
+                    self.save_state(str(exc))
+                    self.stop_event.wait(
+                        max(
+                            self.interval,
+                            int(os.getenv("AI_LAB_GAMING_CYCLE_INTERVAL", "1800")),
+                        )
+                    )
                     continue
 
                 self.status = "running"

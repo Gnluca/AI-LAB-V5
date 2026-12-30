@@ -80,3 +80,51 @@ curl http://127.0.0.1:8000/runtime/cognitive-report
 ## Nota Windows
 
 L’installer ricrea sempre `.venv` usando Python 64-bit 3.11–3.13. Questa ricreazione è intenzionale: evita l’errore `ImportError: cannot import name ArgsKwargs from pydantic_core` causato da ambienti virtuali copiati, corrotti o creati con Python 32-bit/una versione diversa.
+
+## Installazione Windows completa
+
+Aprire PowerShell 5.1 come utente normale. Non utilizzare `start_ai_lab.vbs` per l’avvio
+automatico; è una compatibilità legacy e non è necessario.
+
+```powershell
+Set-Location C:\percorso\AI-LAB-V5
+.\install.bat
+.\START_AI_LAB.bat
+```
+
+L’applicazione usa loopback (`127.0.0.1`) per impostazione predefinita. I componenti
+manuali sono separati:
+
+- API/dashboard: `.\START_AI_LAB.bat`
+- Ciclo cognitivo una sola volta: endpoint `/control/loop/run-once`
+- Loop continuo: endpoint `/control/loop/start`
+- Arresto loop: endpoint `/control/loop/stop`
+- Worker Node56: avviare separatamente `python -m uvicorn framework.node56_worker:app --host 127.0.0.1 --port 8000`
+- Ollama: avviare esplicitamente solo dall’applicazione di sistema già installata
+
+Non configurare `.env` con token reali nel repository. Salvare valori locali nel file
+`.env` ignorato da Git.
+
+## Ripristino
+
+Prima di cambiare versione creare una copia di questi elementi:
+
+```powershell
+Copy-Item -Recurse data data-backup-$(Get-Date -Format yyyyMMdd-HHmmss)
+Copy-Item -Recurse registry registry-backup-$(Get-Date -Format yyyyMMdd-HHmmss)
+Copy-Item -Recurse knowledge knowledge-backup-$(Get-Date -Format yyyyMMdd-HHmmss)
+```
+
+Non includere `.venv`, database, memoria privata, `.env`, log o cartelle runtime nel
+commit o nel rilascio.
+
+Per tornare alla baseline precedente:
+
+```powershell
+git switch main
+git branch -D fix/canonical-runtime-stabilization
+git switch main-/-root
+```
+
+Non usare questi comandi finché il PR non è stato chiuso o approvato. Il branch
+`recovery/ai-lab-v5-local` non va eliminato o riscritto.

@@ -1,9 +1,10 @@
+import os
 from pathlib import Path
 
 class DevelopmentAgent:
 
     def __init__(self):
-        self.root = Path("E:/AI-Server")
+        self.root = Path(os.getenv("AI_LAB_ROOT", str(Path(__file__).resolve().parents[2])))
 
     def audit(self):
         files = list(self.root.rglob("*.py"))

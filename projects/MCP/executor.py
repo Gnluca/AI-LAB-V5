@@ -59,6 +59,7 @@ class Executor:
                         "worker_response": payload, "attempts": attempt}
             except (OSError, ValueError, requests.RequestException) as exc:
                 last_error = str(exc)
+        self.queue.enqueue(task)
         return {"task": task, "agent": agent, "node": "node56", "status": "failed",
                 "error": last_error, "attempts": self.max_attempts}
 
