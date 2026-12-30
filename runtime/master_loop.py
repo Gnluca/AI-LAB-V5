@@ -30,7 +30,7 @@ CYCLE_INTERVAL = max(
 
 class MasterLoop:
 
-    def __init__(self, interval=None):
+    def __init__(self, interval=None, status_file=None, log_file=None):
         self.cycle = 0
         self.status = "starting"
         self.interval = max(
@@ -38,6 +38,8 @@ class MasterLoop:
             int(CYCLE_INTERVAL if interval is None else interval)
         )
         self.stop_event = Event()
+        self.status_file = Path(status_file) if status_file is not None else STATE_FILE
+        self.log_file = Path(log_file) if log_file is not None else None
 
     def stop(self):
         self.stop_event.set()
@@ -56,7 +58,9 @@ class MasterLoop:
             "message": message
         }
 
-        tmp = STATE_FILE.with_suffix(".tmp")
+        target = self.status_file
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_suffix(".tmp")
 
         tmp.write_text(
             json.dumps(
@@ -67,7 +71,32 @@ class MasterLoop:
             encoding="utf-8"
         )
 
-        tmp.replace(STATE_FILE)
+        tmp.replace(target)
+
+    def run_once(self):
+        """Execute one guarded cognitive cycle and return its result."""
+        from runtime.resource_governance import ExecutionRefused, execution_guard
+
+        self.cycle += 1
+        try:
+            execution_guard("Cognitive run-once refused")
+        except ExecutionRefused as exc:
+            self.status = "gaming_pause" if "game" in str(exc).lower() else "refused"
+            self.save_state(str(exc))
+            return {"status": "refused", "reason": str(exc)}
+
+        self.status = "running"
+        self.save_state()
+        try:
+            result = run_cycle()
+            self.status = "completed"
+            self.save_state(json.dumps(result, ensure_ascii=False))
+            return {"status": "online", "cycle": self.cycle, "result": result}
+        except Exception as exc:
+            self.status = "error"
+            message = f"{type(exc).__name__}: {exc}"
+            self.save_state(message)
+            return {"status": "error", "error": message}
 
     def run(self, max_cycles=None):
 

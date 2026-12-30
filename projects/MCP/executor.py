@@ -17,7 +17,12 @@ except ImportError:
 
 class Executor:
     def __init__(self, worker_url=None, max_attempts=3, session=None):
-        self.worker_url = worker_url or "http://127.0.0.1:8000/worker/execute"
+        import os
+
+        self.worker_url = worker_url or os.getenv(
+            "AI_LAB_WORKER_URL",
+            "http://127.0.0.1:8000/worker/execute",
+        )
         self.max_attempts = max(1, int(max_attempts))
         self.session = session or requests
         # Capture the active queue at construction time; tests and deployments can replace it.
@@ -44,8 +49,13 @@ class Executor:
         for attempt in range(1, self.max_attempts + 1):
             try:
                 response = self.session.post(self.worker_url, json={"task": task}, timeout=30)
+                if hasattr(response, "raise_for_status"):
+                    response.raise_for_status()
                 payload = response.json()
-                return {"task": task, "agent": agent, "node": "node56", "status": payload.get("status", "completed"),
+                status = payload.get("status")
+                if status not in {"completed", "failed", "unavailable", "not_implemented"}:
+                    status = "unavailable"
+                return {"task": task, "agent": agent, "node": "node56", "status": status,
                         "worker_response": payload, "attempts": attempt}
             except (OSError, ValueError, requests.RequestException) as exc:
                 last_error = str(exc)

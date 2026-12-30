@@ -84,7 +84,7 @@ def main() -> int:
         return 0
     banner()
     startup_checks()
-    if os.getenv("AI_LAB_MASTER_LOOP_ENABLED", "1") == "1":
+    if os.getenv("AI_LAB_MASTER_LOOP_ENABLED", "0") == "1":
         print("\nStarting Master Loop...\n")
         start_master_loop()
     print(f"Starting AI-LAB API on {settings.host}:{settings.port} ...\n")

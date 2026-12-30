@@ -355,7 +355,13 @@ async function updateDashboard() {
 
 updateDashboard();
 
-setInterval(updateDashboard, 3000);
+setInterval(() => {
+    if (!document.hidden) updateDashboard();
+}, 10000);
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateDashboard();
+});
 
 </script>
 

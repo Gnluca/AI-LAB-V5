@@ -158,7 +158,7 @@ def main(argv=None):
     port = args.port
     staging = port != PROD_PORT
     host = args.host or ("127.0.0.1" if staging else "0.0.0.0")
-    loop_enabled = (args.master_loop == "1") if args.master_loop is not None else (not staging)
+    loop_enabled = (args.master_loop == "1") if args.master_loop is not None else False
 
     if port_in_use(port):
         print(f"[INFO] AI-LAB gia' avviato sulla porta {port}")

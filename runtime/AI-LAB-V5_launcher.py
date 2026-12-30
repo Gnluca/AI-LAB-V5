@@ -151,7 +151,7 @@ def start_child(name: str, host: str, port: int) -> None:
     env = os.environ.copy()
     env.update({"PYTHONUNBUFFERED": "1", "AI_LAB_LAUNCHED_BY": "launcher", "AI_LAB_PROFILE": PROFILE,
                 "AI_LAB_STATE_DIR": str(STATE_DIR), "AI_LAB_LOG_DIR": str(LOG_DIR),
-                  "AI_LAB_MASTER_LOOP_ENABLED": os.getenv("AI_LAB_MASTER_LOOP_ENABLED", "1" if PROFILE == "production" else "0")})
+                  "AI_LAB_MASTER_LOOP_ENABLED": "0"})
     kwargs = {"cwd": str(ROOT), "env": env, "stdout": subprocess.PIPE, "stderr": subprocess.STDOUT,
               "text": True, "bufsize": 1}
     if os.name == "nt":
