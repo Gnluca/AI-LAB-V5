@@ -9,7 +9,8 @@ export const API_ENDPOINTS = Object.freeze({
   inventoryAudit: '/agent/inventory/audit',
   knowledgeStatus: '/agent/knowledge/status',
   factoryStatus: '/factory/status',
-  networkDiscover: '/agent/network/discover'
+  networkDiscover: '/agent/network/discover',
+  nodesStatus: '/nodes/status'
 });
 
 async function requestJson(path) {

@@ -49,7 +49,7 @@ const semanticDefinitions = {
   ]
 };
 
-const panelKeys = ['status', 'labmanagerStatus', 'factoryStatus', 'memoryAudit', 'inventoryAudit', 'knowledgeStatus', 'labmanagerNodes', 'networkDiscover'];
+const panelKeys = ['status', 'labmanagerStatus', 'factoryStatus', 'memoryAudit', 'inventoryAudit', 'knowledgeStatus', 'labmanagerNodes', 'networkDiscover', 'nodesStatus'];
 
 function updatePanelState(key, result) {
   const chip = document.querySelector(`[data-panel-state="${key}"]`);
@@ -84,8 +84,8 @@ export function renderDashboardPanels(results) {
   }
   const networkChip = document.querySelector('[data-panel-state="network"]');
   if (networkChip) {
-    const networkOk = results.labmanagerNodes?.ok || results.networkDiscover?.ok;
-    const networkError = !networkOk && (results.labmanagerNodes || results.networkDiscover);
+    const networkOk = results.nodesStatus?.ok || results.labmanagerNodes?.ok || results.networkDiscover?.ok;
+    const networkError = !networkOk && (results.nodesStatus || results.labmanagerNodes || results.networkDiscover);
     networkChip.classList.remove('is-ok', 'is-error');
     networkChip.textContent = networkOk ? 'ONLINE' : (networkError ? 'ERRORE' : 'IN ATTESA');
     if (networkOk) networkChip.classList.add('is-ok');
@@ -99,7 +99,7 @@ export function renderDashboardPanels(results) {
     ['memory-fields', 'memory', ['memoryAudit']],
     ['inventory-fields', 'inventory', ['inventoryAudit']],
     ['knowledge-fields', 'knowledge', ['knowledgeStatus']],
-    ['network-fields', 'network', ['labmanagerNodes', 'networkDiscover']]
+    ['network-fields', 'network', ['labmanagerNodes', 'networkDiscover', 'nodesStatus']]
   ];
   for (const [id, definitionKey, sourceKeys] of bindings) {
     const target = document.getElementById(id);

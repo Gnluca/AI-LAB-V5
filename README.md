@@ -107,6 +107,29 @@ manuali sono separati:
 Non configurare `.env` con token reali nel repository. Salvare valori locali nel file
 `.env` ignorato da Git.
 
+## Dual Node Control Center
+
+Il pannello Dashboard può leggere lo stato di Node41 e Node56 dall’endpoint
+canonico `GET /nodes/status`. L’adapter usa soltanto richieste `GET` verso
+`/health`, `/system/status` e `/updates/available`, con timeout e token locale.
+Non avvia Master Loop, Ollama, worker, aggiornamenti WinGet o reboot.
+
+Configurazione PowerShell 5.1, da eseguire solo dopo aver verificato gli endpoint
+autenticati sui nodi:
+
+```powershell
+$env:AI_LAB_NODE41_URL = "http://127.0.0.1:8765"
+$env:AI_LAB_NODE56_URL = "http://192.168.1.56:8000"
+$env:AI_LAB_NODE_TOKEN = Read-Host "Token nodo"
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/nodes/status" -Method Get
+```
+
+Il token deve essere fornito al processo in modo locale e non deve comparire in
+query string, log o file tracciati. Per esposizioni oltre loopback sono
+necessari TLS o VPN, autenticazione forte, allowlist LAN e firewall ristretto.
+Il controllo WinGet resta in sola lettura; nessuna installazione o
+`winget upgrade --all` viene eseguita dal repository.
+
 ## Ripristino
 
 Prima di cambiare versione creare una copia di questi elementi:

@@ -21,6 +21,7 @@ from pydantic import BaseModel
 from runtime.knowledge_service import REGISTRY_FILE, get_stats, load_registry
 from ai_lab_config import settings
 from server.security import is_local, make_write_guard, token_matches
+from server.node_control import probe_node
 
 try:
     import psutil
@@ -236,6 +237,20 @@ def models() -> list[Any]:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/nodes/status")
+def nodes_status() -> dict[str, Any]:
+    nodes = [
+        probe_node("Node41", settings.node41_url, settings.node_token, settings.node_timeout),
+        probe_node("Node56", settings.node56_url, settings.node_token, settings.node_timeout),
+    ]
+    return {
+        "status": "available",
+        "nodes": nodes,
+        "connected": sum(bool(node["reachable"]) for node in nodes),
+        "checked_at": max((node["checked_at"] for node in nodes), default=None),
+    }
 
 
 @app.get("/runtime/health")

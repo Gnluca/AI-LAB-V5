@@ -21,6 +21,7 @@ class Settings:
     ollama_url: str = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
     ollama_model: str = os.getenv("OLLAMA_MODEL", "llama3.1")
     ollama_timeout: float = _float("OLLAMA_TIMEOUT", 3.0)
+    node41_url: str = os.getenv("AI_LAB_NODE41_URL", "http://127.0.0.1:8765").rstrip("/")
     node56_url: str = os.getenv("AI_LAB_NODE56_URL", "http://192.168.1.56:8000").rstrip("/")
     node_timeout: float = _float("AI_LAB_NODE_TIMEOUT", 3.0)
     launcher_poll: int = _int("AI_LAB_LAUNCHER_POLL", 10)
