@@ -47,7 +47,9 @@ PowerShell 5.1 da Windows, nella cartella del repository:
 Set-Location C:\percorso\AI-LAB-V5
 .\START_AI_LAB.bat
 Invoke-RestMethod http://127.0.0.1:8000/health
-Invoke-RestMethod http://127.0.0.1:8000/runtime/cycle-health
+Invoke-RestMethod http://127.0.0.1:8000/control/loop
+Invoke-RestMethod -Method Post -Headers @{"X-AI-LAB-Control"="1"} `
+  -Uri http://127.0.0.1:8000/control/loop/start
 Invoke-RestMethod -Method Post -Headers @{"X-AI-LAB-Control"="1"} `
   -Uri http://127.0.0.1:8000/control/loop/run-once
 Invoke-RestMethod -Method Post -Headers @{"X-AI-LAB-Control"="1"} `
