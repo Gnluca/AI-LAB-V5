@@ -25,7 +25,7 @@ Linux/macOS:
 ./start.sh
 ```
 
-Windows PowerShell: eseguire `.\START_AI_LAB.bat` (PowerShell non cerca automaticamente i file nella directory corrente). Se `.venv` è assente o corrotto, lo script richiama automaticamente `install.bat`. Il file `start_ai_lab.vbs` consente l’avvio nascosto. `START_DASHBOARD.bat` è mantenuto solo come compatibilità e richiama il launcher unico; non avvia più una dashboard separata.
+Windows PowerShell: eseguire `.\START_AI_LAB.bat` (PowerShell non cerca automaticamente i file nella directory corrente). Se `.venv` è assente o corrotto, lo script richiama automaticamente `install.bat`. L’applicazione non si configura per l’avvio automatico. `START_DASHBOARD.bat` è mantenuto solo come compatibilità e richiama il launcher unico; non avvia più una dashboard separata.
 
 Servizi predefiniti:
 
@@ -99,7 +99,7 @@ manuali sono separati:
 - Ciclo cognitivo una sola volta: endpoint `/control/loop/run-once`
 - Loop continuo: endpoint `/control/loop/start`
 - Arresto loop: endpoint `/control/loop/stop`
-- Worker Node56: avviare separatamente `python -m uvicorn framework.node56_worker:app --host 127.0.0.1 --port 8000`
+- Worker Node56 opzionale: avviare separatamente su loopback e porta 8001 con `python -m uvicorn framework.node56_worker:app --host 127.0.0.1 --port 8001`. Senza adapter registrati, le attività risultano `unavailable`.
 - Ollama: avviare esplicitamente solo dall’applicazione di sistema già installata
 
 Non configurare `.env` con token reali nel repository. Salvare valori locali nel file
@@ -121,10 +121,9 @@ commit o nel rilascio.
 Per tornare alla baseline precedente:
 
 ```powershell
-git switch main
-git branch -D fix/canonical-runtime-stabilization
-git switch main-/-root
+git switch --detach origin/main
 ```
 
-Non usare questi comandi finché il PR non è stato chiuso o approvato. Il branch
-`recovery/ai-lab-v5-local` non va eliminato o riscritto.
+Questo lascia intatto il branch di implementazione, che può essere ripreso con
+`git switch fix/canonical-runtime-stabilization`. Non eliminare o riscrivere il
+branch `recovery/ai-lab-v5-local`.
