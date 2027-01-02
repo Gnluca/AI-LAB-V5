@@ -26,6 +26,7 @@
         <a class="nav-link" href="#knowledge"><span class="nav-icon">▧</span>Knowledge Base</a>
         <a class="nav-link" href="#network"><span class="nav-icon">⌘</span>Network Agent</a>
         <a class="nav-link" href="#event-stream"><span class="nav-icon">≋</span>Event Stream</a>
+        <a class="nav-link" href="#files"><span class="nav-icon">⇅</span>File locali</a>
       </nav>
       <div class="sidebar-footer">
         <span class="status-dot" data-connection-dot></span>
@@ -128,6 +129,17 @@
             <p class="panel-description">Eventi restituiti dal feed LabManager; il pannello si aggiorna insieme agli altri endpoint.</p>
             <div class="endpoint-meta"><span>Fonte</span><code>/agent/labmanager/events</code></div>
             <ol class="event-list" id="event-list" aria-live="polite"><li class="empty-state">In attesa dei dati API…</li></ol>
+          </article>
+          <article class="panel panel-span-2" id="files">
+            <div class="panel-heading"><div><p class="eyebrow">09 / FILE LOCALI</p><h2>Carica e scarica file</h2></div></div>
+            <p class="panel-description">Solo localhost · ZIP validati ma non estratti · i file non vengono eseguiti · massimo 25 MB.</p>
+            <div class="file-transfer-controls">
+              <input id="upload-file" type="file" accept=".zip,.txt,.md,.py,.html" aria-label="Seleziona un file">
+              <button class="button button-secondary" id="upload-send" type="button">Carica file</button>
+              <button class="button button-secondary" id="upload-refresh" type="button">Aggiorna elenco</button>
+            </div>
+            <p id="upload-status" class="empty-state" role="status" aria-live="polite">Caricamento elenco…</p>
+            <ul id="upload-list" class="file-list"></ul>
           </article>
         </section>
         <footer class="page-footer"><span>AI-LAB Command Center V7</span><span>Solo endpoint presenti nell’inventario API fornito</span></footer>

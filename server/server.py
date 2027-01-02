@@ -16,12 +16,14 @@ from typing import Any
 import requests
 from fastapi import Body, Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from runtime.knowledge_service import REGISTRY_FILE, get_stats, load_registry
 from ai_lab_config import settings
 from server.security import is_local, make_write_guard, token_matches
 from server.node_control import probe_node
+from server.uploads import router as uploads_router
 
 try:
     import psutil
@@ -194,6 +196,7 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+app.include_router(uploads_router)
 
 
 @app.get("/status")
@@ -807,6 +810,15 @@ def worker_execute(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
 # FastAPI cannot register those dead implementations.
 # ---------------------------------------------------------------------------
 
+DASHBOARD_DIR = BASE_DIR.parent / "webui_v2"
+if DASHBOARD_DIR.is_dir():
+    app.mount(
+        "/dashboard",
+        StaticFiles(directory=str(DASHBOARD_DIR), html=True),
+        name="dashboard",
+    )
+
+
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=settings.host, port=settings.port)

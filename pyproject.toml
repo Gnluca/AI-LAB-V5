@@ -64,6 +64,7 @@ include = [
     "registry*",
     "runtime*",
     "scheduler*",
+    "server*",
     "security*"
 ]
 

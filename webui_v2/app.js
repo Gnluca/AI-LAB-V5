@@ -72,6 +72,7 @@ function initializeNavigation() {
 
 function initializeApplication() {
   initializeNavigation();
+  initializeFileTransfer();
   refreshDashboard();
   refreshTimer = window.setInterval(() => {
     if (!document.hidden) refreshDashboard();
@@ -82,6 +83,87 @@ function initializeApplication() {
   window.addEventListener('beforeunload', () => {
     if (refreshTimer !== null) window.clearInterval(refreshTimer);
   }, { once: true });
+}
+
+function initializeFileTransfer() {
+  const input = document.getElementById('upload-file');
+  const uploadButton = document.getElementById('upload-send');
+  const refreshButton = document.getElementById('upload-refresh');
+  const status = document.getElementById('upload-status');
+  const list = document.getElementById('upload-list');
+  if (!input || !uploadButton || !refreshButton || !status || !list) return;
+
+  async function refreshFiles() {
+    try {
+      const response = await fetch('/api/uploads', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+        credentials: 'same-origin'
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result?.detail || `HTTP ${response.status}`);
+
+      list.replaceChildren();
+      for (const file of result.files || []) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `/api/uploads/${encodeURIComponent(file.name)}`;
+        link.download = file.name;
+        link.textContent = `Scarica ${file.name}`;
+        item.append(link, document.createTextNode(` (${(file.size / 1024).toFixed(1)} KB)`));
+        list.append(item);
+      }
+      if (!list.childElementCount) {
+        const item = document.createElement('li');
+        item.className = 'empty-state';
+        item.textContent = 'Nessun file caricato';
+        list.append(item);
+      }
+      status.textContent = 'Elenco aggiornato';
+    } catch (error) {
+      status.textContent = `Errore: ${error.message}`;
+    }
+  }
+
+  async function uploadFile() {
+    const file = input.files?.[0];
+    if (!file) {
+      status.textContent = 'Seleziona prima un file.';
+      return;
+    }
+    if (!/\.(zip|txt|md|py|html)$/i.test(file.name)) {
+      status.textContent = 'Formato non consentito.';
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      status.textContent = 'Il file supera 25 MB.';
+      return;
+    }
+
+    uploadButton.disabled = true;
+    status.textContent = 'Caricamento in corso…';
+    try {
+      const response = await fetch(`/api/uploads?name=${encodeURIComponent(file.name)}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'X-AI-LAB-Control': '1' },
+        credentials: 'same-origin',
+        body: file
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result?.detail || `HTTP ${response.status}`);
+      input.value = '';
+      await refreshFiles();
+      status.textContent = `Caricato: ${result.name}`;
+    } catch (error) {
+      status.textContent = `Errore: ${error.message}`;
+    } finally {
+      uploadButton.disabled = false;
+    }
+  }
+
+  uploadButton.addEventListener('click', uploadFile);
+  refreshButton.addEventListener('click', refreshFiles);
+  refreshFiles();
 }
 
 document.addEventListener('DOMContentLoaded', initializeApplication, { once: true });

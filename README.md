@@ -25,7 +25,7 @@ Linux/macOS:
 ./start.sh
 ```
 
-Windows PowerShell: eseguire `.\START_AI_LAB.bat` (PowerShell non cerca automaticamente i file nella directory corrente). Se `.venv` è assente o corrotto, lo script richiama automaticamente `install.bat`. L’applicazione non si configura per l’avvio automatico. `START_DASHBOARD.bat` è mantenuto solo come compatibilità e richiama il launcher unico; non avvia più una dashboard separata.
+Windows PowerShell: eseguire `.\START_AI_LAB.bat` (PowerShell non cerca automaticamente i file nella directory corrente). Se `.venv` è assente, lo script richiama `install.bat`; un ambiente esistente non valido non viene cancellato automaticamente. `install.bat` aggiorna un ambiente valido oppure crea `.venv` se manca. L’applicazione non si configura per l’avvio automatico. `START_DASHBOARD.bat` è mantenuto solo come compatibilità e richiama il launcher unico; non avvia più una dashboard separata.
 
 Servizi predefiniti:
 
@@ -81,7 +81,9 @@ curl http://127.0.0.1:8000/runtime/cognitive-report
 
 ## Nota Windows
 
-L’installer ricrea sempre `.venv` usando Python 64-bit 3.11–3.13. Questa ricreazione è intenzionale: evita l’errore `ImportError: cannot import name ArgsKwargs from pydantic_core` causato da ambienti virtuali copiati, corrotti o creati con Python 32-bit/una versione diversa.
+L’installer usa Python 64-bit 3.11–3.13. Riutilizza `.venv` se l’interprete è compatibile e aggiorna le dipendenze senza cancellare l’ambiente o i dati applicativi. Se `.venv` è incompatibile, rinominarlo o copiarlo manualmente prima di ricrearlo.
+
+La dashboard **File locali** consente upload e download di `.zip`, `.txt`, `.md`, `.py` e `.html`, fino a 25 MB per file. I file sono salvati in `data/uploads` (o `AI_LAB_DATA_DIR/uploads`); gli ZIP vengono validati ma mai estratti, e i file non vengono eseguiti. Le API di trasferimento sono limitate a localhost.
 
 ## Installazione Windows completa
 
