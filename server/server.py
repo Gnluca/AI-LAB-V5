@@ -14,12 +14,16 @@ from pathlib import Path
 from typing import Any
 
 import requests
-from fastapi import Body, FastAPI, HTTPException
+from fastapi import Body, Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from runtime.knowledge_service import REGISTRY_FILE, get_stats, load_registry
 from ai_lab_config import settings
+from server.security import is_local, make_write_guard, token_matches
+from server.node_control import probe_node
+from server.uploads import router as uploads_router
 
 try:
     import psutil
@@ -181,9 +185,18 @@ def _registry(name: str, default: Any = None) -> Any:
     return _read_json(REGISTRY_DIR / name, default)
 
 
-app = FastAPI(title="AI LAB V6.2")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True,
-                   allow_methods=["*"], allow_headers=["*"])
+app = FastAPI(
+    title="AI LAB V6.2",
+    dependencies=[Depends(make_write_guard(settings))],
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
+app.include_router(uploads_router)
 
 
 @app.get("/status")
@@ -229,6 +242,20 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/nodes/status")
+def nodes_status() -> dict[str, Any]:
+    nodes = [
+        probe_node("Node41", settings.node41_url, settings.node_token, settings.node_timeout),
+        probe_node("Node56", settings.node56_url, settings.node_token, settings.node_timeout),
+    ]
+    return {
+        "status": "available",
+        "nodes": nodes,
+        "connected": sum(bool(node["reachable"]) for node in nodes),
+        "checked_at": max((node["checked_at"] for node in nodes), default=None),
+    }
+
+
 @app.get("/runtime/health")
 def runtime_health() -> dict[str, str]:
     return {"runtime": "online", "server": "online", "dashboard": "online", "status": "healthy"}
@@ -248,8 +275,8 @@ def memory_search(q: str) -> dict[str, Any]:
 
 @app.get("/memory/test")
 def memory_test() -> dict[str, str]:
-    save_memory("Ollama usa la porta 11434", "Configurazione confermata", "AI-Server", "configurazione", "ollama,11434")
-    return {"status": "saved"}
+    # Diagnostic GET: never mutates private memory or creates synthetic records.
+    return {"status": "available", "memory_backend": "json", "write": "not_performed"}
 
 
 @app.get("/network/lab")
@@ -369,6 +396,102 @@ def master_loop_status() -> Any:
         RUNTIME_DATA_DIR / "loop_status.json",
         {"status": "offline"}
     )
+
+
+@app.get("/runtime/cycle-health")
+def cycle_health() -> dict[str, Any]:
+    from runtime.loop_control import controller
+
+    state = _read_json(RUNTIME_DATA_DIR / "master_loop_state.json", {})
+    return {
+        "enabled": controller.running,
+        "thread_alive": controller.running,
+        "status": "running" if controller.running else "disabled",
+        "cycle": controller.status()["cycle"],
+        "detail": state.get("message", ""),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+@app.get("/control/processes")
+def control_processes() -> dict[str, Any]:
+    from runtime.loop_control import controller
+    from framework.node56_worker import health as worker_health
+
+    ollama, model = ollama_status()
+    loop = controller.status()
+    worker = worker_health()
+    return {
+        "processes": [
+            {"name": "API", "status": "online", "detail": "FastAPI"},
+            {"name": "Master Loop", "status": "running" if loop["running"] else "stopped",
+             "detail": f"cycles: {loop['cycle']}"},
+            {"name": "Ollama", "status": ollama, "detail": model},
+            {"name": "Worker", "status": "available" if worker["available_tasks"] else "unavailable",
+             "detail": f"{len(worker['available_tasks'])} task registered"},
+        ]
+    }
+
+
+class LoopStart(BaseModel):
+    interval: int = 300
+
+
+def _authorize_loop_control(request: Request, header: str | None) -> None:
+    if header != "1":
+        raise HTTPException(status_code=403, detail="X-AI-LAB-Control: 1 is required")
+    if not (is_local(request)):
+        # Remote requests are also covered by the app write dependency.
+        return
+
+
+@app.get("/control/loop")
+def loop_state() -> dict[str, Any]:
+    from runtime.loop_control import controller
+
+    return controller.status()
+
+
+@app.post("/control/loop/start")
+def loop_start(
+    request: Request,
+    payload: LoopStart = Body(default_factory=LoopStart),
+    x_ai_lab_control: str | None = Header(default=None),
+) -> dict[str, Any]:
+    _authorize_loop_control(request, x_ai_lab_control)
+    from runtime.loop_control import LoopBusy, controller
+
+    try:
+        return controller.start(payload.interval)
+    except LoopBusy as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.post("/control/loop/stop")
+def loop_stop(
+    request: Request,
+    x_ai_lab_control: str | None = Header(default=None),
+) -> dict[str, Any]:
+    _authorize_loop_control(request, x_ai_lab_control)
+    from runtime.loop_control import controller
+
+    return controller.stop()
+
+
+@app.post("/control/loop/run-once")
+def loop_run_once(
+    request: Request,
+    x_ai_lab_control: str | None = Header(default=None),
+) -> dict[str, Any]:
+    _authorize_loop_control(request, x_ai_lab_control)
+    from runtime.loop_control import ExecutionRefused, LoopBusy, controller
+
+    try:
+        return controller.run_once()
+    except LoopBusy as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ExecutionRefused as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 @app.get("/runtime/cognitive-report")
 def cognitive_report() -> Any:
@@ -503,16 +626,30 @@ def create_goal(payload: dict[str, Any]) -> dict[str, Any]:
     goal = payload.get("goal")
     if not goal:
         raise HTTPException(status_code=400, detail="goal is required")
-    item = {"goal": goal, "status": "created"}
+    from projects.MCP.mpc_core import mpc
+
+    item = mpc.create_goal(goal, priority=5)
     _GOALS.append(item)
     return item
 
 
 @app.post("/mpc/execute")
 def execute_task() -> dict[str, Any]:
-    if not _TASKS:
+    from runtime.resource_governance import ExecutionRefused, execution_guard
+    from projects.MCP.mpc_core import mpc
+
+    try:
+        execution_guard("MPC execution refused")
+    except ExecutionRefused as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    if mpc.status()["queue_size"] == 0:
         return {"status": "empty"}
-    return {"status": "executed", "task": _TASKS.pop(0)}
+    result = mpc.execute_next()
+    if _TASKS:
+        _TASKS.pop(0)
+    return {"status": "executed", "result": result,
+            "remaining": mpc.status()["queue_size"]}
 
 
 @app.get("/registry/nodes")
@@ -649,7 +786,22 @@ def platform_overview() -> dict[str, Any]:
 
 @app.post("/worker/execute")
 def worker_execute(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
-    return {"status": "completed", "task": payload.get("task"), "node": LEGACY_NODE}
+    from runtime.resource_governance import ExecutionRefused, execution_guard
+    from framework.node56_worker import ExecuteRequest, execute_task as execute_worker_task
+
+    try:
+        execution_guard("Worker execution refused")
+    except ExecutionRefused as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    task = str(payload.get("task") or "").strip()
+    if not task:
+        raise HTTPException(status_code=400, detail="task is required")
+    result = execute_worker_task(
+        ExecuteRequest(task=task, agent=str(payload.get("agent") or ""),
+                       payload=payload.get("payload") or {})
+    )
+    return {"task": task, "node": LEGACY_NODE, **result}
 
 
 # LEGACY DISABLED -----------------------------------------------------------
@@ -658,6 +810,15 @@ def worker_execute(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
 # FastAPI cannot register those dead implementations.
 # ---------------------------------------------------------------------------
 
+DASHBOARD_DIR = BASE_DIR.parent / "webui_v2"
+if DASHBOARD_DIR.is_dir():
+    app.mount(
+        "/dashboard",
+        StaticFiles(directory=str(DASHBOARD_DIR), html=True),
+        name="dashboard",
+    )
+
+
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=settings.host, port=settings.port)

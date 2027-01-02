@@ -87,15 +87,8 @@ def start_ollama() -> None:
     url = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
     if answers(url + "/api/tags"):
         print("[OK] Ollama gia' attivo")
-        return
-    program = shutil.which("ollama")
-    if not program or urlsplit(url).hostname not in ("127.0.0.1", "localhost"):
-        print("[AVVISO] Ollama non raggiungibile: la chat non rispondera'")
-        return
-    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    subprocess.Popen([program, "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                     creationflags=flags)
-    print("[OK] Avviato 'ollama serve'")
+    else:
+        print("[AVVISO] Ollama non raggiungibile: resta spento finche' l'utente non lo avvia")
 
 
 def open_when_ready(base: str) -> None:

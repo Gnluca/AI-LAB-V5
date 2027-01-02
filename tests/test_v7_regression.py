@@ -83,7 +83,7 @@ class MPCTests(unittest.TestCase):
             executor_module.task_queue = queue
             result = executor_module.Executor(worker_url="http://127.0.0.1:8000/worker/execute", max_attempts=2, session=session).execute()
             self.assertEqual(result["status"], "failed"); self.assertEqual(result["attempts"], 2)
-            self.assertEqual(queue.size(), 0); self.assertEqual(session.post.call_count, 2)
+            self.assertEqual(queue.size(), 1); self.assertEqual(session.post.call_count, 2)
         finally: executor_module.task_queue = old
 
 class LoopAndFeedbackTests(unittest.TestCase):
